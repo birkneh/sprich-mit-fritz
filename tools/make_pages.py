@@ -12,7 +12,7 @@ import os, re
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THREE = 'https://cdn.jsdelivr.net/npm/three@0.170.0'
-V = '4.1.0'  # bump to make phones fetch the new files
+V = '4.1.1'  # bump to make phones fetch the new files
 SRC = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 # Lena v4.1 uses TalkingHead (MIT, github.com/met4citizen/TalkingHead), which needs three.js r186.
 THREE_TH = 'https://cdn.jsdelivr.net/npm/three@0.186.0'

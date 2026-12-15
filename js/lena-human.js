@@ -11,6 +11,7 @@
  * word is said (from the clip's loudness track in audio-lena/mouth.js) and let TalkingHead move
  * her lips to German visemes, word by word, in time with the sound. The caption words light up too.
  */
+import * as THREE from 'three';
 import { TalkingHead } from 'talkinghead';
 
 const BASE = window.FRITZ_BASE || '';
@@ -43,16 +44,33 @@ try {
     lightDirectPhi: 1.0,
     lightDirectTheta: 2.1,
     lightSpotIntensity: 0,
-    avatarIdleEyeContact: 0.55,
-    avatarIdleHeadMove: 0.45,
-    avatarSpeakingEyeContact: 0.8,
-    avatarSpeakingHeadMove: 0.55,
+    avatarIdleEyeContact: 0.85,   // she mostly looks at you, with natural glances away
+    avatarIdleHeadMove: 0.3,
+    avatarSpeakingEyeContact: 0.95,
+    avatarSpeakingHeadMove: 0.45,
   });
 } catch (e) {
   failed('Video needs WebGL — the lesson works without it.');
 }
 // TalkingHead's random "talking with hands" sometimes throws both arms up; she uses chosen gestures instead.
 if (head) head.speakWithHands = () => {};
+
+// Calmer moods for a face-to-face call: eyes level with yours (not looking down), a small even
+// smile, no random lip twitches (they read as a smirk), and the head turned away less.
+if (head) {
+  for (const mood of Object.values(head.animMoods)) {
+    mood.baseline = { ...mood.baseline, eyesLookDown: 0 };
+    mood.anims = mood.anims.filter(a => a.name !== 'mouth');
+    for (const a of mood.anims) {
+      if (a.name !== 'head') continue;
+      for (const k of ['idle', 'speaking']) {
+        const vs = a[k] && a[k].vs;
+        if (vs && vs.bodyRotateY) vs.bodyRotateY = [[-0.12, 0.12]];
+      }
+    }
+  }
+  head.animMoods.happy.baseline.mouthSmile = 0.14;
+}
 
 // Web Audio drives her lip timing; browsers only start it after a tap.
 const wake = () => { if (head && head.audioCtx && head.audioCtx.state !== 'running') head.audioCtx.resume().catch(() => {}); };
@@ -78,7 +96,7 @@ function onMood() {
   lastMood = mood;
   if (mood === 'happy') face(pick(['😊', '😀', '🙂', '😊', '👍'])); // a thumbs-up now and then, mostly smiles
   else if (mood === 'sad') face(pick(['🤔', '🙂']));
-  else if (mood === 'listening') { head.lookAtCamera(6000); face('🙂'); }
+  else if (mood === 'listening') { head.makeEyeContact(8000); face('🙂'); } // all ears, looking at you
   else if (mood === 'thinking') head.lookAtCamera(1500);
 }
 new MutationObserver(onMood).observe(Buddy.el, { attributes: true, attributeFilter: ['class'] });
@@ -181,35 +199,86 @@ window.addEventListener('fritz:speak', e => {
     const audio = ctx.createBuffer(1, Math.max(1, Math.ceil((ctx.sampleRate * total) / 1000)), ctx.sampleRate); // silence: the sound is the <audio> clip
     head.stopSpeaking();
     head.speakAudio({ audio, words, wtimes, wdurations }, { lipsyncLang: 'de' });
+    softenVisemes();
   } catch (err) { console.warn('[Lena] lip-sync', err); }
 });
+// TalkingHead opens the mouth wide and pushes the tongue out for d/n/t sounds, which looked odd on
+// this model. Speak with a more natural, smaller mouth; keep closing the lips firmly for b/p/m/f.
+const VISEME_SCALE = { PP: 0.9, FF: 0.85, aa: 0.72, O: 0.75, U: 0.75, E: 0.68, I: 0.68, DD: 0.45, nn: 0.45, TH: 0.4, kk: 0.55, SS: 0.6, CH: 0.6, RR: 0.6 };
+function softenVisemes() {
+  for (const x of head.animQueue) {
+    if (!x.template || x.template.name !== 'viseme' || x._soft) continue;
+    x._soft = true;
+    for (const [k, vals] of Object.entries(x.vs)) {
+      const f = VISEME_SCALE[k.replace('viseme_', '')] ?? 0.7;
+      x.vs[k] = vals.map(v => (typeof v === 'number' ? v * f : v));
+    }
+  }
+}
+
 window.addEventListener('fritz:hush', () => {
   karaokeDone();
   if (head && head.armature && head.isSpeaking) head.stopSpeaking();
 });
 
-// The model's materials are lit too brightly by default (pale, flat skin): soften and warm them.
+// The model's materials are lit too brightly by default (pale, flat skin): soften and warm them,
+// give the eyes a wet shine (a catchlight makes eye contact feel real) and colour the lips.
 function tune() {
   head.armature.traverse(o => {
     if (!o.isMesh) return;
     const m = o.material;
     m.envMapIntensity = 0.45;
-    if (o.name === 'Human') { m.roughness = 0.62; m.color.setHex(0xf2d6c6); }
+    if (o.name === 'Human') { m.roughness = 0.62; m.color.setHex(0xf2d6c6); tintLips(o); }
+    if (o.name === 'Humanhigh-poly') { m.roughness = 0.08; m.envMapIntensity = 1.1; } // the eyes
     if (o.name === 'Humanponytail01') m.color.setHex(0xc8a080);
+    // Inside the mouth is in shadow in real life; bright pink looked odd whenever she spoke.
+    if (o.name === 'Humantongue01') { m.color.setHex(0x7a5050); m.envMapIntensity = 0.15; }
+    if (o.name === 'Humanteeth_base') { m.color.setHex(0xd8d0c8); m.envMapIntensity = 0.3; }
     m.needsUpdate = true;
   });
+}
+
+/** The lips barely differ from the skin, so the mouth looked like a thin line. The lip-roll face
+ *  shapes move only the lips: how far each point moves in them tells us where the lips are. */
+function tintLips(mesh) {
+  const geo = mesh.geometry, dict = mesh.morphTargetDictionary || {}, morphs = geo.morphAttributes.position || [];
+  const n = geo.attributes.position.count, mask = new Float32Array(n);
+  for (const name of ['mouthRollUpper', 'mouthRollLower']) {
+    const a = morphs[dict[name]];
+    if (!a) continue;
+    for (let i = 0; i < n; i++) mask[i] = Math.max(mask[i], Math.hypot(a.getX(i), a.getY(i), a.getZ(i)));
+  }
+  let max = 0; for (let i = 0; i < n; i++) max = Math.max(max, mask[i]);
+  if (!max) return;
+  for (let i = 0; i < n; i++) { const t = Math.min(1, Math.max(0, (mask[i] / max - 0.12) / 0.4)); mask[i] = t * t * (3 - 2 * t); }
+  geo.setAttribute('lipMask', new THREE.BufferAttribute(mask, 1));
+  mesh.material.onBeforeCompile = sh => {
+    sh.vertexShader = 'attribute float lipMask;\nvarying float vLip;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vLip = lipMask;');
+    sh.fragmentShader = 'varying float vLip;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+      '#include <map_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.9, 0.52, 0.52), vLip * 0.85);');
+  };
+  mesh.material.customProgramCacheKey = () => 'lena-lips';
+}
+
+// Framing: on a phone the video is small, so come in to head and shoulders (her eyes and mouth
+// are what you need to see); on a computer show her from the waist up.
+function frame() {
+  const small = matchMedia('(max-width: 820px)').matches;
+  head.setView('upper', small ? { cameraDistance: -1.5, cameraY: -0.45 } : { cameraDistance: -0.4, cameraY: -0.12 });
 }
 
 // ---------- go ----------
 if (head) {
   head.showAvatar(
     {
-      url: `${BASE}avatars/lena.glb?v=4.1.0`, body: 'F', avatarMood: 'happy', lipsyncLang: 'de',
+      url: `${BASE}avatars/lena.glb?v=4.1.1`, body: 'F', avatarMood: 'happy', lipsyncLang: 'de',
       baseline: { eyesLookDown: 0, eyeWideLeft: 0.22, eyeWideRight: 0.22, mouthSmile: 0.12, browInnerUp: 0.08 }, // awake, friendly
     },
     ev => { if (ev && ev.lengthComputable) pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`; },
   ).then(() => {
     tune();
+    frame();
+    matchMedia('(max-width: 820px)').addEventListener('change', frame);
     stage.classList.add('ready');
     head.lookAtCamera(2500);
     setTimeout(() => face('👋'), 500);

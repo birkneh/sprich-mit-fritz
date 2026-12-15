@@ -7,7 +7,8 @@ What it does:
 - drops the lighting (NORMAL) part of the face shapes, which the app doesn't need,
 - stores each face shape only where it actually moves vertices (all-zero shapes take no space),
   as 16-bit numbers (KHR_mesh_quantization: 0.03 mm steps, far below what you can see),
-- re-saves the textures smaller (JPEG where there's no transparency).
+- re-saves the textures smaller (JPEG where there's no transparency),
+- turns the dark red irises a natural warm brown.
 Needs Pillow and numpy.
 """
 import io, json, struct, sys
@@ -120,13 +121,29 @@ for ai in sorted(used - fresh):
 # 3) textures, smaller
 LIMIT = {'young_lightskinned_female_diffuse2': 2048, 'female_casualsuit01_normal': 1024, 'female_casualsuit01_diffuse': 1024,
          'brown_eye': 512, 'ponytail01_diffuse': 1024, 'teeth': 512, 'tongue01_diffuse': 256}
+def warm_iris(I):
+    """The model's irises are a dark red-brown: turn them a natural warm brown."""
+    rgba = np.asarray(I.convert('RGBA')).astype(np.float32) / 255
+    hsv = np.asarray(I.convert('RGB').convert('HSV')).astype(np.float32) / 255
+    iris = (hsv[..., 1] > 0.42) & (hsv[..., 2] > 0.08)  # the saturated part; the whites are grey
+    hsv[..., 0] = np.where(iris, 0.075, hsv[..., 0])                    # hue ~27°: brown, not red
+    hsv[..., 1] = np.where(iris, hsv[..., 1] * 0.82, hsv[..., 1])
+    hsv[..., 2] = np.where(iris, np.minimum(1, hsv[..., 2] * 1.12), hsv[..., 2])
+    h8 = (hsv * 255).astype(np.uint8)
+    rgb = Image.merge('HSV', [Image.fromarray(h8[..., k]) for k in range(3)]).convert('RGB')
+    out = rgb.convert('RGBA'); out.putalpha(Image.fromarray((rgba[..., 3] * 255).astype(np.uint8)))
+    return out
+
 for im in g['images']:
     I = Image.open(io.BytesIO(view_bytes(im['bufferView'])))
+    if im.get('name') == 'brown_eye': I = warm_iris(I)
     size = LIMIT.get(im.get('name'), 1024)
     if I.size[0] > size: I = I.resize((size, size), Image.LANCZOS)
     out = io.BytesIO()
     alpha = I.mode == 'RGBA' and I.getchannel('A').getextrema()[0] < 250
-    if alpha:  # hair, eyes, teeth: keep transparency, fewer colours
+    if alpha and im.get('name') == 'brown_eye':  # eyes: full colour (fewer colours left bands on the whites)
+        I.save(out, 'PNG', optimize=True); im['mimeType'] = 'image/png'
+    elif alpha:  # hair, teeth: keep transparency, fewer colours
         I.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(out, 'PNG', optimize=True); im['mimeType'] = 'image/png'
     else:
         I.convert('RGB').save(out, 'JPEG', quality=86, optimize=True, progressive=False); im['mimeType'] = 'image/jpeg'
