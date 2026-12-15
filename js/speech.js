@@ -31,6 +31,8 @@ const Speech = (() => {
   const player = typeof Audio !== 'undefined' ? new Audio() : null;
   if (player) { player.preload = 'auto'; player.preservesPitch = true; player.webkitPreservesPitch = true; }
   let useRecordings = true;
+  // Lena v4.1 follows along: 'fritz:speak' when a line starts (with its length), 'fritz:hush' when it stops.
+  const tell = (name, detail) => { try { window.dispatchEvent(new CustomEvent(name, { detail })); } catch (e) { /* old browser */ } };
 
   // ---------- device voices (fallback) ----------
   let germanVoices = [];
@@ -118,8 +120,13 @@ const Speech = (() => {
         current = finish;
         setTimeout(() => {
           if (done || id !== speakId) return finish();
-          player.onplaying = () => { if (id === speakId && !started) { started = true; if (onstart) onstart(); } };
-          player.onended = () => { if (id === speakId) finish(); };
+          player.onplaying = () => {
+            if (id !== speakId || started) return;
+            started = true;
+            if (onstart) onstart();
+            tell('fritz:speak', { text, hash: hash(text), rate: player.playbackRate, ms: (player.duration || 0) * 1000, at: player.currentTime * 1000 });
+          };
+          player.onended = () => { if (id === speakId) { tell('fritz:hush'); finish(); } };
           player.onerror = () => { if (id === speakId) (started ? finish() : fallback()); };
           player.muted = false;
           playingHash = hash(text);
@@ -147,9 +154,9 @@ const Speech = (() => {
       const finish = () => { if (done) return; done = true; clearTimeout(guard); resolve(); };
       // Chrome occasionally never fires `end`; don't hang the lesson if that happens.
       const guard = setTimeout(finish, 3000 + (text.length * 110) / u.rate);
-      u.onstart = () => { if (onstart) onstart(); };
-      u.onend = finish;
-      u.onerror = finish;
+      u.onstart = () => { if (onstart) onstart(); tell('fritz:speak', { text, rate: u.rate, ms: (text.length * 68) / u.rate, at: 0, synth: true }); };
+      u.onend = () => { tell('fritz:hush'); finish(); };
+      u.onerror = () => { tell('fritz:hush'); finish(); };
       setTimeout(() => { if (!done) synth.speak(u); }, 60); // a short gap after cancel() avoids a Chrome bug
     });
   }
@@ -176,6 +183,7 @@ const Speech = (() => {
 
   let current = null; // resolves the recording that's playing now
   function halt() {
+    tell('fritz:hush');
     if (player && !player.paused) player.pause();
     if (current) { const c = current; current = null; c(); }
     if (synth && (synth.speaking || synth.pending)) synth.cancel();
@@ -213,10 +221,13 @@ const Speech = (() => {
   /**
    * Listen for one German answer. Resolves with alternative transcripts, rejects with {code}.
    *  accept(alts) – optional check run on every partial result: return 'now' to finish at once,
-   *                 'soon' to finish after a very short pause (so a name isn't cut off), or false.
-   *  silenceMs    – finish this long after the last word if `accept` hasn't already.
+   *                 a number of ms to finish after that much quiet (more words reset it), or false.
+   *  silenceMs    – finish this long after the last word if `accept` hasn't approved the answer.
+   *  onPending(ms)– called each time the "I'll check in … ms" countdown (re)starts, so the
+   *                 page can show it; finishListening() checks at once.
    */
-  function listen({ onInterim, onReady, accept, silenceMs = 800, waitMs = 8000, maxMs = 20000 } = {}) {
+  let finishCurrent = null;
+  function listen({ onInterim, onReady, onPending, accept, silenceMs = 1100, waitMs = 9000, maxMs = 25000 } = {}) {
     return new Promise((resolve, reject) => {
       if (!SR) { reject({ code: iosHomeScreen ? 'ios-home-screen' : 'unsupported' }); return; }
       stopListening();
@@ -233,7 +244,7 @@ const Speech = (() => {
         if (settled) return;
         settled = true;
         Object.values(timers).forEach(clearTimeout);
-        if (rec === r) rec = null;
+        if (rec === r) { rec = null; finishCurrent = null; }
         try { r.abort(); } catch (e) { /* already stopped */ }
         if (ok) resolve(value); else reject(value);
       };
@@ -266,12 +277,15 @@ const Speech = (() => {
         finals = finals.filter(f => f.length);
         const live = [...finals.map(f => f[0]), interim].join(' ').replace(/\s+/g, ' ').trim();
         if (onInterim && live) onInterim(live);
+        if (live) tell('fritz:heard', { text: live });
         const alts = combine(finals, interim);
         let verdict = false;
         if (accept && alts.length) { try { verdict = accept(alts); } catch (err) { verdict = false; } }
         if (verdict === 'now' || verdict === true) { settle(true, alts); return; }
+        const wait = typeof verdict === 'number' ? verdict : verdict === 'soon' ? 350 : silenceMs;
         clearTimeout(timers.sil);
-        timers.sil = setTimeout(finishNow, verdict === 'soon' ? 350 : silenceMs);
+        timers.sil = setTimeout(finishNow, wait);
+        if (onPending) onPending(wait, !!verdict);
       };
       r.onerror = e => {
         error = e.error;
@@ -281,14 +295,17 @@ const Speech = (() => {
         else settle(false, { code: iosHomeScreen && /not-allowed|service-not-allowed|audio-capture/.test(error) ? 'ios-home-screen' : error });
       };
       r.onend = () => { if (!settled) finishNow(); };
+      finishCurrent = finishNow;
       try { r.start(); } catch (e) { rec = null; settle(false, { code: iosHomeScreen ? 'ios-home-screen' : 'start-failed' }); }
     });
   }
 
   function stopListening() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
+  /** Check what's been said so far right away (the "check now" tap). */
+  function finishListening() { if (finishCurrent) finishCurrent(); else stopListening(); }
 
   return {
-    speak, stopSpeaking, listen, stopListening, configure, onVoices, preload, unlock, mouth,
+    speak, stopSpeaking, listen, stopListening, finishListening, configure, onVoices, preload, unlock, mouth,
     hasRecording: t => !!clipURL(t), missing, recordingCount: () => clips.size, hash, isIOS, iosHomeScreen,
     isListening: () => !!rec,
     micReady: () => micOK,

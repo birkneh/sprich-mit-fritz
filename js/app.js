@@ -156,7 +156,17 @@
   // The tutor's name: Fritz, or Lena in v4.0 (js/tutor-lena.js).
   const TN = typeof TUTOR !== 'undefined' ? TUTOR.name : 'Fritz';
   const T_HE = typeof TUTOR !== 'undefined' ? TUTOR.he : 'he';
-  const AFTER_SFX = 150; // let the chime start before Fritz speaks, so they don't clash
+  // Timing, in ms (v4.1). The aim is a natural conversation: you're never cut off while
+  // you're still talking, and you never sit waiting for the app after you've finished.
+  const TIMING = {
+    repeatGrace: 300,     // a drill: every word heard → wait this long so the last word can finish
+    repeatSilence: 1000,  // a drill: otherwise check after this much quiet
+    answerGrace: 600,     // your own answer is already good → room to finish the sentence
+    answerSilence: 1400,  // your own answer, not good yet → you may pause to think
+    afterChime: 260,      // the chime, then the tutor reacts (a natural turn-taking gap)
+    nextTurn: 350,        // in a conversation: praise, a short breath, then the next line
+  };
+  const AFTER_SFX = TIMING.afterChime;
 
   function toast(msg) {
     const el = document.createElement('div');
@@ -219,7 +229,7 @@
   async function listenInto(btn, fb, accept) {
     const auto = autoStart;
     autoStart = false;
-    if (Speech.isListening()) { Speech.stopListening(); return null; }
+    if (Speech.isListening()) { Speech.finishListening(); return null; } // tapping again = "check now"
     micState('starting');
     buzz(10);
     Buddy.quiet();
@@ -230,6 +240,13 @@
     try {
       return await Speech.listen({
         accept,
+        silenceMs: (accept && accept.silence) || TIMING.answerSilence,
+        // A ring on the mic fills up until the answer is checked; more words restart it.
+        onPending: ms => {
+          const b = document.body;
+          b.style.setProperty('--check-ms', `${ms}ms`);
+          b.classList.remove('mic-checking'); void b.offsetWidth; b.classList.add('mic-checking');
+        },
         onReady: () => {
           btn.classList.remove('starting');
           micState('rec');
@@ -248,14 +265,17 @@
       return null;
     } finally {
       btn.classList.remove('rec', 'starting');
+      document.body.classList.remove('mic-checking');
       micState(null);
       if (Buddy.el.classList.contains('listening')) Buddy.set('idle');
     }
   }
 
-  // Checks run on every partial transcript, so a good answer is accepted while you're still speaking.
-  const allWordsHeard = target => alts => (Match.pronunciation(target, alts).words.every(w => w.ok) ? 'now' : false);
-  const goodAnswer = (expect, thr) => alts => (Match.response(alts, expect).score >= thr ? 'soon' : false);
+  // Checks run on every partial transcript. Once what you've said is good, a short grace
+  // (TIMING) lets you finish your sentence; then it's checked without waiting for long silence.
+  const withSilence = (fn, ms) => Object.assign(fn, { silence: ms });
+  const allWordsHeard = target => withSilence(alts => (Match.pronunciation(target, alts).words.every(w => w.ok) ? TIMING.repeatGrace : false), TIMING.repeatSilence);
+  const goodAnswer = (expect, thr) => withSilence(alts => (Match.response(alts, expect).score >= thr ? TIMING.answerGrace : false), TIMING.answerSilence);
 
   function pronHTML(r, pass) {
     const cls = r.score >= pass ? 'good' : r.score >= pass - 25 ? 'ok' : 'bad';
@@ -534,6 +554,7 @@
     const type = it.type === 'speak' && !Speech.canListen ? 'type' : it.type;
     $('.session-body').dataset.type = type;
     window.scrollTo(0, 0);
+    if ($('#app').scrollTop) $('#app').scrollTop = 0; // Lena v4.1: the lesson panel scrolls by itself
     let label = LABELS[type];
     if (type === 'learn') label = it.p.kind === 'w' ? '✨ New word' : '✨ New phrase';
     const head = `<div class="ex-label">${label}${it.retry ? ' <span class="pill warn">Let\'s try that again</span>' : ''}</div>`;
@@ -892,6 +913,7 @@
         sfx('good');
         fb.innerHTML = '';
         await Buddy.say(...pick(PRAISE), { mood: 'happy', delay: AFTER_SFX });
+        await new Promise(r => setTimeout(r, TIMING.nextTurn));
         if (!alive()) return;
         ti++;
         busy = false;
