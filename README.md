@@ -45,12 +45,33 @@ A free, open-source web app for practising **spoken German** with Fritz, a carto
 
 Version 1 is preserved as the git tag `v1.0.0`.
 
+## 🔊 Fritz's voice
+
+Every word, sentence, question and conversation line (about 1,060 in all) is a **recording** made with
+[Piper](https://github.com/OHF-Voice/piper1-gpl), a free, open-source neural speech engine, and its German
+"Thorsten" voice ([Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0).
+
+- Fritz sounds clear and identical on every phone and computer.
+- Anything without a recording falls back to the device's own voice.
+- ⚙️ Settings → *Clear recorded voice* switches the recordings off.
+
+After editing lessons, re-record the changed lines (only new lines are generated):
+
+```bash
+pip install piper-tts
+curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
+curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json
+python tools/make_audio.py de_DE-thorsten-high.onnx
+```
+
 ## 📱 On your phone
 
-The app is built phone-first, and you can **install it like an app**:
+You can put Fritz on your Home Screen:
 
-- **iPhone (Safari):** open the site → tap **Share** → **Add to Home Screen**.
-- **Android (Chrome):** open the site → tap **⋮** → **Install app** (or *Add to Home screen*).
+- **iPhone (Safari):** open the site → tap **Share** → **Add to Home Screen**. The icon opens Fritz **in Safari**,
+  because Apple doesn't let Home Screen web apps use speech recognition. If you added an icon before version 2.2,
+  delete it and add it again.
+- **Android (Chrome):** open the site → tap **⋮** → **Install app**. It runs as a full-screen app, microphone included.
 
 **What's different on a phone:**
 
@@ -63,7 +84,8 @@ The app is built phone-first, and you can **install it like an app**:
 **Tips:**
 - Use headphones, so the microphone doesn't hear Fritz.
 - Wait for the green **"Speak now!"** before talking.
-- If the microphone doesn't work from the home-screen icon on an iPhone, open the site in Safari instead.
+- **Answers are checked while you speak:** as soon as your sentence is right, Fritz reacts, with no waiting for silence.
+- **iPhone:** speech recognition needs **Dictation** on (Settings → General → Keyboard → Enable Dictation).
 
 ## Run it locally
 
@@ -105,7 +127,9 @@ css/style.css        styling and Fritz's animations
 js/course/base.js    W(), P(), Q() helpers for writing content
 js/course/a0.js …    one file per level, so it's easy to add units
 js/match.js          forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildcards)
-js/speech.js         Web Speech API: voice output and pause-aware listening
+js/speech.js         recorded voice + device-voice fallback; listening that checks answers as you speak
+audio/               recordings (*.m4a) and clips.js, the list of recorded lines
+tools/               make_audio.py and collect_texts.js: re-record lines after editing lessons
 js/buddy.js          Fritz: SVG cartoon, moods, talking mouth
 js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
 manifest.webmanifest app name and icons for "Add to Home Screen"

@@ -616,3 +616,9 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 }
 .settings input[type=checkbox] { flex: none; }
 @media (pointer: coarse) { .settings input[type=range] { height: 36px; padding: 0; } }
+
+/* v2.2: iPhone Home Screen notice, voice settings */
+.ios-note { display: grid; gap: 8px; text-align: left; }
+.ios-note .btn { justify-self: start; }
+.ios-note small { color: #6B5A3A; }
+.settings label.dim select { opacity: .5; }

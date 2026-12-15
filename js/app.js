@@ -77,7 +77,8 @@
   });
   save();
 
-  Speech.configure({ rate: SET.rate, voiceURI: SET.voiceURI });
+  if (SET.recorded === undefined) SET.recorded = true;
+  Speech.configure({ rate: SET.rate, voiceURI: SET.voiceURI, recordings: SET.recorded });
   document.body.classList.toggle('no-en', !SET.showEnglish);
 
   const unitIndex = u => UNITS.findIndex(x => x.id === u.id);
@@ -152,7 +153,7 @@
       });
     } catch (e) { /* audio not available */ }
   }
-  const AFTER_SFX = 280; // let the chime finish before Fritz speaks, so they don't clash
+  const AFTER_SFX = 150; // let the chime start before Fritz speaks, so they don't clash
 
   function toast(msg) {
     const el = document.createElement('div');
@@ -186,11 +187,15 @@
   const MIC_ERRORS = {
     'no-speech': 'I didn\'t hear anything. Tap 🎤, wait for “Speak now”, then talk.',
     'not-allowed': 'Microphone access is blocked. Allow the microphone in your browser (icon in the address bar), then try again.',
-    'service-not-allowed': 'Speech recognition is blocked in this browser. Try Chrome or Edge, or type your answer.',
+    'service-not-allowed': Speech.isIOS
+      ? 'Speech recognition is off. On iPhone, turn on Settings → General → Keyboard → Enable Dictation, then try again in Safari.'
+      : 'Speech recognition is blocked in this browser. Try Chrome or Edge, or type your answer.',
     'audio-capture': 'No microphone found. Plug one in, or type your answer.',
     network: 'Speech recognition needs an internet connection. Check you\'re online, or type your answer.',
     aborted: 'Stopped listening.',
     unsupported: 'This browser can\'t listen. Use Chrome, Edge or Safari, or type your answer.',
+    'ios-home-screen': 'On iPhone, Apple only lets websites use the microphone for speech inside Safari, not from a Home Screen icon. Tap “Open in Safari” on the home page, or type your answer.',
+    'start-failed': 'The microphone couldn\'t start. Wait a second and tap 🎤 again.',
   };
 
   let interacted = false;
@@ -199,7 +204,7 @@
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
-      if (window.speechSynthesis && !speechSynthesis.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+      Speech.unlock();
     } catch (e) { /* audio not available */ }
   };
   ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, once: true }));
@@ -208,7 +213,7 @@
   let autoStart = false;
   const micState = st => { document.body.classList.toggle('mic-starting', st === 'starting'); document.body.classList.toggle('mic-rec', st === 'starting' || st === 'rec'); };
 
-  async function listenInto(btn, fb) {
+  async function listenInto(btn, fb, accept) {
     const auto = autoStart;
     autoStart = false;
     if (Speech.isListening()) { Speech.stopListening(); return null; }
@@ -221,6 +226,7 @@
     fb.innerHTML = '<div class="interim">⏳ Starting microphone…</div>';
     try {
       return await Speech.listen({
+        accept,
         onReady: () => {
           btn.classList.remove('starting');
           micState('rec');
@@ -243,6 +249,10 @@
       if (Buddy.el.classList.contains('listening')) Buddy.set('idle');
     }
   }
+
+  // Checks run on every partial transcript, so a good answer is accepted while you're still speaking.
+  const allWordsHeard = target => alts => (Match.pronunciation(target, alts).words.every(w => w.ok) ? 'now' : false);
+  const goodAnswer = (expect, thr) => alts => (Match.response(alts, expect).score >= thr ? 'soon' : false);
 
   function pronHTML(r, pass) {
     const cls = r.score >= pass ? 'good' : r.score >= pass - 25 ? 'ok' : 'bad';
@@ -358,6 +368,12 @@
   let S = null;
   let navId = 0;
 
+  const textsOf = it => [
+    it.p && it.p.de, it.q && it.q.de, it.q && it.q.model,
+    ...(it.pairs || []).map(p => p.de), ...(it.options || []).map(o => o.de),
+    ...(it.unit && it.type === 'dialogue' ? it.unit.dialogue.turns.flatMap(t => [t.de, t.model]).concat(it.unit.dialogue.outro[0]) : []),
+  ].filter(Boolean);
+
   let wakeLock = null;
   const keepAwake = async on => {
     try {
@@ -373,6 +389,7 @@
     Speech.stopAll();
     const items = kind === 'lesson' ? { words: buildWords, phrases: buildPhrases, talk: buildTalk }[part](unit)
       : kind === 'review' ? buildReview() : buildDaily();
+    Speech.preload(items.flatMap(textsOf).concat(PRAISE.map(x => x[0])));
     S = { kind, unit, part, items, i: 0, graded: 0, correct: 0, combo: 0, bestCombo: 0, xp: 0, pron: {}, dlg: [], talkOK: [], requeued: new Set(), t0: Date.now(), tok: 0 };
     document.body.classList.add('in-session');
     const pt = part && partOf(part);
@@ -551,7 +568,7 @@
       if (b.dataset.a === 'listen') Buddy.say(p.de, p.en);
       if (b.dataset.a === 'slow') Buddy.say(p.de, p.en, { slow: true });
       if (b.dataset.a === 'speak') {
-        const alts = await listenInto(b, fb);
+        const alts = await listenInto(b, fb, allWordsHeard(p.de));
         if (!alts || !alive()) return;
         const r = Match.pronunciation(p.de, alts);
         const first = S.pron[p.key] === undefined;
@@ -720,7 +737,7 @@
       if (!b) return;
       if (b.dataset.a === 'listen') return Buddy.say(p.de, p.en);
       if (b.dataset.a === 'slow') return Buddy.say(p.de, p.en, { slow: true });
-      const alts = await listenInto(b, fb);
+      const alts = await listenInto(b, fb, allWordsHeard(p.de));
       if (!alts || !alive()) return;
       const r = Match.pronunciation(p.de, alts);
       S.pron[p.key] = Math.max(S.pron[p.key] || 0, r.score);
@@ -823,7 +840,7 @@
         Buddy.say(q.model, 'You could say this…', { slow: true, mood: 'thinking' });
       }
       if (a === 'mic' && !busy) {
-        const alts = await listenInto(b, fb);
+        const alts = await listenInto(b, fb, goodAnswer(q.expect, thr));
         if (alts && alive()) answer(alts);
       }
     };
@@ -913,7 +930,7 @@
         Buddy.say(turn().model, 'You could say this…', { slow: true, mood: 'thinking' });
       }
       if (a === 'mic' && !busy) {
-        const alts = await listenInto(b, fb);
+        const alts = await listenInto(b, fb, goodAnswer(turn().expect, thr));
         if (alts && alive()) answer(alts);
       }
     };
@@ -1043,7 +1060,10 @@
             <div class="bar"><span style="width:${goalPct}%"></span></div>
             <div class="goal-meta"><span>🔥 ${streakNow()}-day streak</span><span>📚 ${wordsLearned()} words</span><span>${doneUnits} / ${UNITS.length} units</span></div>
           </div>
-          ${Speech.canListen ? '' : '<p class="notice">🎤 Voice input isn\'t available in this browser. Use Chrome, Edge or Safari to speak; for now you can type your answers.</p>'}
+          ${Speech.iosHomeScreen ? `<div class="notice ios-note"><b>🎤 To speak with Fritz on iPhone, use Safari.</b> Apple doesn't let Home Screen web apps use speech recognition.
+              <a class="btn small primary" href="x-safari-${esc(location.href.split('#')[0])}">Open in Safari</a>
+              <small>Then, to fix your icon: delete this one, and in Safari tap Share → Add to Home Screen again. The new icon opens in Safari.</small></div>`
+            : Speech.canListen ? '' : '<p class="notice">🎤 Voice input isn\'t available in this browser. Use Chrome, Edge or Safari to speak; for now you can type your answers.</p>'}
         </div>
       </section>
       ${COURSE.map(L => {
@@ -1057,7 +1077,7 @@
       ${SET.unlockAll ? '' : '<p class="muted center small">Already know some German? Turn on <b>Unlock all lessons</b> in ⚙️ Settings.</p>'}`;
     Buddy.mount($('#stage'));
     const greet = !started ? ['Hallo! Ich bin Fritz. Lass uns Deutsch sprechen!', 'Hi! I\'m Fritz. Let\'s speak German!']
-      : due ? [`Willkommen zurück! ${due} Wörter und Sätze warten auf dich.`, `Welcome back! ${due} words and phrases are ready for review.`]
+      : due ? ['Willkommen zurück! Deine Wiederholungen warten auf dich.', `Welcome back! ${due} words and phrases are ready for review.`]
       : ['Willkommen zurück! Wollen wir ein bisschen plaudern?', 'Welcome back! Shall we have a little chat?'];
     Buddy.say(...greet, { silent: !interacted });
   }
@@ -1080,15 +1100,32 @@
       $('#unlock-all').checked = SET.unlockAll;
       $('#sfx').checked = SET.sfx;
       $('#hands-free').checked = SET.handsFree;
+      $('#recorded').checked = SET.recorded;
+      voiceSel.closest('label').classList.toggle('dim', SET.recorded);
       $('#daily-goal').value = String(SET.dailyGoal);
       dlg.showModal();
     };
-    voiceSel.onchange = () => { SET.voiceURI = voiceSel.value || null; Speech.configure({ voiceURI: SET.voiceURI }); save(); Speech.speak('Hallo! So klinge ich jetzt.'); };
+    voiceSel.onchange = () => {
+      SET.voiceURI = voiceSel.value || null;
+      SET.recorded = false;
+      $('#recorded').checked = false;
+      voiceSel.closest('label').classList.remove('dim');
+      Speech.configure({ voiceURI: SET.voiceURI, recordings: false });
+      save();
+      Speech.speak('Hallo! Ich bin Fritz. Wie klinge ich?');
+    };
     $('#rate').oninput = e => { SET.rate = +e.target.value; $('#rate-val').textContent = `${SET.rate}×`; Speech.configure({ rate: SET.rate }); save(); };
     $('#show-en').onchange = e => { SET.showEnglish = e.target.checked; document.body.classList.toggle('no-en', !SET.showEnglish); save(); };
     $('#unlock-all').onchange = e => { SET.unlockAll = e.target.checked; save(); };
     $('#sfx').onchange = e => { SET.sfx = e.target.checked; save(); };
     $('#hands-free').onchange = e => { SET.handsFree = e.target.checked; save(); };
+    $('#recorded').onchange = e => {
+      SET.recorded = e.target.checked;
+      Speech.configure({ recordings: SET.recorded });
+      voiceSel.closest('label').classList.toggle('dim', SET.recorded);
+      save();
+      Speech.speak('Hallo! Ich bin Fritz. Wie klinge ich?');
+    };
     $('#daily-goal').onchange = e => { SET.dailyGoal = +e.target.value; save(); updateHeader(); };
     $('#test-voice').onclick = () => Speech.speak('Hallo! Ich bin Fritz. Wie klinge ich?');
     $('#reset').onclick = () => {

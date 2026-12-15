@@ -6,19 +6,26 @@
   <title>Sprich mit Fritz – Learn to speak German</title>
   <meta name="description" content="Learn to speak German out loud with Fritz the fox: 35 units, 350 words and real conversations, from first words to C1.">
   <meta name="theme-color" content="#FFF8EF">
-  <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Fritz">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>
+    // Installable app on Android and computers. Not on iPhone/iPad: there a Home Screen app
+    // can't use speech recognition, so the icon should open the page in Safari instead.
+    (function () {
+      var ua = navigator.userAgent;
+      var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (ios) return;
+      var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest';
+      document.head.appendChild(l);
+    })();
+  </script>
   <meta name="format-detection" content="telephone=no">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.1.2">
+  <link rel="stylesheet" href="css/style.css?v=2.2.0">
 </head>
 <body>
   <header class="topbar">
@@ -42,7 +49,8 @@
   <dialog id="settings">
     <form method="dialog" class="settings">
       <h2>Settings</h2>
-      <label>German voice
+      <label class="check"><input type="checkbox" id="recorded"> Clear recorded voice (recommended)</label>
+      <label>Device voice <small class="muted">(used when the recorded voice is off)</small>
         <select id="voice-select"></select>
       </label>
       <p class="small muted" id="voice-note"></p>
@@ -69,16 +77,17 @@
     </form>
   </dialog>
 
-  <script src="js/course/base.js?v=2.1.2"></script>
-  <script src="js/course/a0.js?v=2.1.2"></script>
-  <script src="js/course/a1.js?v=2.1.2"></script>
-  <script src="js/course/a2.js?v=2.1.2"></script>
-  <script src="js/course/b1.js?v=2.1.2"></script>
-  <script src="js/course/b2.js?v=2.1.2"></script>
-  <script src="js/course/c1.js?v=2.1.2"></script>
-  <script src="js/match.js?v=2.1.2"></script>
-  <script src="js/speech.js?v=2.1.2"></script>
-  <script src="js/buddy.js?v=2.1.2"></script>
-  <script src="js/app.js?v=2.1.2"></script>
+  <script src="js/course/base.js?v=2.2.0"></script>
+  <script src="js/course/a0.js?v=2.2.0"></script>
+  <script src="js/course/a1.js?v=2.2.0"></script>
+  <script src="js/course/a2.js?v=2.2.0"></script>
+  <script src="js/course/b1.js?v=2.2.0"></script>
+  <script src="js/course/b2.js?v=2.2.0"></script>
+  <script src="js/course/c1.js?v=2.2.0"></script>
+  <script src="audio/clips.js?v=2.2.0"></script>
+  <script src="js/match.js?v=2.2.0"></script>
+  <script src="js/speech.js?v=2.2.0"></script>
+  <script src="js/buddy.js?v=2.2.0"></script>
+  <script src="js/app.js?v=2.2.0"></script>
 </body>
 </html>
