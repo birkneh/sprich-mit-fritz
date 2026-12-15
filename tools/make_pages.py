@@ -2,7 +2,7 @@
 
     3d/index.html         Fritz v3.0: the 3D fox (js/fox3d.js)
     lena-doll/index.html  Lena v4.0: a 3D doll-like teacher in a living room (js/lena-stage.js, js/lena3d.js)
-    lena/index.html       Lena v4.1: a realistic 3D woman on a video call (js/lena-call.js, js/lena-human.js,
+    lena/index.html       Lena v4.1.1: a realistic 3D woman on a video call (js/lena-call.js, js/lena-human.js,
                           avatars/lena.glb, TalkingHead from a CDN)
     Both Lenas use js/tutor-lena.js and her own recordings in audio-lena/.
 
@@ -12,7 +12,7 @@ import os, re
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THREE = 'https://cdn.jsdelivr.net/npm/three@0.170.0'
-V = '4.1.1'  # bump to make phones fetch the new files
+V = '4.1.1-2'  # bump to make phones fetch the new files (only in file links; not shown)
 SRC = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 # Lena v4.1 uses TalkingHead (MIT, github.com/met4citizen/TalkingHead), which needs three.js r186.
 THREE_TH = 'https://cdn.jsdelivr.net/npm/three@0.186.0'
@@ -35,10 +35,10 @@ def build(folder, pairs):
     open(os.path.join(APP, folder, 'index.html'), 'w', encoding='utf-8').write(s)
     print('wrote', folder + '/index.html')
 
-LINKS = '<p class="small editions">Other versions: <a class="link" href="../3d/">Fritz v3.0 (3D fox)</a> · <a class="link" href="../lena-doll/">Lena v4.0 (3D doll)</a> · <a class="link" href="../lena/">Lena v4.1 (video call)</a></p>'
+LINKS = '<p class="small editions">Other versions: <a class="link" href="../3d/">Fritz v3.0 (3D fox)</a> · <a class="link" href="../lena-doll/">Lena v4.0 (3D doll)</a> · <a class="link" href="../lena/">Lena v4.1.1 (video call)</a></p>'
 def links(*keep):
     all_ = {'2.2': '<a class="link" href="../">Fritz v2.2 (classic)</a>', '3.0': '<a class="link" href="../3d/">Fritz v3.0 (3D fox)</a>',
-            '4.0': '<a class="link" href="../lena-doll/">Lena v4.0 (3D doll)</a>', '4.1': '<a class="link" href="../lena/">Lena v4.1 (video call)</a>'}
+            '4.0': '<a class="link" href="../lena-doll/">Lena v4.0 (3D doll)</a>', '4.1': '<a class="link" href="../lena/">Lena v4.1.1 (video call)</a>'}
     return '<p class="small editions">Other versions: ' + ' · '.join(all_[k] for k in keep) + '</p>'
 
 build('3d', [
@@ -70,15 +70,15 @@ build('lena-doll', [
 ])
 
 build('lena', [
-    ('<title>Sprich mit Fritz v2.2 – Learn to speak German</title>', '<title>Sprich mit Lena v4.1 – Learn to speak German</title>'),
+    ('<title>Sprich mit Fritz v2.2 – Learn to speak German</title>', '<title>Sprich mit Lena v4.1.1 – Learn to speak German</title>'),
     ('content="Learn to speak German out loud with Fritz the fox:', 'content="Learn to speak German out loud with Lena, your German teacher on a video call:'),
-    ('<meta name="apple-mobile-web-app-title" content="Fritz v2.2">', '<meta name="apple-mobile-web-app-title" content="Lena v4.1">'),
+    ('<meta name="apple-mobile-web-app-title" content="Fritz v2.2">', '<meta name="apple-mobile-web-app-title" content="Lena v4.1.1">'),
     ('<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="../icons/lena-apple-touch-icon.png">'),
     ('href="../icons/icon.svg" type="image/svg+xml"', 'href="../icons/lena-192.png" type="image/png"'),
     ('href="../icons/icon-192.png" type="image/png" sizes="192x192"', 'href="../icons/lena-192.png" type="image/png" sizes="192x192"'),
-    ('<meta charset="utf-8">', "<meta charset=\"utf-8\">\n  <script>window.FRITZ_BASE = '../'; window.FRITZ_AUDIO = 'audio-lena/'; window.FRITZ_EDITION = 'Lena v4.1 · video call';</script>"),
+    ('<meta charset="utf-8">', "<meta charset=\"utf-8\">\n  <script>window.FRITZ_BASE = '../'; window.FRITZ_AUDIO = 'audio-lena/'; window.FRITZ_EDITION = 'Lena v4.1.1 · video call';</script>"),
     ('<span class="brand-mark">🦊</span><span>Sprich mit <b>Fritz</b> <small class="ed">v2.2</small></span>',
-     '<span class="brand-mark">👩‍🏫</span><span>Sprich mit <b>Lena</b> <small class="ed">v4.1</small></span>'),
+     '<span class="brand-mark">👩‍🏫</span><span>Sprich mit <b>Lena</b> <small class="ed">v4.1.1</small></span>'),
     ('(mic opens by itself after Fritz asks)', '(mic opens by itself after Lena asks)'),
     (LINKS, links('2.2', '3.0', '4.0')),
     ('  <script src="../audio/clips.js', f'  <script src="../js/tutor-lena.js?v={V}"></script>\n  <script src="../audio-lena/clips.js'),

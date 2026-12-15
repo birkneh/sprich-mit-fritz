@@ -231,11 +231,31 @@ function tune() {
     if (o.name === 'Human') { m.roughness = 0.62; m.color.setHex(0xf2d6c6); tintLips(o); }
     if (o.name === 'Humanhigh-poly') { m.roughness = 0.08; m.envMapIntensity = 1.1; } // the eyes
     if (o.name === 'Humanponytail01') m.color.setHex(0xc8a080);
-    // Inside the mouth is in shadow in real life; bright pink looked odd whenever she spoke.
-    if (o.name === 'Humantongue01') { m.color.setHex(0x7a5050); m.envMapIntensity = 0.15; }
-    if (o.name === 'Humanteeth_base') { m.color.setHex(0xd8d0c8); m.envMapIntensity = 0.3; }
+    // The model's mouth is crude: its big tongue sits forward and fills the opening, and the gums
+    // and palate are lit like the outside of the face. Tuck the tongue down and back, and shade
+    // the mouth by depth so it's dark inside with light front teeth, as in a real mouth.
+    if (o.name === 'Humantongue01') { o.geometry.translate(0, -0.006, -0.008); m.color.setHex(0x9a5a58); m.envMapIntensity = 0.15; depthShade(o, 0.05, 0.2); }
+    if (o.name === 'Humanteeth_base') { m.envMapIntensity = 0.3; depthShade(o, 0.05, 0.22); }
     m.needsUpdate = true;
   });
+}
+
+/** Darker the further back into the mouth (z = front to back), like shadow inside a real mouth. */
+function depthShade(mesh, depth, floor) {
+  const pos = mesh.geometry.attributes.position;
+  let front = -Infinity;
+  for (let i = 0; i < pos.count; i++) front = Math.max(front, pos.getZ(i));
+  const ao = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) {
+    const t = Math.min(1, Math.max(0, (pos.getZ(i) - (front - depth)) / depth));
+    ao[i] = floor + (1 - floor) * Math.pow(t, 1.5);
+  }
+  mesh.geometry.setAttribute('mouthAO', new THREE.BufferAttribute(ao, 1));
+  mesh.material.onBeforeCompile = sh => {
+    sh.vertexShader = 'attribute float mouthAO;\nvarying float vAO;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vAO = mouthAO;');
+    sh.fragmentShader = 'varying float vAO;\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.rgb *= vAO;');
+  };
+  mesh.material.customProgramCacheKey = () => `lena-mouth-${mesh.name}`;
 }
 
 /** The lips barely differ from the skin, so the mouth looked like a thin line. The lip-roll face
@@ -255,7 +275,9 @@ function tintLips(mesh) {
   mesh.material.onBeforeCompile = sh => {
     sh.vertexShader = 'attribute float lipMask;\nvarying float vLip;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vLip = lipMask;');
     sh.fragmentShader = 'varying float vLip;\n' + sh.fragmentShader.replace('#include <map_fragment>',
-      '#include <map_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.9, 0.52, 0.52), vLip * 0.85);');
+      '#include <map_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.9, 0.52, 0.52), vLip * 0.85);')
+      // Through an open mouth you see the inside of the head: make it the dark of a mouth.
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb = vec3(0.06, 0.025, 0.025);');
   };
   mesh.material.customProgramCacheKey = () => 'lena-lips';
 }
@@ -271,7 +293,7 @@ function frame() {
 if (head) {
   head.showAvatar(
     {
-      url: `${BASE}avatars/lena.glb?v=4.1.1`, body: 'F', avatarMood: 'happy', lipsyncLang: 'de',
+      url: `${BASE}avatars/lena.glb?v=4.1.1-2`, body: 'F', avatarMood: 'happy', lipsyncLang: 'de',
       baseline: { eyesLookDown: 0, eyeWideLeft: 0.22, eyeWideRight: 0.22, mouthSmile: 0.12, browInnerUp: 0.08 }, // awake, friendly
     },
     ev => { if (ev && ev.lengthComputable) pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`; },
