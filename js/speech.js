@@ -24,7 +24,10 @@ const Speech = (() => {
   const clips = new Set(typeof CLIPS === 'string' ? CLIPS.split(' ') : []);
   // Pages in a sub-folder (the 3D version lives in /3d/) set window.FRITZ_BASE = '../'.
   const BASE = window.FRITZ_BASE || '';
-  const clipURL = text => { const h = hash(text); return clips.has(h) ? `${BASE}audio/${h}.m4a?v=${typeof CLIPS_VERSION !== 'undefined' ? CLIPS_VERSION : 1}` : null; };
+  const AUDIO = window.FRITZ_AUDIO || 'audio/'; // Lena v4.0 has her own recordings in audio-lena/
+  // In Lena v4.0 every line is first turned into Lena's version (js/tutor-lena.js).
+  const own = t => (typeof TUTOR !== 'undefined' ? TUTOR.fix(t) : t);
+  const clipURL = text => { const h = hash(own(text)); return clips.has(h) ? `${BASE}${AUDIO}${h}.m4a?v=${typeof CLIPS_VERSION !== 'undefined' ? CLIPS_VERSION : 1}` : null; };
   const player = typeof Audio !== 'undefined' ? new Audio() : null;
   if (player) { player.preload = 'auto'; player.preservesPitch = true; player.webkitPreservesPitch = true; }
   let useRecordings = true;
@@ -89,6 +92,7 @@ const Speech = (() => {
 
   /** Speak German text. Resolves when finished (or interrupted). */
   function speak(text, { slow = false, onstart, delay = 0 } = {}) {
+    text = own(text);
     const id = ++speakId;
     halt();
     const url = useRecordings && player ? clipURL(text) : null;

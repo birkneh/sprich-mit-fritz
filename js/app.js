@@ -153,6 +153,9 @@
       });
     } catch (e) { /* audio not available */ }
   }
+  // The tutor's name: Fritz, or Lena in v4.0 (js/tutor-lena.js).
+  const TN = typeof TUTOR !== 'undefined' ? TUTOR.name : 'Fritz';
+  const T_HE = typeof TUTOR !== 'undefined' ? TUTOR.he : 'he';
   const AFTER_SFX = 150; // let the chime start before Fritz speaks, so they don't clash
 
   function toast(msg) {
@@ -257,9 +260,9 @@
   function pronHTML(r, pass) {
     const cls = r.score >= pass ? 'good' : r.score >= pass - 25 ? 'ok' : 'bad';
     return `<div class="score ${cls}"><div class="meter"><span style="width:${r.score}%"></span></div><b>${r.score}%</b></div>
-      <div class="heard">Fritz heard: „${esc(r.heard)}“</div>
+      <div class="heard">${TN} heard: „${esc(r.heard)}“</div>
       <div class="words">${r.words.map(w => `<span class="${w.ok ? 'ok' : 'miss'}">${esc(w.w)}</span>`).join(' ')}</div>
-      ${r.score < pass ? '<div class="hint">Words in red were unclear. Listen again and copy Fritz\'s rhythm.</div>' : ''}`;
+      ${r.score < pass ? `<div class="hint">Words in red were unclear. Listen again and copy ${TN}'s rhythm.</div>` : ''}`;
   }
 
   // ---------- exercise generators ----------
@@ -396,7 +399,7 @@
     const title = kind === 'lesson'
       ? `<span class="badge lvl-${unit.level}">${unit.level}</span> ${unit.icon} ${esc(unit.title)} <small>· ${pt.icon} ${pt.name}</small>`
       : kind === 'review' ? '🔁 Practice <small>· spaced review of words and phrases you\'ve learned</small>'
-      : '🗣️ Daily talk <small>· a conversation with Fritz about everything you\'ve learned</small>';
+      : `🗣️ Daily talk <small>· a conversation with ${TN} about everything you've learned</small>`;
     app.innerHTML = `
       <div class="session">
         <div class="session-top">
@@ -518,7 +521,7 @@
     learn: '✨ New', choice: '❓ What does this mean?', 'choice-de': '🇩🇪 How do you say this in German?',
     'listen-pick': '🎧 Which word do you hear?', article: '🎯 der, die or das?',
     build: '🧩 Translate into German', listen: '🎧 Tap what you hear', match: '🔗 Tap the matching pairs',
-    speak: '🗣️ Say this out loud', type: '⌨️ Type what you hear', ask: '🗣️ Answer Fritz', dialogue: '💬 Conversation',
+    speak: '🗣️ Say this out loud', type: '⌨️ Type what you hear', ask: `🗣️ Answer ${TN}`, dialogue: '💬 Conversation',
   };
 
   function renderItem() {
@@ -822,7 +825,7 @@
         return;
       }
       sfx('bad');
-      fb.innerHTML = `<div class="heard">Fritz heard: „${esc(r.heard)}“</div><div class="hint">That doesn't quite answer the question. Try again, or tap 💡 Hint.</div>`;
+      fb.innerHTML = `<div class="heard">${TN} heard: „${esc(r.heard)}“</div><div class="hint">That doesn't quite answer the question. Try again, or tap 💡 Hint.</div>`;
       busy = false; // you can answer again straight away, even while Fritz is still talking
       await Buddy.say('Hmm, noch einmal, bitte!', 'Hmm, once more, please!', { mood: 'sad', delay: AFTER_SFX });
       if (alive() && !Speech.isListening()) { Buddy.set('idle'); autoListen(mic, alive); }
@@ -896,7 +899,7 @@
       } else {
         tries++;
         sfx('bad');
-        fb.innerHTML = `<div class="hint">Fritz didn't expect that answer. ${tries >= 2 ? `Try something like: <b lang="de">„${esc(t.model)}“</b>` : 'Try again, or tap 💡 Hint.'}</div>`;
+        fb.innerHTML = `<div class="hint">${TN} didn't expect that answer. ${tries >= 2 ? `Try something like: <b lang="de">„${esc(t.model)}“</b>` : 'Try again, or tap 💡 Hint.'}</div>`;
         if (tries >= 2) {
           F.set(`<button class="btn ghost" data-f="skipturn">Skip turn →</button>${footMic('Try again')}`);
           F.handlers = { mic: pressMic, skipturn: () => { S.dlg[ti] = 0; ti++; fb.innerHTML = ''; busy = false; if (ti < d.turns.length) botTurn(); else finish(); } };
@@ -1049,7 +1052,7 @@
         <div class="hero-text">
           <span class="version">${window.FRITZ_EDITION || 'Fritz v2.2'}</span>
           <h1>Learn to <em>speak</em> German.</h1>
-          <p>Fritz talks, you answer out loud, and he listens. ${UNITS.length} units (${UNITS.length * 3} short lessons, ${totalWords} words) take you from your first <b lang="de">„Hallo!“</b> to nuanced debates.</p>
+          <p>${TN} talks, you answer out loud, and ${T_HE} listens. ${UNITS.length} units (${UNITS.length * 3} short lessons, ${totalWords} words) take you from your first <b lang="de">„Hallo!“</b> to nuanced debates.</p>
           <div class="hero-actions">
             ${ns ? `<a class="btn primary big" href="#/lesson/${ns.unit.id}/${ns.part.id}">▶ ${started ? 'Continue' : 'Start'}: ${esc(ns.unit.sub)} · ${ns.part.icon} ${ns.part.name}</a>` : '<span class="btn big good">🏆 Course complete!</span>'}
             <a class="btn big talk-btn" href="#/talk">🗣️ Daily talk</a>
@@ -1060,7 +1063,7 @@
             <div class="bar"><span style="width:${goalPct}%"></span></div>
             <div class="goal-meta"><span>🔥 ${streakNow()}-day streak</span><span>📚 ${wordsLearned()} words</span><span>${doneUnits} / ${UNITS.length} units</span></div>
           </div>
-          ${Speech.iosHomeScreen ? `<div class="notice ios-note"><b>🎤 To speak with Fritz on iPhone, use Safari.</b> Apple doesn't let Home Screen web apps use speech recognition.
+          ${Speech.iosHomeScreen ? `<div class="notice ios-note"><b>🎤 To speak with ${TN} on iPhone, use Safari.</b> Apple doesn't let Home Screen web apps use speech recognition.
               <a class="btn small primary" href="x-safari-${esc(location.href.split('#')[0])}">Open in Safari</a>
               <small>Then, to fix your icon: delete this one, and in Safari tap Share → Add to Home Screen again. The new icon opens in Safari.</small></div>`
             : Speech.canListen ? '' : '<p class="notice">🎤 Voice input isn\'t available in this browser. Use Chrome, Edge or Safari to speak; for now you can type your answers.</p>'}
@@ -1091,7 +1094,7 @@
         ? list.map(v => `<option value="${esc(v.voiceURI)}" ${current && v.voiceURI === current.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')
         : '<option value="">Default voice</option>';
       $('#voice-note').textContent = list.length ? 'Tip: voices marked “Natural”, “Online”, “Premium” or “Enhanced” sound the most human. Press 🔊 Test voice to compare.'
-        : 'No German voice found on this device. Fritz will still speak, but may sound English. Add a German voice in your system\'s speech settings.';
+        : `No German voice found on this device. ${TN} will still speak, but may sound English. Add a German voice in your system's speech settings.`;
     });
     $('#settings-btn').onclick = () => {
       $('#rate').value = SET.rate;

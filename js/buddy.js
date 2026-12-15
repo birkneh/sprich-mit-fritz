@@ -54,7 +54,11 @@ const Buddy = (() => {
     root.classList.add(MOODS.includes(mood) ? mood : 'idle');
   }
 
+  const own = t => (typeof TUTOR !== 'undefined' ? TUTOR.fix(t) : t); // Lena v4.0 says her own lines
+  if (typeof TUTOR !== 'undefined') root.querySelector('.buddy-figure').setAttribute('aria-label', own('Fritz the fox. Click him!'));
+
   function bubble(de, en) {
+    de = own(de); en = own(en);
     deEl.textContent = de || '';
     enEl.textContent = en || '';
     root.classList.toggle('no-bubble', !de);

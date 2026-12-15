@@ -1,15 +1,24 @@
-# 🦊 Sprich mit Fritz: learn to *speak* German
+# 🦊 Sprich mit Fritz & Lena: learn to *speak* German
 
-A free, open-source web app for practising **spoken German** with Fritz, a cartoon fox who talks, listens and reacts.
+A free, open-source web app for practising **spoken German** with a tutor who talks, listens and reacts.
 
-## Two versions, same lessons
+## Three versions, same lessons
 
-| Version | Link | Fritz |
+| Version | Link | Your tutor |
 |---|---|---|
-| **Fritz v2.2** (classic) | https://birkneh.github.io/sprich-mit-fritz/ | the flat cartoon fox |
-| **Fritz v3.0 (3D)** | https://birkneh.github.io/sprich-mit-fritz/3d/ | a 3D toy fox, drawn live |
+| **Fritz v2.2** (classic) | https://birkneh.github.io/sprich-mit-fritz/ | Fritz, a flat cartoon fox |
+| **Fritz v3.0 (3D)** | https://birkneh.github.io/sprich-mit-fritz/3d/ | Fritz as a 3D toy fox, drawn live |
+| **Lena v4.0 (3D)** | https://birkneh.github.io/sprich-mit-fritz/lena/ | Lena, a 3D German teacher in her living room, always on screen like a video call |
 
-Both versions share the course, voice recordings, progress and settings, so you can switch any time (⚙️ Settings has a link to the other one). Add both to your Home Screen if you like; their icons are named *Fritz v2.2* and *Fritz v3.0*.
+All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0* and *Lena v4.0*.
+
+**What Lena does (v4.0):**
+
+- **Always with you:** she sits in a big video panel that stays on screen (on the left on a computer, at the top on a phone), and her words appear as captions under her. The lesson sits beside or below her.
+- **Her own voice:** every line is recorded with a female German voice (Piper's "Kerstin", CC0) in `audio-lena/`, and she says it as Lena ("Hallo, ich bin Lena"), with the lessons' role-plays told about her.
+- **Talks in sync and gestures:** her mouth follows her voice, and her hands move as she explains.
+- **Shows how it went:** she cheers and claps when you're right, looks sorry when you're not, leans in with her hands together while listening, and puts a hand to her chin while thinking. She waves hello, and again when you tap her.
+- **A cosy room:** a sunny window with fairy lights, a sofa, a bookshelf, plants, a lamp, a "HALLO!" letter board and a clock that shows the real time.
 
 **What 3D Fritz does (v3.0):**
 
@@ -59,11 +68,12 @@ Both versions share the course, voice recordings, progress and settings, so you 
 
 Version 1 is preserved as the git tag `v1.0.0`.
 
-## 🔊 Fritz's voice
+## 🔊 The voices
 
 Every word, sentence, question and conversation line (about 1,060 in all) is a **recording** made with
-[Piper](https://github.com/OHF-Voice/piper1-gpl), a free, open-source neural speech engine, and its German
-"Thorsten" voice ([Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0).
+[Piper](https://github.com/OHF-Voice/piper1-gpl), a free, open-source neural speech engine: Fritz uses its German
+"Thorsten" voice ([Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0), and Lena uses
+"Kerstin" ([dataset](https://github.com/rhasspy/dataset-voice-kerstin), CC0).
 
 - Fritz sounds clear and identical on every phone and computer.
 - Anything without a recording falls back to the device's own voice.
@@ -77,6 +87,10 @@ curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thors
 curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json
 python tools/make_audio.py de_DE-thorsten-high.onnx
 python tools/make_mouth.py        # lip-sync data for 3D Fritz
+
+# Lena (same steps with de/de_DE/kerstin/low/de_DE-kerstin-low.onnx and .onnx.json)
+python tools/make_audio.py de_DE-kerstin-low.onnx --tutor js/tutor-lena.js --out audio-lena
+python tools/make_mouth.py audio-lena
 ```
 
 ## 📱 On your phone
@@ -138,8 +152,9 @@ The live site updates about a minute later. If you change JavaScript or CSS, bum
 
 ```
 index.html           Fritz v2.2 (classic): page shell, header, settings dialog
-3d/index.html        Fritz v3.0 (3D): made from index.html by tools/make_3d_page.py; don't edit it by hand
-3d/manifest.webmanifest  Home Screen name and icons for the 3D version
+3d/index.html        Fritz v3.0 (3D fox): made from index.html by tools/make_pages.py; don't edit it by hand
+lena/index.html      Lena v4.0 (3D teacher): also made by tools/make_pages.py
+3d/, lena/manifest.webmanifest  Home Screen names and icons for those versions
 css/style.css        styling and Fritz's animations
 js/course/base.js    W(), P(), Q() helpers for writing content
 js/course/a0.js …    one file per level, so it's easy to add units
@@ -147,9 +162,13 @@ js/match.js          forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildc
 js/speech.js         recorded voice + device-voice fallback; listening that checks answers as you speak
 audio/               recordings (*.m4a), clips.js (the list of recorded lines), mouth.js (lip-sync)
 tools/               make_audio.py + collect_texts.js (re-record lines), make_mouth.py (lip-sync),
-                     make_3d_page.py (rebuild 3d/index.html after changing index.html)
+                     make_pages.py (rebuild 3d/ and lena/ pages after changing index.html)
 js/buddy.js          Fritz: SVG cartoon, moods, talking mouth, speech bubble
 js/fox3d.js          3D Fritz (three.js): body, moods, lip-sync, blinking, tail; sits on top of buddy.js
+js/lena3d.js         3D Lena and her living room (three.js): poses, moods, lip-sync, gestures
+js/lena-stage.js     Lena's fixed video panel with captions
+js/tutor-lena.js     turns Fritz's lines into Lena's (name, pronouns), shared with the recording tool
+audio-lena/          Lena's recordings, clips.js and mouth.js
 js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
 manifest.webmanifest app name and icons for "Add to Home Screen"
 sw.js                offline support (network first, so updates always show)

@@ -629,3 +629,52 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .fox3d { position: absolute; left: -30%; top: -24%; width: 160%; height: 142%; pointer-events: none; }
 .brand small.ed { font-size: .7rem; font-weight: 900; color: #fff; background: var(--fox); border-radius: 6px; padding: 1px 5px; vertical-align: middle; }
 .settings a.link { color: var(--primary); font-weight: 800; }
+
+/* ---------- v4.0: Lena in a fixed video panel (only in /lena/) ---------- */
+.lena { --stage-w: clamp(320px, 38vw, 600px); padding-left: var(--stage-w); }
+.lena-stage {
+  position: fixed; z-index: 15; left: 0; top: 0; bottom: 0; width: var(--stage-w); overflow: hidden;
+  background: linear-gradient(#F2E2CB, #D9BC98); border-right: 2px solid var(--line);
+  transition: box-shadow .2s;
+}
+.lena-stage canvas.lena3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lena-stage .buddy { position: absolute; inset: 0; display: block; }
+.lena-stage .buddy-figure { position: absolute; inset: 0; width: 100%; height: 100%; animation: none !important; -webkit-tap-highlight-color: transparent; }
+.lena-stage .fox, .lena-stage .listen-ring { display: none; }
+.lena-stage .bubble {
+  position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 16px; min-width: 0; max-width: 560px; margin: 0 auto;
+  background: rgba(30, 22, 28, .74); color: #fff; border: 0; border-radius: 16px; padding: 10px 16px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: none; pointer-events: none;
+}
+.lena-stage .bubble::after { display: none; }
+.lena-stage .bubble-de { color: #fff; font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
+.lena-stage .bubble-en { color: rgba(255, 255, 255, .8); font-size: .95rem; }
+.lena-tag {
+  position: absolute; z-index: 2; left: 14px; top: 14px; pointer-events: none;
+  background: rgba(30, 22, 28, .58); color: #fff; font-size: .85rem; padding: 5px 12px 5px 10px; border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.lena-tag::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; margin-right: 7px; vertical-align: 1px; }
+.mic-rec .lena-stage { box-shadow: inset 0 0 0 4px var(--good); }
+.mic-rec .lena-tag::before { background: #FF4D5E; animation: pulse 1s infinite; }
+.lena-fallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 7rem; }
+.lena-stage.webgl .lena-fallback { display: none; }
+.lena .hero { grid-template-columns: 1fr; text-align: center; }
+.lena .hero-stage, .lena .session-body .stage { display: none; }
+.lena .session-body { grid-template-columns: 1fr; }
+.lena.in-session .footer { left: var(--stage-w); }
+.lena .brand-mark { font-size: 1.4rem; }
+
+@media (max-width: 820px) {
+  .lena { --stage-h: calc(clamp(210px, 36dvh, 360px) + env(safe-area-inset-top)); padding-left: 0; padding-top: var(--stage-h); }
+  .lena-stage { right: 0; bottom: auto; width: auto; height: var(--stage-h); border-right: 0; border-bottom: 2px solid var(--line); }
+  .lena .topbar { top: var(--stage-h); }
+  .lena.in-session .footer { left: 0; }
+  .lena.in-session main { padding-top: 10px; }
+  .lena-tag { top: calc(10px + env(safe-area-inset-top)); left: 10px; font-size: .78rem; }
+  .lena-stage .bubble { left: 10px; right: 10px; bottom: 8px; padding: 7px 12px; border-radius: 12px; }
+  .lena-stage .bubble-de { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lena-stage .bubble-en { font-size: .8rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .lena .session-body:is([data-type=learn], [data-type=speak], [data-type=ask], [data-type=dialogue], [data-type=type]) .ex-label { padding-right: 0; min-height: 0; }
+  .lena .toast { top: calc(var(--stage-h) + 10px); }
+}

@@ -1,12 +1,13 @@
 """Lip-sync data for 3D Fritz: how far his mouth opens, 20 times a second, for every recording.
 
-Usage:  python tools/make_mouth.py      (macOS; run after tools/make_audio.py)
-Writes audio/mouth.js:  const MOUTH = { "<clip hash>": "0137986420…", … }  (one digit 0–9 per 50 ms)
+Usage:  python tools/make_mouth.py [audio folder, default audio]   (macOS; run after tools/make_audio.py)
+        python tools/make_mouth.py audio-lena
+Writes <folder>/mouth.js:  const MOUTH = { "<clip hash>": "0137986420…", … }  (one digit 0–9 per 50 ms)
 """
-import array, json, math, os, subprocess, tempfile, wave
+import array, json, math, os, subprocess, sys, tempfile, wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AUDIO = os.path.join(os.path.dirname(HERE), 'audio')
+AUDIO = os.path.join(os.path.dirname(HERE), sys.argv[1] if len(sys.argv) > 1 else 'audio')
 FPS = 20
 
 def levels(path):

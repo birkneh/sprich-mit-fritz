@@ -1,6 +1,6 @@
 /* Offline support. Network first, so updates always show when online;
  * the cached copy is used only when there's no connection. */
-const CACHE = 'fritz-v3.0.0';
+const CACHE = 'fritz-v4.0.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {
