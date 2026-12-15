@@ -1,6 +1,6 @@
 {
-  "name": "Sprich mit Fritz: learn to speak German",
-  "short_name": "Fritz",
+  "name": "Sprich mit Fritz v2.2: learn to speak German",
+  "short_name": "Fritz v2.2",
   "description": "Practise speaking German out loud with Fritz the fox, from first words to C1.",
   "start_url": "./",
   "scope": "./",

@@ -22,7 +22,9 @@ const Speech = (() => {
   const norm = t => String(t).replace(/\s+/g, ' ').trim();
   const hash = t => { let h = 0x811c9dc5; for (const ch of norm(t)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
   const clips = new Set(typeof CLIPS === 'string' ? CLIPS.split(' ') : []);
-  const clipURL = text => { const h = hash(text); return clips.has(h) ? `audio/${h}.m4a?v=${typeof CLIPS_VERSION !== 'undefined' ? CLIPS_VERSION : 1}` : null; };
+  // Pages in a sub-folder (the 3D version lives in /3d/) set window.FRITZ_BASE = '../'.
+  const BASE = window.FRITZ_BASE || '';
+  const clipURL = text => { const h = hash(text); return clips.has(h) ? `${BASE}audio/${h}.m4a?v=${typeof CLIPS_VERSION !== 'undefined' ? CLIPS_VERSION : 1}` : null; };
   const player = typeof Audio !== 'undefined' ? new Audio() : null;
   if (player) { player.preload = 'auto'; player.preservesPitch = true; player.webkitPreservesPitch = true; }
   let useRecordings = true;
@@ -116,6 +118,7 @@ const Speech = (() => {
           player.onended = () => { if (id === speakId) finish(); };
           player.onerror = () => { if (id === speakId) (started ? finish() : fallback()); };
           player.muted = false;
+          playingHash = hash(text);
           player.src = url;
           player.playbackRate = Math.min(2, Math.max(0.5, (rate / 0.95) * levelMul * (slow ? 0.72 : 1)));
           const p = player.play();
@@ -145,6 +148,26 @@ const Speech = (() => {
       u.onerror = finish;
       setTimeout(() => { if (!done) synth.speak(u); }, 60); // a short gap after cancel() avoids a Chrome bug
     });
+  }
+
+  /**
+   * How far Fritz's mouth should be open right now, 0–1 (used by the 3D Fritz).
+   * Recordings use pre-computed lip-sync data (audio/mouth.js); the device voice gets a natural-looking wobble.
+   */
+  let playingHash = null;
+  function mouth() {
+    if (player && !player.paused && playingHash && typeof MOUTH !== 'undefined' && MOUTH[playingHash]) {
+      const lv = MOUTH[playingHash];
+      const f = player.currentTime * (typeof MOUTH_FPS !== 'undefined' ? MOUTH_FPS : 20);
+      const i = Math.floor(f), k = f - i;
+      const a = +(lv[i] || 0), b = +(lv[i + 1] || 0);
+      return (a + (b - a) * k) / 9;
+    }
+    if (synth && synth.speaking) {
+      const t = performance.now() / 1000;
+      return Math.max(0, 0.45 + 0.35 * Math.sin(t * 17) + 0.2 * Math.sin(t * 7.3));
+    }
+    return 0;
   }
 
   let current = null; // resolves the recording that's playing now
@@ -261,7 +284,7 @@ const Speech = (() => {
   function stopListening() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
 
   return {
-    speak, stopSpeaking, listen, stopListening, configure, onVoices, preload, unlock,
+    speak, stopSpeaking, listen, stopListening, configure, onVoices, preload, unlock, mouth,
     hasRecording: t => !!clipURL(t), missing, recordingCount: () => clips.size, hash, isIOS, iosHomeScreen,
     isListening: () => !!rec,
     micReady: () => micOK,

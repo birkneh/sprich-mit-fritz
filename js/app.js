@@ -1047,7 +1047,7 @@
       <section class="hero">
         <div class="hero-stage" id="stage"></div>
         <div class="hero-text">
-          <span class="version">v2</span>
+          <span class="version">${window.FRITZ_EDITION || 'Fritz v2.2'}</span>
           <h1>Learn to <em>speak</em> German.</h1>
           <p>Fritz talks, you answer out loud, and he listens. ${UNITS.length} units (${UNITS.length * 3} short lessons, ${totalWords} words) take you from your first <b lang="de">„Hallo!“</b> to nuanced debates.</p>
           <div class="hero-actions">
@@ -1168,7 +1168,7 @@
 
   // Installable app + offline use (only over https or on localhost).
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register((window.FRITZ_BASE || '') + 'sw.js').catch(() => {}));
   }
 
   window.addEventListener('hashchange', route);

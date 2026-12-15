@@ -622,3 +622,10 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .ios-note .btn { justify-self: start; }
 .ios-note small { color: #6B5A3A; }
 .settings label.dim select { opacity: .5; }
+
+/* v3: 3D Fritz (only in the /3d/ version) — the flat drawing keeps the layout, the 3D canvas sits on top */
+.buddy.is-3d .fox { visibility: hidden; }
+.buddy.is-3d .buddy-figure { animation: none !important; }
+.fox3d { position: absolute; left: -30%; top: -24%; width: 160%; height: 142%; pointer-events: none; }
+.brand small.ed { font-size: .7rem; font-weight: 900; color: #fff; background: var(--fox); border-radius: 6px; padding: 1px 5px; vertical-align: middle; }
+.settings a.link { color: var(--primary); font-weight: 800; }

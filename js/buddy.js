@@ -66,6 +66,7 @@ const Buddy = (() => {
   /** Show a speech bubble and speak it aloud with a moving mouth. */
   async function say(de, en, { mood = 'idle', slow = false, silent = false, display, delay = 0 } = {}) {
     const my = ++token;
+    root.classList.remove('talking'); // a new line always replaces the last one, even a silent one
     // `display` lets Fritz say something without showing it (listening exercises).
     if (display !== undefined) bubble(display, ''); else bubble(de, en);
     set(mood);

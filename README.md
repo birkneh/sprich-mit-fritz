@@ -2,7 +2,21 @@
 
 A free, open-source web app for practising **spoken German** with Fritz, a cartoon fox who talks, listens and reacts.
 
-**Live:** https://birkneh.github.io/sprich-mit-fritz/
+## Two versions, same lessons
+
+| Version | Link | Fritz |
+|---|---|---|
+| **Fritz v2.2** (classic) | https://birkneh.github.io/sprich-mit-fritz/ | the flat cartoon fox |
+| **Fritz v3.0 (3D)** | https://birkneh.github.io/sprich-mit-fritz/3d/ | a 3D toy fox, drawn live |
+
+Both versions share the course, voice recordings, progress and settings, so you can switch any time (⚙️ Settings has a link to the other one). Add both to your Home Screen if you like; their icons are named *Fritz v2.2* and *Fritz v3.0*.
+
+**What 3D Fritz does (v3.0):**
+
+- **Talks in sync:** his mouth opens and closes with the syllables of his recorded voice (lip-sync data in `audio/mouth.js`, made by `tools/make_mouth.py`).
+- **Acts out his moods:** he hops and throws his arms up when you're right, droops his ears and looks worried when you're not, perks his ears and tilts his head while listening, and puts a paw up and looks up while thinking.
+- **Stays alive:** he breathes, blinks, wags his tail, glances around, follows your pointer and wiggles when you tap him.
+- **Light on your phone:** he is drawn with [three.js](https://threejs.org) (loaded from a CDN), pauses when off-screen, and falls back to the 2D fox if the device can't draw 3D.
 
 ## What's in version 2
 
@@ -62,6 +76,7 @@ pip install piper-tts
 curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
 curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json
 python tools/make_audio.py de_DE-thorsten-high.onnx
+python tools/make_mouth.py        # lip-sync data for 3D Fritz
 ```
 
 ## 📱 On your phone
@@ -122,15 +137,19 @@ The live site updates about a minute later. If you change JavaScript or CSS, bum
 ## Project layout
 
 ```
-index.html           page shell, header, settings dialog
+index.html           Fritz v2.2 (classic): page shell, header, settings dialog
+3d/index.html        Fritz v3.0 (3D): made from index.html by tools/make_3d_page.py; don't edit it by hand
+3d/manifest.webmanifest  Home Screen name and icons for the 3D version
 css/style.css        styling and Fritz's animations
 js/course/base.js    W(), P(), Q() helpers for writing content
 js/course/a0.js …    one file per level, so it's easy to add units
 js/match.js          forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildcards)
 js/speech.js         recorded voice + device-voice fallback; listening that checks answers as you speak
-audio/               recordings (*.m4a) and clips.js, the list of recorded lines
-tools/               make_audio.py and collect_texts.js: re-record lines after editing lessons
-js/buddy.js          Fritz: SVG cartoon, moods, talking mouth
+audio/               recordings (*.m4a), clips.js (the list of recorded lines), mouth.js (lip-sync)
+tools/               make_audio.py + collect_texts.js (re-record lines), make_mouth.py (lip-sync),
+                     make_3d_page.py (rebuild 3d/index.html after changing index.html)
+js/buddy.js          Fritz: SVG cartoon, moods, talking mouth, speech bubble
+js/fox3d.js          3D Fritz (three.js): body, moods, lip-sync, blinking, tail; sits on top of buddy.js
 js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
 manifest.webmanifest app name and icons for "Add to Home Screen"
 sw.js                offline support (network first, so updates always show)
