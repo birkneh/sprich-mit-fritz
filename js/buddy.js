@@ -64,13 +64,13 @@ const Buddy = (() => {
   }
 
   /** Show a speech bubble and speak it aloud with a moving mouth. */
-  async function say(de, en, { mood = 'idle', slow = false, silent = false, display } = {}) {
+  async function say(de, en, { mood = 'idle', slow = false, silent = false, display, delay = 0 } = {}) {
     const my = ++token;
     // `display` lets Fritz say something without showing it (listening exercises).
     if (display !== undefined) bubble(display, ''); else bubble(de, en);
     set(mood);
     if (silent) return;
-    await Speech.speak(de, { slow, onstart: () => { if (my === token) root.classList.add('talking'); } });
+    await Speech.speak(de, { slow, delay, onstart: () => { if (my === token) root.classList.add('talking'); } });
     if (my === token) root.classList.remove('talking');
   }
 

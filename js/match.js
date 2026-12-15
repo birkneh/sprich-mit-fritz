@@ -60,7 +60,8 @@ const Match = (() => {
       const aw = a.split(' ').filter(Boolean);
       const marked = shown.map(w => {
         const n = norm(w);
-        return { w, real: !!n, ok: !n || aw.some(x => sim(x, n) >= 0.72) };
+        // A shown word can normalise to several (e.g. "U-Bahn" → "u bahn"): all parts must be heard.
+        return { w, real: !!n, ok: !n || n.split(' ').every(part => aw.some(x => sim(x, part) >= 0.72)) };
       });
       const real = marked.filter(m => m.real);
       const frac = real.filter(m => m.ok).length / Math.max(1, real.length);

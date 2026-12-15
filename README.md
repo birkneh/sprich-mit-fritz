@@ -1,22 +1,49 @@
 # 🦊 Sprich mit Fritz: learn to *speak* German
 
 A free, open-source web app for practising **spoken German** with Fritz, a cartoon fox who talks, listens and reacts.
-It covers A1 (first "Hallo!") through C1 (idioms, presentations, nuanced debate).
 
-It works like the familiar language apps:
+**Live:** https://birkneh.github.io/sprich-mit-fritz/
 
-| Mechanic | What it does |
-|---|---|
-| **Bite-sized lessons** | 18 lessons over 5 levels (A1 to C1). Each lesson has about 15 to 20 quick exercises. |
-| **Mixed exercises** | New phrase (listen, then repeat), multiple choice both ways, build the sentence from word tiles, listen-and-tap dictation, match pairs, and speaking drills. |
-| **Speaking first** | Every lesson ends in a **role-play conversation**: Fritz asks, you answer out loud, and he accepts any reasonable answer. |
-| **Pronunciation feedback** | Gives a score and highlights the words the recogniser couldn't make out. |
-| **Instant feedback** | A green or red bar after each answer, with the correct answer spoken aloud. Any mistake comes back once more before the lesson ends. |
-| **Motivation** | XP, combos, a daily goal ring, a day streak, stars per lesson, confetti. |
-| **Spaced repetition** | The **Practice** button reviews the phrases that are due (Leitner boxes: 1, 2, 4, 8, 16, 32 days). |
-| **Fritz the fox** | Moves his mouth when he talks, perks his ears when listening, cheers when you're right, looks sad when you're wrong. Click him and he reacts. |
+## What's in version 2
 
-Everything runs in the browser. There is no server, no account and no build step, and progress is saved in `localStorage`.
+| | v1 | **v2** |
+|---|---|---|
+| Units | 18 | **35** (new gentle *Starter* level, plus more in every level) |
+| Lessons | 18 | **105** short lessons (3 per unit: 📚 Words, 💬 Phrases, 🗣️ Talk) |
+| Vocabulary | none | **350 words** with pictures and der/die/das colours |
+| Phrases | 103 | **213** |
+| Speaking turns | 59 | **222** (personal questions + role-plays) |
+| Free conversation | none | **🗣️ Daily talk**: Fritz chats about everything you've learned |
+| Hands-free mode | none | the mic opens by itself after Fritz asks |
+
+**The levels go up gently:**
+
+| Level | Units | Fritz's speed | Strictness |
+|---|---|---|---|
+| A0 Starter | greetings, introductions, German sounds, numbers, family, colours and things | slow | very forgiving |
+| A1 Beginner | café, supermarket, days and time, home, hobbies, weather | slower | forgiving |
+| A2 Elementary | directions, clothes, routine, the past, making plans, restaurants, transport | | |
+| B1 Intermediate | doctor, job interview, opinions, travel trouble, feelings, environment | normal | normal |
+| B2 Upper-intermediate | formal phone calls, debating, storytelling, complaints, news and media | normal | normal |
+| C1 Advanced | idioms, presenting, nuanced argument, negotiating, networking small talk | normal | normal |
+
+**Every unit has three short lessons (about 5 minutes each):**
+
+- **📚 Words:** a new word card (picture, article in colour, audio, say it), then pick the meaning, pick the German, *which word do you hear?*, **der/die/das**, match pairs and speaking drills.
+- **💬 Phrases:** listen and repeat, translate, build the sentence from tiles, tap what you hear, match pairs and speaking drills.
+- **🗣️ Talk:** Fritz asks *you* questions ("Hast du Geschwister?", "Was machst du für die Umwelt?"). Answer in your own words, and he accepts any sensible answer and suggests another natural way to say it. Then comes a role-play (baker, waiter, doctor, landlord, HR manager…).
+
+**These stay as in v1:** XP, combos, a daily goal, a streak, stars, and mistakes coming back at the end of a lesson. **🔁 Practice** reviews due words and phrases with spaced repetition.
+
+**Voice and microphone fixes:**
+
+- Fritz now avoids the odd "novelty" voices on macOS and prefers natural-sounding ones ("Natural", "Online", "Premium", "Enhanced", Google).
+- The mic says **"Speak now!"** the moment it's actually listening.
+- It keeps listening through short pauses and stops by itself about 1.5 seconds after you finish.
+- You can answer again straight away, even while Fritz is still talking.
+- Sound effects no longer clash with Fritz's voice.
+
+Version 1 is preserved as the git tag `v1.0.0`.
 
 ## Run it locally
 
@@ -25,57 +52,65 @@ cd sprich-mit-fritz
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000> in **Chrome, Edge or Safari**.
-The microphone needs `localhost` or `https`, so don't open the file directly.
+Then open <http://localhost:8000> in **Chrome, Edge or Safari**. The microphone needs `localhost` or `https`.
 
-## Put it on GitHub Pages (free hosting)
+## Deploying updates (GitHub Pages)
 
-1. Create an empty repository on GitHub, for example `sprich-mit-fritz`.
-2. Push this folder:
-   ```bash
-   cd sprich-mit-fritz
-   git init -b main
-   git add .
-   git commit -m "Sprich mit Fritz: speaking-first German course"
-   git remote add origin https://github.com/<your-username>/sprich-mit-fritz.git
-   git push -u origin main
-   ```
-3. On GitHub go to **Settings → Pages → Build and deployment**, set Source to **Deploy from a branch**, then pick **main** and **/ (root)**, and save.
-4. After about a minute the app is live at `https://<your-username>.github.io/sprich-mit-fritz/`.
+The site is served from the `main` branch. After changing files:
+
+```bash
+git add -A && git commit -m "Describe the change" && git push
+```
+
+The live site updates about a minute later. If you change JavaScript or CSS, bump the `?v=` number on the
+`<script>` and `<link>` tags in `index.html` so returning visitors don't get a cached old version.
 
 ## Browser support
 
 | Feature | Chrome / Edge | Safari (macOS, iOS) | Firefox |
 |---|---|---|---|
-| Fritz speaks (speech synthesis) | ✅ | ✅ | ✅ |
+| Fritz speaks | ✅ | ✅ | ✅ |
 | You speak (speech recognition) | ✅ (needs internet) | ✅ | ❌ (typing fallback) |
 
-Fritz's voice comes from the voices installed on the device. For the most natural sound, choose a German voice in ⚙️ Settings,
-such as "Google Deutsch" in Chrome or "Anna" on macOS/iOS. Add more voices under *System Settings → Accessibility → Spoken Content*.
+**For the best voice:**
+- **Edge** has the most natural free German voices ("Microsoft Katja/Conrad Online (Natural)").
+- On a **Mac**, install *Anna (Premium)* or *Petra (Premium)* under System Settings → Accessibility → Spoken Content → System voice → Manage Voices.
+- Pick the voice in ⚙️ Settings.
 
 ## Project layout
 
 ```
-index.html        page shell, header, settings dialog
-css/style.css     all styling and Fritz's animations
-js/lessons.js     ← the course: levels, lessons, phrases, role-plays (edit this to add content)
-js/match.js       forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildcards)
-js/speech.js      Web Speech API wrapper (voice output and microphone)
-js/buddy.js       Fritz: SVG cartoon, moods, talking mouth
-js/app.js         lesson engine, exercises, XP/streak/goal, spaced review, routing
+index.html           page shell, header, settings dialog
+css/style.css        styling and Fritz's animations
+js/course/base.js    W(), P(), Q() helpers for writing content
+js/course/a0.js …    one file per level, so it's easy to add units
+js/match.js          forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildcards)
+js/speech.js         Web Speech API: voice output and pause-aware listening
+js/buddy.js          Fritz: SVG cartoon, moods, talking mouth
+js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
 ```
 
-## Adding or editing lessons
+## Adding content
 
-Open `js/lessons.js` and copy a unit. A unit has:
+Open a level file in `js/course/` and copy a unit:
 
-- `phrases`: `{ de, en, tip? }`. These feed **all** of the exercise types automatically.
-- `dialogue.turns`: `{ de, en, expect: [...], model }`. In `expect`, `*` means "any words".
-  For example, `'ich komme aus *'` accepts *"Ich komme aus Kanada"*. Write patterns in lower case
-  and spell umlauts as `ae/oe/ue` and `ß` as `ss` (matching folds them anyway).
+```js
+{
+  id: "a1-pets", icon: "🐶", title: "Haustiere", sub: "Pets",
+  goal: "Talk about animals.",
+  words: [ W("der Hund", "dog", "🐶"), W("die Katze", "cat", "🐱"), /* … */ ],
+  phrases: [ P("Ich habe einen Hund.", "I have a dog."), /* … */ ],
+  questions: [ Q("Hast du ein Haustier?", "Do you have a pet?", "ja *|nein *|ich habe *", "Ja, ich habe eine Katze.") ],
+  dialogue: { scene: "…", turns: [ Q(…) ], outro: ["Tschüss!", "Bye!"] },
+}
+```
 
-## Ideas for next steps
+In answer patterns, `|` separates alternatives and `*` means "any words".
+Write patterns in lower case with `ae/oe/ue/ss` instead of `ä/ö/ü/ß`.
 
-- **AI free-talk mode**: open conversations with an LLM. This needs a small backend, such as a Cloudflare Worker, so the API key stays off GitHub Pages.
-- **Installable app (PWA)**: add a manifest and service worker so it works offline and installs on phones.
-- **Cloud sync**: save progress across devices.
+## Ideas for version 3
+
+- **AI conversation partner:** open-ended chat with an LLM. This needs a small backend, such as a Cloudflare Worker, to keep the API key secret.
+- **Studio-quality audio:** pre-recorded neural voice clips for every phrase.
+- **Installable app (PWA):** works offline and installs on phones.
+- **Cloud sync:** progress across devices.
