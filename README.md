@@ -45,6 +45,26 @@ A free, open-source web app for practising **spoken German** with Fritz, a carto
 
 Version 1 is preserved as the git tag `v1.0.0`.
 
+## 📱 On your phone
+
+The app is built phone-first, and you can **install it like an app**:
+
+- **iPhone (Safari):** open the site → tap **Share** → **Add to Home Screen**.
+- **Android (Chrome):** open the site → tap **⋮** → **Install app** (or *Add to Home screen*).
+
+**What's different on a phone:**
+
+- **Full-screen lessons** with a compact Fritz who doesn't repeat what's already on the card.
+- **🎤 in the bottom bar,** right under your thumb.
+- Big touch targets, a vibration on right and wrong answers (Android), and the screen stays awake during lessons.
+- The bottom bar steps aside while you type.
+- Works with the iPhone notch and home bar.
+
+**Tips:**
+- Use headphones, so the microphone doesn't hear Fritz.
+- Wait for the green **"Speak now!"** before talking.
+- If the microphone doesn't work from the home-screen icon on an iPhone, open the site in Safari instead.
+
 ## Run it locally
 
 ```bash
@@ -63,7 +83,7 @@ git add -A && git commit -m "Describe the change" && git push
 ```
 
 The live site updates about a minute later. If you change JavaScript or CSS, bump the `?v=` number on the
-`<script>` and `<link>` tags in `index.html` so returning visitors don't get a cached old version.
+`<script>` and `<link>` tags in `index.html`, and the `CACHE` name in `sw.js`, so returning visitors don't get a cached old version.
 
 ## Browser support
 
@@ -88,6 +108,9 @@ js/match.js          forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildc
 js/speech.js         Web Speech API: voice output and pause-aware listening
 js/buddy.js          Fritz: SVG cartoon, moods, talking mouth
 js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
+manifest.webmanifest app name and icons for "Add to Home Screen"
+sw.js                offline support (network first, so updates always show)
+icons/               app icons (made from Fritz's drawing)
 ```
 
 ## Adding content

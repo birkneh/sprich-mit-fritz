@@ -130,8 +130,12 @@
 
   // ---------- sound effects & celebrations ----------
   let actx = null;
+  // Short vibrations on Android phones (browsers only allow this after you've tapped the page).
+  const buzz = p => { try { if (p && SET.sfx && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (e) { /* no vibration */ } };
+
   function sfx(kind) {
     if (!SET.sfx) return;
+    buzz({ good: 18, bad: [35, 50, 35], win: [20, 40, 20, 40, 60] }[kind] || 0);
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       const t = actx.currentTime;
@@ -190,11 +194,26 @@
   };
 
   let interacted = false;
-  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { interacted = true; }, { capture: true, once: true }));
+  const unlockAudio = () => {
+    interacted = true;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      if (window.speechSynthesis && !speechSynthesis.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+    } catch (e) { /* audio not available */ }
+  };
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, once: true }));
 
   // ---------- microphone helper ----------
+  let autoStart = false;
+  const micState = st => { document.body.classList.toggle('mic-starting', st === 'starting'); document.body.classList.toggle('mic-rec', st === 'starting' || st === 'rec'); };
+
   async function listenInto(btn, fb) {
+    const auto = autoStart;
+    autoStart = false;
     if (Speech.isListening()) { Speech.stopListening(); return null; }
+    micState('starting');
+    buzz(10);
     Buddy.quiet();
     Buddy.set('thinking');
     Buddy.bubble('Moment …', 'Starting the microphone…');
@@ -204,6 +223,7 @@
       return await Speech.listen({
         onReady: () => {
           btn.classList.remove('starting');
+          micState('rec');
           Buddy.set('listening');
           Buddy.bubble('Ich höre zu …', 'I\'m listening, speak now!');
           fb.innerHTML = '<div class="interim ready">🎙️ Speak now!</div>';
@@ -211,11 +231,15 @@
         onInterim: t => { fb.innerHTML = `<div class="interim">🎧 „${esc(t)}…“</div>`; },
       });
     } catch (err) {
-      fb.innerHTML = `<div class="hint">${MIC_ERRORS[err && err.code] || 'Something went wrong with the microphone. Please try again.'}</div>`;
+      const code = err && err.code;
+      fb.innerHTML = auto && code !== 'not-allowed' && code !== 'network'
+        ? '<div class="hint">🎤 Tap the microphone when you\'re ready to answer.</div>'
+        : `<div class="hint">${MIC_ERRORS[code] || 'Something went wrong with the microphone. Please try again.'}</div>`;
       Buddy.set('thinking');
       return null;
     } finally {
       btn.classList.remove('rec', 'starting');
+      micState(null);
       if (Buddy.el.classList.contains('listening')) Buddy.set('idle');
     }
   }
@@ -334,8 +358,18 @@
   let S = null;
   let navId = 0;
 
+  let wakeLock = null;
+  const keepAwake = async on => {
+    try {
+      if (on && !wakeLock && navigator.wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+      if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (e) { /* not supported or not allowed */ }
+  };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S) keepAwake(true); });
+
   function startSession(kind, unit, part) {
     navId++;
+    keepAwake(true);
     Speech.stopAll();
     const items = kind === 'lesson' ? { words: buildWords, phrases: buildPhrases, talk: buildTalk }[part](unit)
       : kind === 'review' ? buildReview() : buildDaily();
@@ -385,10 +419,12 @@
       const el = $('#footer');
       el.className = `footer ${cls}`;
       el.innerHTML = `<div class="footer-in">${html}</div>`;
+      document.body.classList.toggle('has-foot-mic', !!$('[data-f=mic]', el));
     },
-    check(onCheck, { skipLabel = 'Skip', onSkip } = {}) {
-      this.set(`<button class="btn ghost" data-f="skip">${skipLabel}</button>${onCheck ? '<button class="btn primary" data-f="check" disabled>Check</button>' : '<span></span>'}`);
-      this.handlers = { check: onCheck, skip: onSkip };
+    check(onCheck, { skipLabel = 'Skip', onSkip, mic } = {}) {
+      const right = onCheck ? '<button class="btn primary" data-f="check" disabled>Check</button>' : mic ? footMic(mic) : '<span></span>';
+      this.set(`<button class="btn ghost" data-f="skip">${skipLabel}</button>${right}`);
+      this.handlers = { check: onCheck, skip: onSkip, mic: pressMic };
     },
     enable(on = true) { const b = $('[data-f=check]'); if (b) b.disabled = !on; },
     cont(label = 'Continue', fn = next, left = '') {
@@ -402,6 +438,10 @@
     },
     none(html = '') { this.set(html || '<span></span>'); this.handlers = {}; },
   };
+
+  // On phones the microphone button also sits in the bottom bar, where your thumb is.
+  const footMic = label => (Speech.canListen ? `<button class="btn foot-mic" data-f="mic"><span class="mic-ico">🎤</span><span class="mic-lbl">${label}</span></button>` : '<span></span>');
+  const pressMic = () => { const m = $('#ex [data-a=mic]'); if (m && !m.disabled) m.click(); };
 
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-f]');
@@ -472,6 +512,8 @@
     ex.onclick = null;
     ex.className = `ex ex-${it.type}`;
     const type = it.type === 'speak' && !Speech.canListen ? 'type' : it.type;
+    $('.session-body').dataset.type = type;
+    window.scrollTo(0, 0);
     let label = LABELS[type];
     if (type === 'learn') label = it.p.kind === 'w' ? '✨ New word' : '✨ New phrase';
     const head = `<div class="ex-label">${label}${it.retry ? ' <span class="pill warn">Let\'s try that again</span>' : ''}</div>`;
@@ -481,7 +523,7 @@
 
   /** In hands-free mode, start listening by itself once Fritz has finished asking. */
   function autoListen(btn, alive) {
-    if (SET.handsFree && Speech.canListen && Speech.micReady() && btn && !btn.disabled && alive() && !Speech.isListening()) btn.click();
+    if (SET.handsFree && Speech.canListen && Speech.micReady() && btn && !btn.disabled && alive() && !Speech.isListening() && !document.body.classList.contains('typing')) { autoStart = true; btn.click(); }
   }
 
   // --- New word or phrase: listen, slow down, say it ---
@@ -696,7 +738,7 @@
           .then(() => alive() && Buddy.set('idle'));
       }
     };
-    F.check(null, { skipLabel: 'Can\'t speak now', onSkip: next });
+    F.check(null, { skipLabel: 'Can\'t speak now', onSkip: next, mic: 'Speak' });
     Buddy.say(p.de, p.en);
   }
 
@@ -786,7 +828,7 @@
       }
     };
     $('form', ex).onsubmit = e => { e.preventDefault(); const v = input.value.trim(); if (!v || busy) return; input.value = ''; answer([v]); };
-    F.check(null, { skipLabel: 'Skip question', onSkip: () => grade(it, false, { title: 'Skipped. One way to answer:', detail: `<b lang="de">„${esc(q.model)}“</b>` }) });
+    F.check(null, { mic: 'Answer', skipLabel: 'Skip question', onSkip: () => grade(it, false, { title: 'Skipped. One way to answer:', detail: `<b lang="de">„${esc(q.model)}“</b>` }) });
     ask();
   }
 
@@ -806,7 +848,7 @@
       chat.scrollTop = chat.scrollHeight;
     };
     const turn = () => d.turns[ti];
-    const status = () => F.none(`<span class="turn-count">Turn ${Math.min(ti + 1, d.turns.length)} of ${d.turns.length}</span>`);
+    const status = () => { F.none(`<span class="turn-count">Turn ${Math.min(ti + 1, d.turns.length)} of ${d.turns.length}</span>${footMic('Answer')}`); F.handlers = { mic: pressMic }; };
 
     async function botTurn() {
       tries = 0; hinted = false;
@@ -838,7 +880,10 @@
         tries++;
         sfx('bad');
         fb.innerHTML = `<div class="hint">Fritz didn't expect that answer. ${tries >= 2 ? `Try something like: <b lang="de">„${esc(t.model)}“</b>` : 'Try again, or tap 💡 Hint.'}</div>`;
-        if (tries >= 2) F.cont('Skip this turn →', () => { S.dlg[ti] = 0; ti++; fb.innerHTML = ''; busy = false; if (ti < d.turns.length) botTurn(); else finish(); }, `<span class="turn-count">Turn ${ti + 1} of ${d.turns.length}</span>`);
+        if (tries >= 2) {
+          F.set(`<button class="btn ghost" data-f="skipturn">Skip turn →</button>${footMic('Try again')}`);
+          F.handlers = { mic: pressMic, skipturn: () => { S.dlg[ti] = 0; ti++; fb.innerHTML = ''; busy = false; if (ti < d.turns.length) botTurn(); else finish(); } };
+        }
         busy = false; // you can answer again straight away, even while Fritz is still talking
         const turnNow = ti;
         await Buddy.say('Hmm, das habe ich nicht ganz verstanden. Noch einmal, bitte!', 'Hmm, I didn\'t quite get that. Once more, please!', { mood: 'sad', delay: AFTER_SFX });
@@ -912,6 +957,8 @@
     const reviewList = S.kind === 'lesson' && S.part !== 'talk' ? (S.part === 'words' ? S.unit.wordCards : S.unit.phraseCards) : [];
     const talkPct = S.talkOK.length ? avg(S.talkOK) : null;
     $('#pfill').style.width = '100%';
+    $('.session-body').dataset.type = 'results';
+    document.body.classList.remove('typing', 'has-foot-mic');
     $('#ex').className = 'ex';
     $('#ex').innerHTML = `
       <div class="results">
@@ -967,6 +1014,8 @@
   function renderHome() {
     navId++;
     S = null;
+    keepAwake(false);
+    micState(null);
     Speech.stopAll();
     Speech.configure({ levelMul: 1 });
     document.body.classList.remove('in-session');
@@ -1070,6 +1119,19 @@
     }
     if (h === '#/talk') return startSession('daily');
     renderHome();
+  }
+
+  const touch = matchMedia('(pointer: coarse)');
+  document.addEventListener('focusin', e => {
+    if (!touch.matches || !e.target.matches('#ex input')) return;
+    document.body.classList.add('typing');
+    setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+  });
+  document.addEventListener('focusout', e => { if (e.target.matches('#ex input')) setTimeout(() => { if (!document.activeElement.matches('#ex input')) document.body.classList.remove('typing'); }, 100); });
+
+  // Installable app + offline use (only over https or on localhost).
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 
   window.addEventListener('hashchange', route);

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><radialGradient id="bg" cx="30%" cy="20%" r="90%"><stop offset="0" stop-color="#FFF6EC"/><stop offset="1" stop-color="#FFD9AE"/></radialGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(256 262) scale(2.15) translate(-100 -111)">
+        <g class="fox-head">
+          <g class="ear ear-l"><path d="M44 84 L52 16 L96 60 Z" fill="#EF8A2B"/><path d="M54 72 L58 34 L82 60 Z" fill="#FFE1BE"/></g>
+          <g class="ear ear-r"><path d="M156 84 L148 16 L104 60 Z" fill="#EF8A2B"/><path d="M146 72 L142 34 L118 60 Z" fill="#FFE1BE"/></g>
+          <ellipse cx="100" cy="110" rx="68" ry="60" fill="#F28C28"/>
+          <path d="M34 112 Q54 178 100 180 Q146 178 166 112 Q132 140 100 128 Q68 140 34 112 Z" fill="#FFF6EC"/>
+          <circle class="blush" cx="57" cy="132" r="9" fill="#FF8FA0"/>
+          <circle class="blush" cx="143" cy="132" r="9" fill="#FF8FA0"/>
+          
+          <g class="eyes eyes-open">
+            <ellipse cx="74" cy="106" rx="8.5" ry="10.5" fill="#2B2D42"/><circle cx="77.5" cy="101.5" r="3.2" fill="#fff"/>
+            <ellipse cx="126" cy="106" rx="8.5" ry="10.5" fill="#2B2D42"/><circle cx="129.5" cy="101.5" r="3.2" fill="#fff"/>
+          </g>
+          
+          <ellipse cx="100" cy="129" rx="9.5" ry="6.5" fill="#2B2D42"/>
+          <path class="mouth mouth-closed" d="M87 143 Q100 154 113 143" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+          
+          
+        </g>
+        <g class="scarf">
+          <path d="M52 170 Q100 194 148 170 L150 179 Q100 203 50 179 Z" fill="#222"/>
+          <path d="M50 179 Q100 203 150 179 L151 188 Q100 212 49 188 Z" fill="#D62828"/>
+          <path d="M49 188 Q100 212 151 188 L151 197 Q100 221 49 197 Z" fill="#F6C324"/>
+        </g>
+      </g></svg>
