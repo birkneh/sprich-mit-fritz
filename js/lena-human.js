@@ -558,9 +558,28 @@ const MODELS = {
 const MODEL_NAME = new URLSearchParams(location.search).get('model') || 'mpfb';
 const MODEL = MODELS[MODEL_NAME] || MODELS.mpfb;
 if (head) {
+  // If her download stops (a dropped connection, a phone short of memory), don't leave "53%" on
+  // screen for ever: after 20 s without progress, offer to try again.
+  let lastProgress = Date.now();
+  const watchdog = setInterval(() => {
+    if (stage.classList.contains('ready') || stage.classList.contains('no-video')) return clearInterval(watchdog);
+    if (Date.now() - lastProgress < 20000) return;
+    clearInterval(watchdog);
+    stage.querySelector('.call-loading b').textContent = 'Lena\'s video stopped loading. Tap here to try again.';
+    stage.querySelector('.call-spin').style.display = 'none';
+    const box = stage.querySelector('.call-loading');
+    box.style.pointerEvents = 'auto';
+    box.style.cursor = 'pointer';
+    box.addEventListener('click', () => location.reload(), { once: true });
+  }, 2000);
   head.showAvatar(
     { body: 'F', avatarMood: 'happy', lipsyncLang: 'de', ...MODEL },
-    ev => { if (ev && ev.lengthComputable) pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`; },
+    ev => {
+      lastProgress = Date.now();
+      if (!ev || !ev.lengthComputable) return;
+      pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`;
+      if (ev.loaded >= ev.total) clearInterval(watchdog); // all here: building her on a slow phone can take a while
+    },
   ).then(() => {
     tune();
     if (MODEL === MODELS.mpfb) naturalMouth(); // shaped for her model's mouth

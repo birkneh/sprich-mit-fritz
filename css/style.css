@@ -702,6 +702,7 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .call-spin { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, .35); border-top-color: #fff; animation: spin 1s linear infinite; }
 .call-stage.no-video .call-spin { display: none; }
 .call-pct { font-weight: 800; opacity: .85; }
+.call-loading b { padding: 0 24px; text-align: center; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .call-top { position: absolute; z-index: 3; left: 18px; top: 16px; pointer-events: none; }
