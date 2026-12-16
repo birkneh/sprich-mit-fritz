@@ -1,15 +1,18 @@
 """Record every German line in the app and write <out>/clips.js. Then run tools/make_mouth.py <out>.
 
 Fritz (v2.2 / v3.0):  python tools/make_audio.py de_DE-thorsten-high.onnx           (Piper, free, offline)
-Lena (v4.2):          python tools/make_audio.py azure:de-DE-SeraphinaMultilingualNeural --tutor js/tutor-lena.js --out audio-lena
+Lena (v4.2):          python tools/make_audio.py eleven:<voice id> --tutor js/tutor-lena.js --out audio-lena
 
-Lena's voice is a Microsoft Azure neural voice. It needs your own Azure Speech key, set in the
-terminal first (never put it in a file in this folder):
+Lena's voice comes from ElevenLabs (or Microsoft Azure: azure:<voice name>). Both need your own key,
+set in the terminal first (never put it in a file in this folder):
+    export ELEVENLABS_API_KEY=...
     export AZURE_SPEECH_KEY=...   AZURE_SPEECH_REGION=westeurope   (the region of your Speech resource)
-To hear every German female voice and pick one:
-    python tools/make_audio.py azure --samples      → tools/.work/samples/index.html
-The free tier (F0) allows only a few requests a minute, so a full recording takes about an hour;
-it can be stopped and run again, and carries on where it stopped.
+To hear the women's voices and pick one (writes tools/.work/samples/index.html):
+    python tools/make_audio.py eleven --samples        (about 100 characters per voice)
+    python tools/make_audio.py azure --samples
+ElevenLabs model: add it after the voice id, e.g. eleven:<id>:eleven_turbo_v2_5 (half the credits);
+the default, eleven_multilingual_v2, sounds best. A recording can be stopped and run again: it
+carries on where it stopped, and the old voice stays until every line has the new one.
 """
 import argparse, html, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, wave, warnings
 warnings.filterwarnings('ignore')
@@ -19,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 ap = argparse.ArgumentParser()
 ap.add_argument('model', help="Piper voice (.onnx), or azure:<voice name>")
-ap.add_argument('--samples', action='store_true', help='Azure: record two lines in every German female voice, to choose one')
+ap.add_argument('--samples', action='store_true', help='record one line in every female voice (eleven or azure), to choose one')
 ap.add_argument('--out', default='audio', help='folder for the clips (relative to the app)')
 ap.add_argument('--tutor', help="a js/tutor-*.js file: record that tutor's version of every line")
 args = ap.parse_args()
@@ -55,6 +58,31 @@ def azure_wav(voice, text, dst):
     audio = azure('v1', ssml.encode('utf-8'), {'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm'})
     open(dst, 'wb').write(audio)
 
+# ---------- ElevenLabs ----------
+EL_KEY = os.environ.get('ELEVENLABS_API_KEY', '')
+def eleven(path, body=None):
+    if not EL_KEY: sys.exit('Set ELEVENLABS_API_KEY in this terminal first (see the top of this file).')
+    req = urllib.request.Request('https://api.elevenlabs.io/v1/' + path, data=json.dumps(body).encode() if body else None,
+                                 headers={'xi-api-key': EL_KEY, 'Content-Type': 'application/json', 'User-Agent': 'make_audio'})
+    for attempt in range(8):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r: return r.read()
+        except urllib.error.HTTPError as e:
+            msg = e.read()[:300].decode('utf-8', 'replace')
+            if e.code in (429, 500, 502, 503, 504): time.sleep(min(60, 3 * 2 ** attempt)); continue
+            if e.code == 401: sys.exit('ElevenLabs refused the key, or the plan has no characters left: ' + msg)
+            sys.exit(f'ElevenLabs error {e.code}: {msg}')
+        except urllib.error.URLError: time.sleep(5)
+    sys.exit('ElevenLabs did not answer; try again later (the recording carries on where it stopped).')
+
+def eleven_wav(voice, text, dst, model='eleven_multilingual_v2'):
+    # Steady (the same voice in all 1,000 lines), close to the original, warm, a touch unhurried.
+    pcm = eleven(f'text-to-speech/{voice}?output_format=pcm_24000', {
+        'text': text, 'model_id': model,
+        'voice_settings': {'stability': 0.55, 'similarity_boost': 0.8, 'style': 0.15, 'use_speaker_boost': True, 'speed': 0.95}})
+    with wave.open(dst, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+
 def norm(t): return re.sub(r'\s+', ' ', t).strip()
 def fnv(t):  # must match Speech.hash in js/speech.js
     h = 0x811c9dc5
@@ -78,14 +106,20 @@ def collect():
     return out
 
 if args.samples:
-    voices = json.loads(azure('voices/list'))
-    voices = [v for v in voices if v.get('Locale') == 'de-DE' and v.get('Gender') == 'Female']
     out = os.path.join(SP, 'samples'); os.makedirs(out, exist_ok=True)
     line = 'Hallo! Ich bin Lena, deine Deutschlehrerin. Wie geht es dir heute? Super, das hast du sehr gut gesagt!'
+    if MODEL.startswith('eleven'):
+        voices = [v for v in json.loads(eleven('voices'))['voices'] if (v.get('labels') or {}).get('gender') == 'female']
+        voices = [{'ShortName': f"{v['name'].split(' ')[0]}-{v['voice_id']}", 'id': v['voice_id'],
+                   'VoiceType': ', '.join(x for x in [(v.get('labels') or {}).get('accent'), (v.get('labels') or {}).get('description') or (v.get('labels') or {}).get('descriptive')] if x)} for v in voices]
+    else:
+        voices = json.loads(azure('voices/list'))
+        voices = [v for v in voices if v.get('Locale') == 'de-DE' and v.get('Gender') == 'Female']
     rows = []
     for v in voices:
         name = v['ShortName']; wav = os.path.join(out, name + '.wav'); m4a = os.path.join(out, name + '.m4a')
-        azure_wav(name, line, wav)
+        if 'id' in v: eleven_wav(v['id'], line, wav)
+        else: azure_wav(name, line, wav)
         subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '64000', wav, m4a], check=True); os.remove(wav)
         rows.append(f'<p><b>{html.escape(name)}</b> <small>{html.escape(v.get("VoiceType", ""))}</small><br><audio controls src="{html.escape(name)}.m4a"></audio></p>')
         print('sample', name, flush=True)
@@ -108,9 +142,14 @@ for t in texts:
     hashes[h] = t
 
 AZURE = MODEL.startswith('azure:') and MODEL[6:]
-if AZURE:
+ELEVEN = MODEL.startswith('eleven:') and MODEL[7:].split(':')
+if ELEVEN:
+    ELEVEN = (ELEVEN[0], ELEVEN[1] if len(ELEVEN) > 1 else 'eleven_multilingual_v2')
+    AZURE = None
+CLOUD = AZURE or (ELEVEN and 'eleven-' + ELEVEN[0])
+if CLOUD:
     # Record into a work folder first, so the old voice stays until every line has the new one.
-    FINAL, OUT = OUT, os.path.join(SP, 'rec-' + AZURE)
+    FINAL, OUT = OUT, os.path.join(SP, 'rec-' + CLOUD)
     os.makedirs(OUT, exist_ok=True)
     print(f'{len(hashes)} lines, {sum(len(t) for t in hashes.values())} characters', flush=True)
 else:
@@ -127,7 +166,9 @@ for i, (h, t) in enumerate(hashes.items()):
     dst = os.path.join(OUT, f'{h}.m4a')
     if os.path.exists(dst): continue
     wav = os.path.join(TMP, f'{h}.wav')
-    if AZURE:
+    if ELEVEN:
+        eleven_wav(ELEVEN[0], speakable(t), wav, ELEVEN[1])
+    elif AZURE:
         azure_wav(AZURE, speakable(t), wav)
     else:
         with wave.open(wav, 'wb') as wf:
@@ -137,7 +178,7 @@ for i, (h, t) in enumerate(hashes.items()):
     if made % 100 == 0: print(f'{made} done, {time.time()-t0:.0f}s', flush=True)
 
 keep = set(hashes)
-if AZURE:  # every line is recorded: now replace the old voice
+if CLOUD:  # every line is recorded: now replace the old voice
     for f in os.listdir(FINAL):
         if f.endswith('.m4a'): os.remove(os.path.join(FINAL, f))
     for f in os.listdir(OUT):
@@ -150,7 +191,7 @@ for f in os.listdir(OUT):
 
 with open(os.path.join(OUT, 'clips.js'), 'w') as f:
     f.write(f'// Generated by tools/make_audio.py from {os.path.basename(MODEL)}: recorded lines (FNV-1a hashes of the German text).\n')
-    f.write(f'const CLIPS_VERSION = {2 if AZURE else 1};  // in the clips\' links: a new voice must not come from old caches\n')
+    f.write(f'const CLIPS_VERSION = {2 if CLOUD else 1};  // in the clips\' links: a new voice must not come from old caches\n')
     f.write('const CLIPS = "' + ' '.join(sorted(keep)) + '";\n')
 size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
 print(f'made {made}, total {len(keep)} clips, {size/1e6:.1f} MB, {time.time()-t0:.0f}s')
