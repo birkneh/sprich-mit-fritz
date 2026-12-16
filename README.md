@@ -9,11 +9,18 @@ A free, open-source web app for practising **spoken German** with a tutor who ta
 | **Fritz v2.2** (classic) | https://birkneh.github.io/sprich-mit-fritz/ | Fritz, a flat cartoon fox |
 | **Fritz v3.0 (3D)** | https://birkneh.github.io/sprich-mit-fritz/3d/ | Fritz as a 3D toy fox, drawn live |
 | **Lena v4.0 (3D doll)** | https://birkneh.github.io/sprich-mit-fritz/lena-doll/ | Lena as a doll-like 3D teacher in her living room |
-| **Lena v4.1.1 (video call)** | https://birkneh.github.io/sprich-mit-fritz/lena/ | Lena as a realistic 3D woman: the lesson is a video call with her |
+| **Lena v4.2 (video call)** | https://birkneh.github.io/sprich-mit-fritz/lena/ | Lena as a realistic 3D woman: the lesson is a video call with her, and she looks at you and reacts as you speak |
 
-All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0*, *Lena v4.0* and *Lena v4.1.1*. (A Home Screen icon keeps the name it was given: to see the new name, remove the icon and add it again from Safari.)
+All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0*, *Lena v4.0* and *Lena v4.2*. (A Home Screen icon keeps the name it was given: to see the new name, remove the icon and add it again from Safari.)
 
-**What Lena does (v4.1.1):**
+**What's new in Lena v4.2:**
+
+- **She looks at you:** her eyes are aimed at the camera, that is at you, every frame, so they stay on you while her head moves. Like real eyes they make tiny shifts every second or so, and she glances away now and then while she talks or waits, but never while you're speaking.
+- **She listens like a person:** while you talk she tilts her head towards you, raises her brows when you start, and nods along (sometimes with a little smile, an "mhm").
+- **Cut in any time:** tap her while she's talking and she stops at once; in hands-free mode the microphone then opens if it's your turn. On a computer, hands-free also starts with the very first question if the site already has microphone permission.
+- **Smoother:** drawn at 60 frames a second (30 if a phone can't keep up), and her head and body drift slowly instead of jumping to a new position every second.
+
+**What Lena does (v4.1 and later):**
 
 - **A real-looking person:** a realistic 3D woman who breathes, blinks, keeps eye contact, shifts her posture and moves her lips to German sounds in time with her recorded voice. She smiles and sometimes gives a thumbs-up when you're right, looks thoughtful when you're not, raises a finger while she explains and waves when you tap her.
 - **A video call:** her video fills the screen in front of a softly blurred living room. On a computer the lesson floats on a glass panel beside her; on a phone she fills the top half and the lesson scrolls underneath.
@@ -164,7 +171,7 @@ The live site updates about a minute later. If you change JavaScript or CSS, bum
 index.html           Fritz v2.2 (classic): page shell, header, settings dialog
 3d/index.html        Fritz v3.0 (3D fox): made from index.html by tools/make_pages.py; don't edit it by hand
 lena-doll/index.html Lena v4.0 (3D doll): also made by tools/make_pages.py
-lena/index.html      Lena v4.1.1 (video call): also made by tools/make_pages.py
+lena/index.html      Lena v4.2 (video call): also made by tools/make_pages.py
 3d/, lena-doll/, lena/manifest.webmanifest  Home Screen names and icons for those versions
 css/style.css        styling and Fritz's animations
 js/course/base.js    W(), P(), Q() helpers for writing content
@@ -179,8 +186,8 @@ js/buddy.js          Fritz: SVG cartoon, moods, talking mouth, speech bubble
 js/fox3d.js          3D Fritz (three.js): body, moods, lip-sync, blinking, tail; sits on top of buddy.js
 js/lena3d.js         3D Lena and her living room (three.js): poses, moods, lip-sync, gestures
 js/lena-stage.js     Lena v4.0's fixed video panel with captions
-js/lena-call.js      Lena v4.1.1's video-call screen: call bar and timer, captions, your "Du" tile
-js/lena-human.js     Lena v4.1.1 herself: TalkingHead + avatars/lena.glb, lip-sync timed from audio-lena/mouth.js
+js/lena-call.js      Lena's video-call screen (v4.1+): call bar and timer, captions, your "Du" tile
+js/lena-human.js     Lena (v4.2) herself: TalkingHead + avatars/lena.glb, lip-sync timed from audio-lena/mouth.js
 avatars/lena.glb     the realistic 3D woman (CC0, from TalkingHead's mpfb.glb)
 js/tutor-lena.js     turns Fritz's lines into Lena's (name, pronouns), shared with the recording tool
 audio-lena/          Lena's recordings, clips.js and mouth.js

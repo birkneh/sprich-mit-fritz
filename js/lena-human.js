@@ -1,5 +1,5 @@
 /*
- * Lena v4.1: a realistic 3D woman on a video call.
+ * Lena v4.2: a realistic 3D woman on a video call, who looks at you and reacts as you speak.
  *
  *  Model: avatars/lena.glb, the MPFB/MakeHuman avatar from the TalkingHead project (CC0),
  *         slimmed for phones by tools/slim_avatar.py.
@@ -10,6 +10,13 @@
  * silent switch). When a clip starts, speech.js sends 'fritz:speak'; here we work out when each
  * word is said (from the clip's loudness track in audio-lena/mouth.js) and let TalkingHead move
  * her lips to German visemes, word by word, in time with the sound. The caption words light up too.
+ *
+ * New in v4.2:
+ *  - Eye contact: her eyes are aimed at the camera (that is, at you) every frame, so they stay on
+ *    you while her head moves, with the tiny shifts real eyes make and the odd natural glance away.
+ *  - She listens like a person: while you talk she nods along, tilts her head and raises her brows.
+ *  - Tap her while she's talking to cut in: she stops at once and listens (in hands-free mode).
+ *  - Smoother: 60 frames a second (30 if a phone can't keep up), slower, calmer head and body motion.
  */
 import * as THREE from 'three';
 import { TalkingHead } from 'talkinghead';
@@ -35,7 +42,7 @@ try {
     cameraView: 'upper',
     cameraRotateEnable: false,
     modelPixelRatio: Math.min(phone ? 1.6 : 2, dpr) / dpr, // sharp, but light enough for phones
-    modelFPS: phone ? 30 : 45,
+    modelFPS: 70, // every frame of a 60 Hz screen (60 would skip some); see smooth() for slow phones
     // Warm, soft living-room light (the scene's reflections are turned down in tune() below).
     lightAmbientColor: 0xfff0e4,
     lightAmbientIntensity: 1.3,
@@ -44,10 +51,6 @@ try {
     lightDirectPhi: 1.0,
     lightDirectTheta: 2.1,
     lightSpotIntensity: 0,
-    avatarIdleEyeContact: 0.85,   // she mostly looks at you, with natural glances away
-    avatarIdleHeadMove: 0.3,
-    avatarSpeakingEyeContact: 0.95,
-    avatarSpeakingHeadMove: 0.45,
   });
 } catch (e) {
   failed('Video needs WebGL — the lesson works without it.');
@@ -57,16 +60,21 @@ if (head) head.speakWithHands = () => {};
 
 // Calmer moods for a face-to-face call: eyes level with yours (not looking down), a small even
 // smile, no random lip twitches (they read as a smirk), and the head turned away less.
+// Smoother (v4.2): her head moved to a new random spot every 0–1 s while talking, which looked
+// twitchy; now it drifts slowly. She shifts her weight now and then, but no big pose changes.
+// Her eyes are run by gaze() below, so TalkingHead's own eye animation is switched off.
+const POSE = { name: 'pose', alt: [{ p: 0.6, delay: [15000, 45000], vs: { pose: ['side'] } }, { delay: [15000, 45000], vs: { pose: ['straight'] } }] };
 if (head) {
   for (const mood of Object.values(head.animMoods)) {
     mood.baseline = { ...mood.baseline, eyesLookDown: 0 };
-    mood.anims = mood.anims.filter(a => a.name !== 'mouth');
+    mood.anims = mood.anims.filter(a => a.name !== 'mouth' && a.name !== 'eyes').map(a => (a.name === 'pose' ? POSE : a));
     for (const a of mood.anims) {
-      if (a.name !== 'head') continue;
-      for (const k of ['idle', 'speaking']) {
-        const vs = a[k] && a[k].vs;
-        if (vs && vs.bodyRotateY) vs.bodyRotateY = [[-0.12, 0.12]];
+      if (a.name === 'head') {
+        a.idle = { dt: [[1500, 4000]], vs: { bodyRotateX: [[-0.03, 0.06]], bodyRotateY: [[-0.1, 0.1]], bodyRotateZ: [[-0.05, 0.05]] } };
+        a.speaking = { dt: [[700, 1700]], vs: { bodyRotateX: [[-0.03, 0.08]], bodyRotateY: [[-0.08, 0.08]], bodyRotateZ: [[-0.06, 0.06]] } };
+        delete a.delay;
       }
+      if (a.name === 'misc') a.dt = [[400, 900], [1500, 5000, 2]];
     }
   }
   head.animMoods.happy.baseline.mouthSmile = 0.14;
@@ -96,13 +104,23 @@ function onMood() {
   lastMood = mood;
   if (mood === 'happy') face(pick(['😊', '😀', '🙂', '😊', '👍'])); // a thumbs-up now and then, mostly smiles
   else if (mood === 'sad') face(pick(['🤔', '🙂']));
-  else if (mood === 'listening') { head.makeEyeContact(8000); face('🙂'); } // all ears, looking at you
+  else if (mood === 'listening') face('🙂'); // all ears (see listening() below)
   else if (mood === 'thinking') head.lookAtCamera(1500);
 }
 new MutationObserver(onMood).observe(Buddy.el, { attributes: true, attributeFilter: ['class'] });
 
 // Tap her: she waves (Buddy also says one of her friendly lines).
 stage.querySelector('.buddy-figure').addEventListener('click', () => { if (!Buddy.el.classList.contains('listening')) face('👋'); });
+
+// Tap her while she's talking to cut in, as on a real call: she stops mid-sentence, nods, and
+// (in hands-free mode) the microphone opens if it's your turn. Runs before the wave above.
+stage.addEventListener('click', e => {
+  if (!Buddy.el.classList.contains('talking') || e.target.closest('.call-top')) return;
+  e.stopPropagation();
+  e.preventDefault();
+  Speech.stopSpeaking();
+  if (head && head.armature) nod();
+}, true);
 
 // ---------- lip-sync ----------
 const WORD = /[\p{L}\p{N}]/u;
@@ -185,6 +203,7 @@ window.addEventListener('fritz:speak', e => {
   if (!words.length || !ms) return;
   const spans = synth ? [[0, ms * rate]] : voicedSpans(hash, ms);
   const { times, durs } = wordTimes(words, spans);
+  if (gaze) gaze.speaking(words.length);
   // Now and then, on a longer sentence, the teacher's raised index finger.
   if (words.length >= 7 && !head.gesture && Math.random() < 0.3) setTimeout(() => { if (!head.gesture) head.playGesture('index', 1.8, Math.random() < 0.5); }, 350);
   const scale = 1 / (rate || 1);
@@ -218,6 +237,7 @@ function softenVisemes() {
 
 window.addEventListener('fritz:hush', () => {
   karaokeDone();
+  if (gaze && !attending) gaze.set('idle');
   if (head && head.armature && head.isSpeaking) head.stopSpeaking();
 });
 
@@ -289,6 +309,142 @@ function frame() {
   head.setView('upper', small ? { cameraDistance: -1.5, cameraY: -0.45 } : { cameraDistance: -0.4, cameraY: -0.12 });
 }
 
+// ---------- v4.2: eye contact ----------
+// TalkingHead's eye contact is a rough guess from the head's angle. Here each eyeball is aimed at
+// the camera itself (the camera is you) every frame, just before drawing: when her head moves,
+// her eyes stay on you, as real eyes do. On top of that, what real eyes do in a conversation:
+// tiny shifts every second or so (now towards one of your eyes, now the other), a glance away
+// now and then while she talks or waits (never while you're speaking), and blinks with big moves.
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+let gaze = null;
+function makeGaze() {
+  const eyes = ['LeftEye', 'RightEye'].map(n => head.armature.getObjectByName(n));
+  if (eyes.some(b => !b || !b.parent)) return null;
+  const hb = eyes[0].parent; // the head bone
+  const q0 = eyes.map(b => b.quaternion.clone());
+  const rest = q0.map(q => new THREE.Vector3(0, 1, 0).applyQuaternion(q)); // where each eye looks, in the head's frame
+  // The eyeballs are turned by their bones; the lids, lashes and brows follow by face shapes.
+  const balls = [], lids = [];
+  head.armature.traverse(o => { if (o.isMesh && o.morphTargetDictionary && 'eyeLookUpLeft' in o.morphTargetDictionary) (o.name === 'Humanhigh-poly' ? balls : lids).push(o); });
+  const LOOK = ['eyeLookUpLeft', 'eyeLookUpRight', 'eyeLookDownLeft', 'eyeLookDownRight', 'eyeLookInLeft', 'eyeLookInRight', 'eyeLookOutLeft', 'eyeLookOutRight', 'eyesLookUp', 'eyesLookDown'];
+  const setM = (o, k, v) => { const i = o.morphTargetDictionary[k]; if (i !== undefined) o.morphTargetInfluences[i] = v; };
+  const P = new THREE.Vector3(), C = new THREE.Vector3(), D = new THREE.Vector3(), R = new THREE.Vector3(), U = new THREE.Vector3();
+  const Qh = new THREE.Quaternion(), Qd = new THREE.Quaternion(), Qp = new THREE.Quaternion();
+  const MAX = 0.42; // radians; beyond this the eyes stop turning
+  let mode = 'idle', tx = 0, ty = 0, cx = 0, cy = 0, away = 0, nextShift = 0, side = 1, last = performance.now();
+
+  const blink = () => head.animQueue.push(head.animFactory({ name: 'blink1', dt: [50, 90, 110], vs: { eyeBlinkLeft: [1, 1, 0], eyeBlinkRight: [1, 1, 0] } }));
+  const look = (x, y) => { if (Math.hypot(x - tx, y - ty) > 0.08 && Math.random() < 0.6) blink(); tx = x; ty = y; };
+  const glance = (ms, up) => { // a natural look away: to the side, and up when she's thinking
+    if (mode === 'listen') return;
+    side = Math.random() < 0.5 ? -1 : 1;
+    look(side * (0.14 + Math.random() * 0.12), up ? 0.07 + Math.random() * 0.06 : -0.04 + Math.random() * 0.08);
+    away = performance.now() + ms;
+  };
+
+  function update() {
+    const now = performance.now(), dt = Math.min(100, now - last);
+    last = now;
+    if (away && now > away) { away = 0; look(0, 0); }
+    if (!away && now > nextShift) {
+      side = -side;
+      tx = side * 0.009 + (Math.random() - 0.5) * 0.006; // one of your eyes, then the other
+      ty = (Math.random() - 0.5) * 0.006;
+      nextShift = now + 600 + Math.random() * 1400;
+      if (mode === 'idle' && Math.random() < 0.06) glance(500 + Math.random() * 700, false); // about every 20 s
+    }
+    const k = 1 - Math.exp(-dt / 30); // eyes jump quickly (a saccade takes about 30 ms)
+    cx += (tx - cx) * k; cy += (ty - cy) * k;
+
+    hb.updateWorldMatrix(true, false);
+    hb.getWorldQuaternion(Qh).invert();
+    head.camera.getWorldPosition(C);
+    R.set(1, 0, 0).applyQuaternion(head.camera.quaternion);
+    U.set(0, 1, 0).applyQuaternion(head.camera.quaternion);
+    let pitch = 0;
+    eyes.forEach((b, i) => {
+      P.copy(b.position).applyMatrix4(hb.matrixWorld);
+      const dist = P.distanceTo(C);
+      D.copy(C).addScaledVector(R, cx * dist).addScaledVector(U, cy * dist).sub(P).normalize().applyQuaternion(Qh);
+      Qd.setFromUnitVectors(rest[i], D);
+      const ang = rest[i].angleTo(D);
+      if (ang > MAX) Qd.copy(Qp.identity().slerp(Qd, MAX / ang));
+      b.quaternion.copy(Qd).multiply(q0[i]);
+      D.copy(rest[i]).applyQuaternion(Qd);
+      pitch += (Math.asin(clamp(D.y, -1, 1)) - Math.asin(clamp(rest[i].y, -1, 1))) / 2;
+    });
+    const up = clamp(pitch / 0.4, 0, 1), down = clamp(-pitch / 0.4, 0, 1);
+    for (const o of balls) for (const m of LOOK) setM(o, m, 0);
+    for (const o of lids) {
+      for (const m of LOOK) setM(o, m, 0);
+      setM(o, 'eyeLookUpLeft', up * 0.7); setM(o, 'eyeLookUpRight', up * 0.7);
+      setM(o, 'eyeLookDownLeft', down * 0.8); setM(o, 'eyeLookDownRight', down * 0.8);
+    }
+  }
+
+  return {
+    update,
+    set(m) { mode = m; if (m === 'listen' && away) { away = 0; look(0, 0); } },
+    // Speakers often look away briefly as they start a longer sentence, then back at you.
+    speaking(n) { mode = 'speak'; if (n >= 6 && Math.random() < 0.3) setTimeout(() => glance(450 + Math.random() * 350, true), 120); },
+  };
+}
+
+// ---------- v4.2: listening like a person ----------
+const nod = (deep = false) => head.animQueue.push(head.animFactory(deep
+  ? { name: 'nod', dt: [260, 230, 260, 420], vs: { headRotateX: [0.08, 0.02, 0.06, 0] } }
+  : { name: 'nod', dt: [300, 420], vs: { headRotateX: [0.055, 0] } }));
+let heardWords = 0, lastNod = 0, nodGap = 2000, attending = false;
+function listening(on) {
+  if (on === attending || !head || !head.armature) return;
+  attending = on;
+  if (gaze) gaze.set(on ? 'listen' : 'idle');
+  head.animQueue = head.animQueue.filter(a => a.template.name !== 'attend');
+  // While you talk she tilts her head a little towards you; it comes back when you're done.
+  head.animQueue.push(head.animFactory(on
+    ? { name: 'attend', dt: [700, 600000], vs: { headRotateZ: [0.045, 0.045] } }
+    : { name: 'attend', dt: [600], vs: { headRotateZ: [0] } }));
+  heardWords = 0;
+}
+new MutationObserver(() => {
+  const c = document.body.classList;
+  listening(c.contains('mic-rec') && !c.contains('mic-starting'));
+}).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+window.addEventListener('fritz:heard', e => {
+  if (!head || !head.armature || !attending) return;
+  const n = norm(e.detail && e.detail.text).split(' ').filter(Boolean).length, now = performance.now();
+  if (!heardWords && n) { // you've started: brows up a touch, "I'm with you"
+    head.animQueue.push(head.animFactory({ name: 'ah', dt: [250, 900, 600], vs: { browInnerUp: [0.22, 0.22, 0] } }));
+    lastNod = now;
+  } else if (n >= heardWords + 2 && now - lastNod > nodGap) { // more words: a nod, now and then a smile ("mhm")
+    lastNod = now;
+    nodGap = 1700 + Math.random() * 1300; // not like clockwork
+    nod(Math.random() < 0.25);
+    if (Math.random() < 0.35) head.animQueue.push(head.animFactory({ name: 'mhm', dt: [300, 700, 500], vs: { mouthSmile: [0.14, 0.14, 0] } }));
+  } else return;
+  heardWords = n;
+});
+
+// ---------- v4.2: smooth motion ----------
+// Draw every frame of the screen (60 a second); if a phone can't keep up for a few seconds,
+// draw every other frame (30 a second): steady looks smoother than stuttering.
+function smooth() {
+  let frames = 0, slow = 0;
+  const draw = head.render.bind(head);
+  head.render = () => {
+    frames++;
+    if (gaze) { try { gaze.update(); } catch (e) { gaze = null; console.warn('[Lena] gaze', e); } }
+    draw();
+  };
+  setInterval(() => {
+    const fps = frames;
+    frames = 0;
+    if (document.hidden || !head.isRunning || head.animFrameDur > 20) return;
+    slow = fps < 42 ? slow + 1 : 0;
+    if (slow >= 4) head.animFrameDur = 1000 / 34;
+  }, 1000);
+}
+
 // ---------- go ----------
 if (head) {
   head.showAvatar(
@@ -299,12 +455,14 @@ if (head) {
     ev => { if (ev && ev.lengthComputable) pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`; },
   ).then(() => {
     tune();
+    gaze = makeGaze();
+    smooth();
     frame();
     matchMedia('(max-width: 820px)').addEventListener('change', frame);
     stage.classList.add('ready');
     head.lookAtCamera(2500);
     setTimeout(() => face('👋'), 500);
-    window.Lena = { head, face };
+    window.Lena = { head, face, nod, get gaze() { return gaze; } };
   }).catch(err => {
     console.warn('[Lena] avatar', err);
     failed('Lena\'s video couldn\'t load. The lesson works without it.');

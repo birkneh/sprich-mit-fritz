@@ -1,5 +1,5 @@
 /*
- * Lena v4.1: the lesson is a video call with Lena.
+ * Lena v4.1+: the lesson is a video call with Lena.
  *  - Her video fills the screen (behind the lesson on a computer, the top half on a phone),
  *    with a softly blurred living room behind her, like a real call.
  *  - Her words appear as live captions, each word lighting up as she says it (js/lena-human.js).
@@ -19,6 +19,7 @@
     <div class="call-top">
       <span class="call-chip"><i class="call-dot"></i><b>Lena</b><span class="call-role"> · Deutschlehrerin</span><span class="call-time">00:00</span></span>
     </div>
+    <div class="call-cutin" aria-hidden="true">✋ Tap Lena to cut in</div>
     <div class="call-you" aria-live="polite">
       <span class="you-mic"><i></i><i></i><i></i><i></i></span>
       <span class="you-txt"><b>Du</b><span class="you-heard"></span></span>
@@ -47,6 +48,15 @@
     clearTimeout(clearTimer);
     clearTimer = setTimeout(() => { you.classList.remove('has-words'); heard.textContent = ''; }, 2600);
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // While she talks you can tap her to cut in (js/lena-human.js). The tile says so; the first few
+  // times, a hint over the video says so too.
+  let hints = 0;
+  window.addEventListener('fritz:speak', () => {
+    stage.classList.add('she-talks');
+    stage.classList.toggle('show-cutin', hints++ < 3);
+  });
+  window.addEventListener('fritz:hush', () => stage.classList.remove('she-talks', 'show-cutin'));
 
   // The desktop lesson panel scrolls by itself, so new exercises start at its top.
   const app = document.getElementById('app');

@@ -723,6 +723,10 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .mic-starting .you-txt b::after { content: ' · one moment…'; }
 .mic-rec:not(.mic-starting) .you-txt b::after { content: ' · speak now'; opacity: .9; }
 .mic-rec.mic-checking .you-txt b::after { content: ' · checking…'; }
+body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap Lena to cut in'; }
+.call-cutin { display: none; position: absolute; z-index: 3; top: 18px; left: 50%; transform: translate(-50%, -6px); padding: 6px 12px; border-radius: 99px;
+  background: rgba(20, 14, 10, .55); color: #fff; font-size: .85rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+.call-stage.show-cutin .call-cutin { opacity: 1; transform: translate(-50%, 0); }
 .you-heard { font-weight: 700; font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .mic-rec .call-you { border-color: #3DDC84; }
 .mic-rec .you-mic { background: #1F9D63; }
@@ -814,4 +818,10 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
   .call.in-session main { padding-top: 12px; }
   .call .toast { top: calc(var(--stage-h) + 10px); }
   .call.typing { --stage-h: calc(150px + env(safe-area-inset-top)); }
+}
+
+/* Lena v4.2: on a phone the "Du" tile is hidden while she talks, so a hint over the video says you can cut in
+   (below the stats, which sit over the top of the video). On a computer the tile says it. */
+@media (max-width: 820px) {
+  .call-cutin { display: block; top: calc(58px + env(safe-area-inset-top)); font-size: .8rem; }
 }

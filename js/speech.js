@@ -208,6 +208,13 @@ const Speech = (() => {
   // ---------- listening ----------
   let rec = null;
   let micOK = false; // becomes true once the mic has worked on this page
+  // ...or straight away if this site already has microphone permission (not on iPhone/iPad, where
+  // listening must start from a tap), so hands-free works from the very first question.
+  try {
+    if (!isIOS && navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'microphone' }).then(p => { if (p.state === 'granted') micOK = true; }).catch(() => {});
+    }
+  } catch (e) { /* no permissions API */ }
 
   function combine(finals, interim) {
     interim = interim.trim();
