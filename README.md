@@ -15,6 +15,8 @@ The main address, **https://birkneh.github.io/sprich-mit-fritz/**, opens the new
 
 All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0*, *Lena v4.0* and *Lena v4.2*. (A Home Screen icon keeps the name it was given: to see the new name, remove the icon and add it again from Safari. An old *Fritz v2.2* icon made from the main address now opens Lena; add Fritz again from the /fritz/ link to keep him.)
 
+**Study sessions and level tests (all versions):** lessons add up to a study session of about 15 minutes (change it in ⚙️ Settings). When a session is done, the results screen offers ✓ *Finish for now* (everything is saved) or *Keep going* with the next session. 📝 Each level (A0, A1, A2, B1, B2, C1) has a 12-question test (understand, listen, build sentences, speak and answer; 70% to pass). Passing one sets your level (🎓 in the header) and lets you skip ahead; *Find my level* on the home page starts with A0 and offers the next test after each pass. After you finish a level's lessons, its test is suggested.
+
 **New look (immersive call):** Lena fills the screen, face to face. What she says and what you say appear as chat bubbles over the video, and the lesson sits on a frosted sheet: under her on a phone (with a big round mic under your thumb), beside her on a computer.
 
 **What's new in Lena v4.2:**

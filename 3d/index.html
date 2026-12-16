@@ -26,14 +26,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=4.2.4">
+  <link rel="stylesheet" href="../css/style.css?v=4.2.5">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#/"><span class="brand-mark">🦊</span><span>Sprich mit <b>Fritz</b> <small class="ed">v3.0 3D</small></span></a>
     <div class="stats">
       <span class="stat streak" title="Day streak">🔥 <b id="streak">0</b></span>
-      <span class="stat" title="Total XP">⭐ <b id="xp">0</b></span>
+      <a class="stat lvl-stat" id="lvl-chip" href="#/" title="Your level">🎓 <b id="lvl">A0</b></a>
+      <span class="stat xp-stat" title="Total XP">⭐ <b id="xp">0</b></span>
       <span class="stat goal" id="goal" title="Daily goal">
         <svg viewBox="0 0 36 36" class="ring" aria-hidden="true">
           <circle cx="18" cy="18" r="15.9" pathLength="100" class="ring-bg"/>
@@ -66,6 +67,14 @@
           <option value="80">Intense · 80 XP</option>
         </select>
       </label>
+      <label>Study session length
+        <select id="session-min">
+          <option value="10">Short · 10 min</option>
+          <option value="15">Standard · 15 min</option>
+          <option value="20">Long · 20 min</option>
+          <option value="30">Deep · 30 min</option>
+        </select>
+      </label>
       <label class="check"><input type="checkbox" id="hands-free"> Hands-free conversation (mic opens by itself after Fritz asks)</label>
       <label class="check"><input type="checkbox" id="show-en"> Show English translations</label>
       <label class="check"><input type="checkbox" id="sfx"> Sound effects</label>
@@ -79,22 +88,22 @@
     </form>
   </dialog>
 
-  <script src="../js/course/base.js?v=4.2.4"></script>
-  <script src="../js/course/a0.js?v=4.2.4"></script>
-  <script src="../js/course/a1.js?v=4.2.4"></script>
-  <script src="../js/course/a2.js?v=4.2.4"></script>
-  <script src="../js/course/b1.js?v=4.2.4"></script>
-  <script src="../js/course/b2.js?v=4.2.4"></script>
-  <script src="../js/course/c1.js?v=4.2.4"></script>
-  <script src="../audio/clips.js?v=4.2.4"></script>
-  <script src="../audio/mouth.js?v=4.2.4"></script>
-  <script src="../js/match.js?v=4.2.4"></script>
-  <script src="../js/speech.js?v=4.2.4"></script>
-  <script src="../js/buddy.js?v=4.2.4"></script>
-  <script src="../js/app.js?v=4.2.4"></script>
+  <script src="../js/course/base.js?v=4.2.5"></script>
+  <script src="../js/course/a0.js?v=4.2.5"></script>
+  <script src="../js/course/a1.js?v=4.2.5"></script>
+  <script src="../js/course/a2.js?v=4.2.5"></script>
+  <script src="../js/course/b1.js?v=4.2.5"></script>
+  <script src="../js/course/b2.js?v=4.2.5"></script>
+  <script src="../js/course/c1.js?v=4.2.5"></script>
+  <script src="../audio/clips.js?v=4.2.5"></script>
+  <script src="../audio/mouth.js?v=4.2.5"></script>
+  <script src="../js/match.js?v=4.2.5"></script>
+  <script src="../js/speech.js?v=4.2.5"></script>
+  <script src="../js/buddy.js?v=4.2.5"></script>
+  <script src="../js/app.js?v=4.2.5"></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
-  <script type="module" src="../js/fox3d.js?v=4.2.4"></script>
+  <script type="module" src="../js/fox3d.js?v=4.2.5"></script>
 </body>
 </html>

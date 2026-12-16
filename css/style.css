@@ -993,6 +993,7 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
   .call .toast { top: calc(var(--sheet-top) + 12px); }
   /* a calm sheet: the progress bar says where you are, so the small title lines go */
   .call .session-title, .call .ask-from { display: none; }
+  .call .session.is-test .session-title { display: flex; margin: 0 0 4px; font-size: .85rem; }
   .call .session-top { margin-bottom: 4px; }
   .call .session-top .icon-btn { width: 36px; height: 36px; font-size: .95rem; }
   .call .ask-card { padding: 13px 16px; }
@@ -1077,3 +1078,41 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
   .call .mtile { min-height: 40px; padding: 7px 8px; }
   .call .answer-line { min-height: 46px; }
 }
+
+/* ---------- levels and study sessions (all versions) ---------- */
+.lvl-stat { color: inherit; }
+.lvl-stat b { color: var(--primary); }
+.lvl-stat.untested b { color: var(--muted); }
+.level-card { display: flex; align-items: center; gap: 12px; margin-top: 12px; max-width: 460px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 2px solid var(--line); text-align: left; }
+.level-card .badge { min-width: 44px; height: 44px; flex: none; }
+.level-card > div { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+.level-card small { color: var(--muted); font-size: .84rem; }
+.level-card .btn { flex: none; }
+.level-head .lvl-test { display: inline-block; margin-top: 8px; font-weight: 800; font-size: .88rem; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: #fff; white-space: nowrap; }
+.level-head .lvl-test.due { border-color: var(--primary); color: var(--primary); animation: nudge 2s ease-in-out infinite; }
+.level-head .lvl-test.passed { border-color: #BFE6D2; background: var(--good-bg); color: #126B43; }
+.study-left { color: var(--muted); font-weight: 700; font-size: .9rem; margin: -6px 0 14px; }
+.study-done { text-align: left; margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; background: #EEF4FF; border: 2px solid #C9D9FA; animation: slide-up .35s ease-out; }
+.study-done .sd-top { display: flex; gap: 12px; align-items: center; }
+.study-done .sd-ico { font-size: 1.8rem; }
+.study-done .sd-top > div { display: flex; flex-direction: column; }
+.study-done small { color: var(--muted); font-weight: 700; }
+.study-done p { margin: 8px 0 10px; font-size: .95rem; }
+.study-done .sd-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.study-done .sd-actions .btn { flex: 1 1 140px; }
+.test-results .lvl-big { position: relative; display: inline-block; margin: 4px 0 2px; animation: pop .4s; }
+.test-results .lvl-big .badge { min-width: 86px; height: 86px; font-size: 2rem; border-radius: 26px; }
+.test-results .lvl-big i { position: absolute; right: -10px; bottom: -8px; width: 34px; height: 34px; border-radius: 50%; background: var(--good); color: #fff; font-style: normal; font-weight: 900; display: grid; place-items: center; border: 3px solid #fff; }
+.test-results:not(.passed) .lvl-big { filter: grayscale(.6); opacity: .75; }
+@media (max-width: 420px) { .xp-stat { display: none; } }
+@media (max-width: 640px) { .level-card .btn { padding: 8px 10px; } }
+
+/* in Lena's call: same calm look */
+.call .level-card, .call .study-done { border: 1px solid rgba(43, 45, 66, .07); background: rgba(255, 255, 255, .94); box-shadow: var(--soft); border-radius: 20px; }
+.call .study-done { background: linear-gradient(135deg, #F4F1FF, #FFF1F4); border: 0; }
+.call .level-head .lvl-test { border: 1px solid rgba(43, 45, 66, .1); }
+.call .topbar .lvl-stat b { color: #D9D2FF; }
+.call .topbar .lvl-stat.untested b { color: rgba(255, 255, 255, .75); }
+@media (min-width: 821px) { .call .topbar .lvl-stat b { color: var(--acc); } .call .topbar .lvl-stat.untested b { color: var(--muted); } }
+.call .level-head .lvl-test.due { border-color: var(--acc); color: var(--acc); }
+.call .rtile { border: 1px solid rgba(43, 45, 66, .07); box-shadow: var(--soft); }

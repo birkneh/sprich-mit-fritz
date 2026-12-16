@@ -6,6 +6,9 @@
  *   💬 Phrases – useful sentences: translate, build, dictation, match and speak
  *   🗣️ Talk    – Fritz asks you personal questions, then a role-play conversation
  * Plus 🔁 Practice (spaced repetition) and 🗣️ Daily talk (free conversation practice).
+ * Study sessions: lessons add up to a session of about 15 minutes (Settings); when one is done you can
+ * stop (everything is saved) or keep going with the next. 📝 Level tests (A0–C1): 12 mixed questions,
+ * 70% to pass; they set your level, and passing one lets you skip ahead to the next level.
  * Difficulty ramps by level: slower voice and more forgiving checks in the early levels.
  */
 (() => {
@@ -66,9 +69,9 @@
 
   // ---------- saved state ----------
   const load = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.getItem(k)) || {}); } catch (e) { return d; } };
-  const freshProgress = () => ({ units: {}, cards: {}, xp: 0, streak: 0, lastDay: null, today: { day: null, xp: 0 }, goalHitDay: null });
+  const freshProgress = () => ({ units: {}, cards: {}, levels: {}, xp: 0, streak: 0, lastDay: null, today: { day: null, xp: 0 }, goalHitDay: null });
   let P = load('fritz-progress', freshProgress());
-  const SET = load('fritz-settings', { showEnglish: true, rate: 0.95, voiceURI: null, unlockAll: false, dailyGoal: 30, sfx: true, handsFree: true });
+  const SET = load('fritz-settings', { showEnglish: true, rate: 0.95, voiceURI: null, unlockAll: false, dailyGoal: 30, sfx: true, handsFree: true, sessionMin: 15 });
   const save = () => { try { localStorage.setItem('fritz-progress', JSON.stringify(P)); localStorage.setItem('fritz-settings', JSON.stringify(SET)); } catch (e) { /* private mode */ } };
 
   // v1 stored one result per unit; v2 stores one per lesson part. Keep old progress.
@@ -85,14 +88,51 @@
   const partResult = (u, part) => P.units[u.id] && P.units[u.id].parts[part];
   const unitDone = u => PARTS.every(pt => partResult(u, pt.id));
   const unitStars = u => (unitDone(u) ? Math.round(avg(PARTS.map(pt => partResult(u, pt.id).stars))) : 0);
-  const isUnlocked = u => SET.unlockAll || unitIndex(u) === 0 || unitDone(UNITS[unitIndex(u) - 1]);
+  const isUnlocked = u => {
+    const i = unitIndex(u), prev = UNITS[i - 1];
+    return SET.unlockAll || i === 0 || unitDone(prev) || cleared(u.level) || (prev.level !== u.level && cleared(prev.level));
+  };
   const nextStep = () => {
-    const u = UNITS.find(x => isUnlocked(x) && !unitDone(x));
+    const u = UNITS.find(x => isUnlocked(x) && !unitDone(x) && !cleared(x.level)) || UNITS.find(x => isUnlocked(x) && !unitDone(x));
     return u ? { unit: u, part: PARTS.find(pt => !partResult(u, pt.id)) } : null;
   };
   const streakNow = () => (P.lastDay === dayKey() || P.lastDay === dayKey(Date.now() - DAY) ? P.streak : 0);
   const todayXP = () => (P.today.day === dayKey() ? P.today.xp : 0);
   const wordsLearned = () => Object.keys(P.cards).filter(k => k.includes('#w')).length;
+
+  // ---------- levels and level tests ----------
+  // A passed test means you have that level; passing a higher one counts for the ones below too.
+  const LEVEL_ORDER = COURSE.map(L => L.level);
+  const levelInfo = lvl => COURSE.find(L => L.level === lvl);
+  const TEST_PASS = 0.7;
+  P.levels = P.levels || {};
+  const myLevel = () => LEVEL_ORDER.filter(l => P.levels[l]).pop() || null;
+  const cleared = lvl => { const m = myLevel(); return !!m && LEVEL_ORDER.indexOf(lvl) <= LEVEL_ORDER.indexOf(m); };
+  const levelDone = lvl => UNITS.filter(u => u.level === lvl).every(unitDone);
+  const dueTest = () => LEVEL_ORDER.find(l => !cleared(l) && levelDone(l)) || null; // finished the lessons, not tested yet
+  const nextTest = () => LEVEL_ORDER.find(l => !cleared(l)) || null;
+
+  // ---------- study sessions (about 15 minutes each) ----------
+  // Time counts while you do exercises (long pauses don't count). After 30 minutes away, a new session starts.
+  const sessionMs = () => (SET.sessionMin || 15) * 60e3;
+  function study() {
+    const st = P.study;
+    if (st && !st.closed && Date.now() - st.last < 30 * 60e3) return st;
+    P.sessionsN = (P.sessionsN || 0) + 1;
+    P.study = { n: P.sessionsN, start: Date.now(), last: Date.now(), ms: 0, lessons: 0, xp: 0 };
+    return P.study;
+  }
+  const studyOpen = () => !!(P.study && !P.study.closed && Date.now() - P.study.last < 30 * 60e3);
+  function tickStudy() {
+    if (!S) return study();
+    const now = Date.now(), st = study();
+    st.ms += Math.min(now - (S.tick || now), 3 * 60e3);
+    st.last = now;
+    S.tick = now;
+    save();
+    return st;
+  }
+  const closeStudy = () => { if (P.study) P.study.closed = true; save(); };
 
   // ---------- spaced repetition (Leitner boxes) ----------
   const INTERVAL_DAYS = [0, 1, 2, 4, 8, 16, 32];
@@ -127,6 +167,12 @@
     $('#goal-ring').style.strokeDashoffset = String(100 - frac * 100);
     $('#goal-text').textContent = `${todayXP()}/${SET.dailyGoal}`;
     $('#goal').title = `Daily goal: ${todayXP()} of ${SET.dailyGoal} XP today`;
+    const lv = myLevel(), chip = $('#lvl-chip');
+    if (chip) {
+      $('#lvl').textContent = lv || 'A0';
+      chip.title = lv ? `Your level: ${lv} · ${levelInfo(lv).name} (passed the ${lv} test)` : 'Your level: not tested yet. Take a level test from the home page.';
+      chip.classList.toggle('untested', !lv);
+    }
   }
 
   // ---------- sound effects & celebrations ----------
@@ -386,6 +432,18 @@
     return [...asks, { type: 'dialogue', unit: pick(pool) }];
   }
 
+  /** 📝 Level test: 12 questions from the whole level (understand, listen, build, then speak and answer). No hints come back. */
+  function buildTest(lvl) {
+    const units = UNITS.filter(u => u.level === lvl);
+    const ws = shuffle(units.flatMap(u => u.wordCards)), ps = shuffle(units.flatMap(u => u.phraseCards));
+    const first = [
+      ...ws.slice(0, 3).map(w => quiz(w, pick(w.article ? ['choice', 'choice-de', 'article'] : ['choice', 'choice-de', 'listen-pick']))),
+      quiz(ps[0], 'choice'), quiz(ps[1], 'choice-de'), quiz(ps[2], 'build'), quiz(ps[3], 'listen'),
+    ];
+    const asks = shuffle(units.flatMap(u => u.questions.map(q => askItem(q, u)))).slice(0, 3);
+    return [...shuffle(first), { type: 'speak', p: ps[4] }, { type: 'speak', p: ws[3] || ps[5] }, ...asks];
+  }
+
   // ---------- session engine ----------
   const app = $('#app');
   let S = null;
@@ -411,17 +469,19 @@
     keepAwake(true);
     Speech.stopAll();
     const items = kind === 'lesson' ? { words: buildWords, phrases: buildPhrases, talk: buildTalk }[part](unit)
-      : kind === 'review' ? buildReview() : buildDaily();
+      : kind === 'test' ? buildTest(part) : kind === 'review' ? buildReview() : buildDaily();
     Speech.preload(items.flatMap(textsOf).concat(PRAISE.map(x => x[0])));
-    S = { kind, unit, part, items, i: 0, graded: 0, correct: 0, combo: 0, bestCombo: 0, xp: 0, pron: {}, dlg: [], talkOK: [], requeued: new Set(), t0: Date.now(), tok: 0 };
+    S = { kind, unit, part, items, i: 0, graded: 0, correct: 0, combo: 0, bestCombo: 0, xp: 0, pron: {}, dlg: [], talkOK: [], requeued: new Set(), t0: Date.now(), tick: Date.now(), tok: 0 };
+    study();
     document.body.classList.add('in-session');
     const pt = part && partOf(part);
     const title = kind === 'lesson'
       ? `<span class="badge lvl-${unit.level}">${unit.level}</span> ${unit.icon} ${esc(unit.title)} <small>· ${pt.icon} ${pt.name}</small>`
+      : kind === 'test' ? `<span class="badge lvl-${part}">${part}</span> 📝 Level test <small>· ${esc(levelInfo(part).name)}: 12 questions, ${TEST_PASS * 100}% to pass</small>`
       : kind === 'review' ? '🔁 Practice <small>· spaced review of words and phrases you\'ve learned</small>'
       : `🗣️ Daily talk <small>· a conversation with ${TN} about everything you've learned</small>`;
     app.innerHTML = `
-      <div class="session">
+      <div class="session ${kind === 'test' ? 'is-test' : ''}">
         <div class="session-top">
           <button class="icon-btn" id="quit" aria-label="Quit lesson" title="Quit">✕</button>
           <div class="pbar" role="progressbar" aria-label="Lesson progress"><span id="pfill"></span></div>
@@ -433,7 +493,7 @@
       <div class="footer" id="footer"></div>`;
     Buddy.mount($('#stage'));
     $('#quit').onclick = () => {
-      if (S && S.i > 0 && !S.finished && !confirm('Quit this lesson? XP you\'ve earned is kept, but the lesson won\'t count as complete.')) return;
+      if (S && S.i > 0 && !S.finished && !confirm(S.kind === 'test' ? 'Stop this test? It won\'t count, but you can take it again any time.' : 'Quit this lesson? XP you\'ve earned is kept, but the lesson won\'t count as complete.')) return;
       location.hash = '#/';
     };
     renderItem();
@@ -451,7 +511,7 @@
     c.classList.toggle('hot', S.combo >= 5);
   }
 
-  const gain = n => { S.xp += n; addXP(n); };
+  const gain = n => { S.xp += n; study().xp += n; addXP(n); };
 
   const F = {
     handlers: {},
@@ -511,7 +571,7 @@
     if (it.type === 'ask') S.talkOK.push(ok ? 1 : 0);
     save();
     // Mistakes come back once at the end of the lesson (before the conversation).
-    if (!ok && !S.requeued.has(it) && it.type !== 'match') {
+    if (!ok && !S.requeued.has(it) && it.type !== 'match' && S.kind !== 'test') {
       const again = { ...it, retry: true, tiles: it.tiles && shuffle(it.tiles), options: it.options && shuffle(it.options) };
       S.requeued.add(it); S.requeued.add(again);
       const last = S.items[S.items.length - 1];
@@ -532,6 +592,7 @@
 
   function next() {
     if (!S) return;
+    tickStudy();
     S.i++;
     if (S.i >= S.items.length) finishSession();
     else renderItem();
@@ -966,9 +1027,96 @@
   }
 
   // ---------- results ----------
+  /** The study-session part of a results screen: time so far, or (once it's long enough) stop or keep going. */
+  function studyHTML(st) {
+    const mins = Math.max(1, Math.round(st.ms / 60000));
+    if (st.ms < sessionMs()) return `<p class="study-left">⏱ ${mins} of ${SET.sessionMin || 15} min · session ${st.n}</p>`;
+    return `<div class="study-done">
+        <div class="sd-top"><span class="sd-ico" aria-hidden="true">⏱</span><div><b>Session ${st.n} done · ${mins} min</b>
+          <small>${st.lessons} ${st.lessons === 1 ? 'lesson' : 'lessons'} · +${st.xp} XP · your progress is saved</small></div></div>
+        <p>Stop here and come back any time, or keep going with the next session.</p>
+        <div class="sd-actions"><button class="btn" data-f="finish">✓ Finish for now</button><button class="btn primary" data-f="keepgoing">Keep going →</button></div>
+      </div>`;
+  }
+  /** Go to a page; if we're already there (say, the same lesson again), start it afresh. */
+  const goHash = h => { if (location.hash === h) route(); else location.hash = h; };
+  /** Footer and handlers of a results screen; "Keep going" in a finished study session starts the next one. */
+  function resultsFooter(left, right, handlers, primary) {
+    F.set(left + right);
+    F.handlers = {
+      ...handlers,
+      finish: () => { closeStudy(); location.hash = '#/'; setTimeout(() => toast('✓ Progress saved. Bis bald!'), 300); },
+      keepgoing: () => { closeStudy(); primary(); },
+    };
+  }
+
+  function finishTest(st) {
+    const lvl = S.part, L = levelInfo(lvl);
+    const score = S.graded ? S.correct / S.graded : 0;
+    const ok = score >= TEST_PASS;
+    const units = UNITS.filter(u => u.level === lvl);
+    const learned = levelDone(lvl);
+    const prev = P.levels[lvl];
+    if (ok) P.levels[lvl] = { score: Math.max(Math.round(score * 100), prev ? prev.score : 0), at: Date.now() };
+    gain(ok ? 20 : 5);
+    save();
+    updateHeader();
+    const nl = LEVEL_ORDER[LEVEL_ORDER.indexOf(lvl) + 1];
+    const ns = nextStep();
+    const prons = Object.values(S.pron);
+    const pct = v => `${Math.round(v * 100)}%`;
+    const mins = Math.max(1, Math.round((Date.now() - S.t0) / 60000));
+    $('#pfill').style.width = '100%';
+    $('.session-body').dataset.type = 'results';
+    document.body.classList.remove('typing', 'has-foot-mic');
+    $('#ex').className = 'ex';
+    $('#ex').innerHTML = `
+      <div class="results test-results ${ok ? 'passed' : ''}">
+        <div class="lvl-big"><span class="badge lvl-${lvl}">${lvl}</span>${ok ? '<i>✓</i>' : ''}</div>
+        <h2>${ok ? `Niveau ${lvl} geschafft! 🎉` : 'Noch nicht ganz.'}</h2>
+        <p class="muted">${ok ? `You passed the ${lvl} · ${esc(L.name)} test with ${pct(score)}. Your level: <b>${myLevel()}</b>.${learned ? '' : ` The ${lvl} lessons are now open to skip, and the next level is unlocked.`}`
+          : `${pct(score)} this time: ${TEST_PASS * 100}% passes ${lvl}. Practise the ${esc(L.name)} lessons, then try again.`}</p>
+        <div class="result-grid">
+          <div class="rtile xp"><small>Score</small><b>${pct(score)}</b></div>
+          <div class="rtile"><small>Correct</small><b>${S.correct} / ${S.graded}</b></div>
+          ${prons.length ? `<div class="rtile"><small>Pronunciation</small><b>${Math.round(avg(prons))}%</b></div>` : ''}
+          ${S.talkOK.length ? `<div class="rtile"><small>Answers</small><b>${pct(avg(S.talkOK))}</b></div>` : ''}
+          <div class="rtile"><small>Time</small><b>${mins} min</b></div>
+        </div>
+        ${studyHTML(st)}
+      </div>`;
+    // Passed without doing the lessons (finding your level): the next level's test comes next.
+    // Passed after the lessons: on to the next level's lessons. Not passed: practise this level.
+    const goTest = l => () => goHash(`#/test/${l}`);
+    const goNext = () => goHash(ns ? `#/lesson/${ns.unit.id}/${ns.part.id}` : '#/');
+    let left, right, primary;
+    if (ok && !learned && nl) {
+      primary = goTest(nl);
+      left = `<button class="btn ghost" data-f="nextstep">Start learning here</button>`;
+      right = `<button class="btn primary" data-f="nexttest">📝 Try the ${nl} test →</button>`;
+    } else if (ok) {
+      primary = goNext;
+      left = nl && !cleared(nl) ? `<button class="btn ghost" data-f="nexttest">📝 ${nl} test</button>` : '<span></span>';
+      right = ns ? `<button class="btn primary" data-f="nextstep">Next: ${esc(ns.unit.sub)} →</button>` : '<button class="btn primary" data-f="home">Continue</button>';
+    } else {
+      const first = units.find(u => !unitDone(u)) || units[0];
+      primary = () => goHash(isUnlocked(first) ? `#/lesson/${first.id}/${(PARTS.find(pt => !partResult(first, pt.id)) || PARTS[0]).id}` : '#/');
+      left = '<button class="btn ghost" data-f="again">↻ Try again</button>';
+      right = `<button class="btn primary" data-f="practise">Practise ${lvl} →</button>`;
+    }
+    resultsFooter(left, right, { again: () => startSession('test', null, lvl), nexttest: nl ? goTest(nl) : null, nextstep: goNext, home: () => { location.hash = '#/'; }, practise: primary }, primary);
+    sfx(ok ? 'win' : 'bad');
+    if (ok) confetti();
+    Buddy.say(...(ok ? ['Ausgezeichnet! Du sprichst super Deutsch!', 'Excellent! Your German sounds great!'] : ['Geschafft! Übung macht den Meister.', 'Done! Practice makes perfect.']), { mood: ok ? 'happy' : 'neutral', delay: 400 });
+  }
+
   function finishSession() {
     S.finished = true;
     S.tok++;
+    const st = tickStudy();
+    st.lessons++;
+    save();
+    if (S.kind === 'test') return finishTest(st);
     const acc = S.graded ? S.correct / S.graded : 1;
     const prons = Object.values(S.pron);
     const pron = prons.length ? avg(prons) / 100 : null;
@@ -1016,14 +1164,19 @@
           <div class="rtile"><small>Best combo</small><b>⚡ ${S.bestCombo}</b></div>
           <div class="rtile"><small>Time</small><b>${mins} min</b></div>
         </div>
+        ${studyHTML(st)}
         ${reviewList.length ? `<details class="review"><summary>${S.part === 'words' ? 'Words' : 'Phrases'} from this lesson</summary>
           <ul>${reviewList.map(p => `<li><button class="speaker sm" data-say="${p.key}" aria-label="Play">🔊</button><span lang="de">${p.e && p.kind === 'w' ? `${p.e} ` : ''}${deHTML(p)}</span><small>${esc(p.en)}</small></li>`).join('')}</ul></details>` : ''}
       </div>`;
     $('#ex').onclick = e => { const b = e.target.closest('[data-say]'); if (b) { const p = card(b.dataset.say); Buddy.say(p.de, p.en); } };
     const again = S.kind === 'lesson' ? (u => () => startSession('lesson', u, S.part))(S.unit) : S.kind === 'review' ? () => startSession('review') : () => startSession('daily');
-    F.set(`<button class="btn ghost" data-f="again">↻ Again</button>
-      ${ns ? `<button class="btn primary" data-f="nextstep">Next: ${esc(ns.unit.sub)} · ${ns.part.icon} ${ns.part.name} →</button>` : '<button class="btn primary" data-f="home">Continue</button>'}`);
-    F.handlers = { again, home: () => { location.hash = '#/'; }, nextstep: () => { location.hash = `#/lesson/${ns.unit.id}/${ns.part.id}`; } };
+    // Just finished every lesson of a level: its test comes next.
+    const testNow = S.kind === 'lesson' && unitFinished && levelDone(S.unit.level) && !cleared(S.unit.level) ? S.unit.level : null;
+    const go = () => goHash(testNow ? `#/test/${testNow}` : ns ? `#/lesson/${ns.unit.id}/${ns.part.id}` : '#/');
+    resultsFooter('<button class="btn ghost" data-f="again">↻ Again</button>',
+      testNow ? `<button class="btn primary" data-f="go">📝 Take the ${testNow} level test →</button>`
+        : ns ? `<button class="btn primary" data-f="go">Next: ${esc(ns.unit.sub)} · ${ns.part.icon} ${ns.part.name} →</button>` : '<button class="btn primary" data-f="go">Continue</button>',
+      { again, go }, go);
     sfx('win');
     confetti();
     const line = unitFinished ? ['Einheit geschafft! Du bist super!', 'Unit complete! You\'re amazing!']
@@ -1053,8 +1206,21 @@
       <span class="stars">${starsHTML(unitStars(u))}</span></div>`;
   }
 
+  /** Your level, and the test to take next. */
+  function levelCard() {
+    const lv = myLevel(), t = nextTest();
+    const r = lv && P.levels[lv];
+    return `<div class="level-card">
+      <span class="badge lvl-${lv || 'A0'}">${lv || '?'}</span>
+      <div><b>${lv ? `Your level: ${lv} · ${esc(levelInfo(lv).name)}` : 'Your level: not tested'}</b>
+        <small>${lv ? `Passed ${new Date(r.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })} with ${r.score}%` : '12 questions, about 4 minutes. Pass one to skip ahead.'}</small></div>
+      ${t ? `<a class="btn small" href="#/test/${t}">📝 ${lv ? `${t} test` : 'Find my level'}</a>` : '<span class="pill">🏆 All levels</span>'}
+    </div>`;
+  }
+
   function renderHome() {
     navId++;
+    if (S && !S.finished) tickStudy(); // a lesson left half-way still counts towards the study session
     S = null;
     keepAwake(false);
     micState(null);
@@ -1076,7 +1242,8 @@
           <h1>Learn to <em>speak</em> German.</h1>
           <p>${TN} talks, you answer out loud, and ${T_HE} listens. ${UNITS.length} units (${UNITS.length * 3} short lessons, ${totalWords} words) take you from your first <b lang="de">„Hallo!“</b> to nuanced debates.</p>
           <div class="hero-actions">
-            ${ns ? `<a class="btn primary big" href="#/lesson/${ns.unit.id}/${ns.part.id}">▶ ${started ? 'Continue' : 'Start'}: ${esc(ns.unit.sub)} · ${ns.part.icon} ${ns.part.name}</a>` : '<span class="btn big good">🏆 Course complete!</span>'}
+            ${dueTest() ? `<a class="btn primary big" href="#/test/${dueTest()}">📝 Take the ${dueTest()} level test</a>` : ''}
+            ${ns ? `<a class="btn ${dueTest() ? '' : 'primary'} big" href="#/lesson/${ns.unit.id}/${ns.part.id}">▶ ${started ? 'Continue' : 'Start'}: ${esc(ns.unit.sub)} · ${ns.part.icon} ${ns.part.name}</a>` : '<span class="btn big good">🏆 Course complete!</span>'}
             <a class="btn big talk-btn" href="#/talk">🗣️ Daily talk</a>
             ${hasCards ? `<a class="btn big" href="#/review">🔁 Practice${due ? ` <span class="pill">${due} due</span>` : ''}</a>` : ''}
           </div>
@@ -1084,7 +1251,9 @@
             <div class="goal-top"><b>🎯 Daily goal</b><span>${todayXP()} / ${SET.dailyGoal} XP</span></div>
             <div class="bar"><span style="width:${goalPct}%"></span></div>
             <div class="goal-meta"><span>🔥 ${streakNow()}-day streak</span><span>📚 ${wordsLearned()} words</span><span>${doneUnits} / ${UNITS.length} units</span></div>
+            ${studyOpen() ? `<div class="goal-meta"><span>⏱ Session ${P.study.n}: ${Math.round(P.study.ms / 60000)} of ${SET.sessionMin || 15} min</span></div>` : ''}
           </div>
+          ${levelCard()}
           ${Speech.iosHomeScreen ? `<div class="notice ios-note"><b>🎤 To speak with ${TN} on iPhone, use Safari.</b> Apple doesn't let Home Screen web apps use speech recognition.
               <a class="btn small primary" href="x-safari-${esc(location.href.split('#')[0])}">Open in Safari</a>
               <small>Then, to fix your icon: delete this one, and in Safari tap Share → Add to Home Screen again. The new icon opens in Safari.</small></div>`
@@ -1095,7 +1264,10 @@
         const units = UNITS.filter(u => u.level === L.level);
         const fin = units.filter(unitDone).length;
         return `<section class="level">
-          <div class="level-head"><span class="badge lvl-${L.level}">${L.level}</span><div><h2>${esc(L.name)} <small>${fin}/${units.length}</small></h2><p>${esc(L.desc)}</p></div></div>
+          <div class="level-head"><span class="badge lvl-${L.level}">${L.level}</span><div><h2>${esc(L.name)} <small>${fin}/${units.length}</small></h2><p>${esc(L.desc)}</p>
+            ${P.levels[L.level] ? `<a class="lvl-test passed" href="#/test/${L.level}" title="Passed with ${P.levels[L.level].score}%. Take it again">✓ ${L.level} passed</a>`
+              : cleared(L.level) ? `<span class="lvl-test passed" title="You passed a higher level">✓ ${L.level}</span>`
+              : `<a class="lvl-test ${levelDone(L.level) ? 'due' : ''}" href="#/test/${L.level}" title="12 questions, about 4 minutes. Pass to reach ${L.level}${fin < units.length ? ' and skip ahead' : ''}">📝 ${L.level} test${fin < units.length ? ' · skip ahead' : ''}</a>`}</div></div>
           <div class="units">${units.map(u => unitCard(u, ns)).join('')}</div>
         </section>`;
       }).join('')}
@@ -1128,6 +1300,7 @@
       $('#recorded').checked = SET.recorded;
       voiceSel.closest('label').classList.toggle('dim', SET.recorded);
       $('#daily-goal').value = String(SET.dailyGoal);
+      $('#session-min').value = String(SET.sessionMin || 15);
       dlg.showModal();
     };
     voiceSel.onchange = () => {
@@ -1152,6 +1325,7 @@
       Speech.speak('Hallo! Ich bin Fritz. Wie klinge ich?');
     };
     $('#daily-goal').onchange = e => { SET.dailyGoal = +e.target.value; save(); updateHeader(); };
+    $('#session-min').onchange = e => { SET.sessionMin = +e.target.value; save(); };
     $('#test-voice').onclick = () => Speech.speak('Hallo! Ich bin Fritz. Wie klinge ich?');
     $('#reset').onclick = () => {
       if (!confirm('Reset all progress (XP, streak, stars and practice history)? This cannot be undone.')) return;
@@ -1180,6 +1354,8 @@
       return;
     }
     if (h === '#/talk') return startSession('daily');
+    const t = h.match(/^#\/test\/(A0|A1|A2|B1|B2|C1)$/);
+    if (t && levelInfo(t[1])) return startSession('test', null, t[1]);
     renderHome();
   }
 
