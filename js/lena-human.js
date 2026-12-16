@@ -262,7 +262,8 @@ window.addEventListener('fritz:speak', e => {
 });
 // TalkingHead opens the mouth wide and pushes the tongue out for d/n/t sounds, which looked odd on
 // this model. Speak with a more natural, smaller mouth; keep closing the lips firmly for b/p/m/f.
-const VISEME_SCALE = { PP: 0.9, FF: 0.85, aa: 0.72, O: 0.75, U: 0.75, E: 0.68, I: 0.68, DD: 0.45, nn: 0.45, TH: 0.4, kk: 0.55, SS: 0.6, CH: 0.6, RR: 0.6 };
+// v4.2.8: the vowels open the lips less, because the jaw now does part of the opening (naturalMouth()).
+const VISEME_SCALE = { PP: 0.9, FF: 0.85, aa: 0.46, O: 0.55, U: 0.62, E: 0.42, I: 0.44, DD: 0.45, nn: 0.45, TH: 0.4, kk: 0.55, SS: 0.6, CH: 0.6, RR: 0.6 };
 function softenVisemes(boost = 1) {
   for (const x of head.animQueue) {
     if (!x.template || x.template.name !== 'viseme' || x._soft) continue;
@@ -294,9 +295,59 @@ function tune() {
     // and palate are lit like the outside of the face. Tuck the tongue down and back, and shade
     // the mouth by depth so it's dark inside with light front teeth, as in a real mouth.
     if (o.name === 'Humantongue01') { o.geometry.translate(0, -0.006, -0.008); m.color.setHex(0x9a5a58); m.envMapIntensity = 0.15; depthShade(o, 0.05, 0.2); }
-    if (o.name === 'Humanteeth_base') { m.envMapIntensity = 0.3; depthShade(o, 0.05, 0.22); }
+    // v4.2.8: the teeth were glossy and caught the room's cool light, so they looked grey-blue, like
+    // false teeth. Matte and warm, with a little light of their own (they sit in the mouth's shadow).
+    if (o.name === 'Humanteeth_base') {
+      m.color.setHex(0xffead4); m.roughness = 0.8; m.envMapIntensity = 0;
+      m.emissiveMap = m.map; m.emissive.setHex(0x5e554b);
+      depthShade(o, 0.05, 0.28);
+    }
     m.needsUpdate = true;
   });
+}
+
+/** v4.2.8, a more natural mouth. When we talk, the jaw drops for open sounds and the upper lip
+ *  lifts a little to show the top teeth; her model only parted the lips, so the chin stayed still
+ *  and the mouth opened as a dark slot. Here each mouth shape also moves the jaw and upper lip. */
+const JAW = { aa: 0.55, O: 0.32, E: 0.42, I: 0.2, U: 0.12, kk: 0.14, RR: 0.12, DD: 0.1, nn: 0.1, TH: 0.1, CH: 0.08, SS: 0.06 };
+const LIFT = { E: 0.3, aa: 0.22, I: 0.25, CH: 0.15, SS: 0.12 };
+function naturalMouth() {
+  const mt = head.mtAvatar;
+  const link = (target, mix) => {
+    const t = mt[target];
+    if (!t) return;
+    t.limit = v => Math.min(1, v + Object.entries(mix).reduce((s, [k, f]) => s + f * (mt['viseme_' + k] ? mt['viseme_' + k].applied : 0), 0));
+    t.needsUpdate = true;
+  };
+  link('jawOpen', JAW);
+  link('mouthUpperUpLeft', LIFT);
+  link('mouthUpperUpRight', LIFT);
+  for (const k of Object.keys(JAW)) {
+    const v = mt['viseme_' + k];
+    if (v) v.onchange = () => { for (const t of ['jawOpen', 'mouthUpperUpLeft', 'mouthUpperUpRight']) if (mt[t]) mt[t].needsUpdate = true; };
+  }
+
+  // Her smiles: TalkingHead's stock faces pulled this model's mouth into a grimace (😀 rolled the
+  // lower lip in and pressed the corners; 😊 wrinkled the nose hard; 🤔 was a deep frown). Softer,
+  // warmer ones: the corners up, the cheeks lifting and the eyes narrowing a little, as in a real smile.
+  const smile = (s, more = {}) => ({
+    mouthSmileLeft: [s], mouthSmileRight: [s], cheekSquintLeft: [s * 0.9], cheekSquintRight: [s * 0.9],
+    eyeSquintLeft: [s * 0.55], eyeSquintRight: [s * 0.55], ...more,
+  });
+  const FACES = {
+    '🙂': smile(0.3),
+    '😊': smile(0.45, { browInnerUp: [0.15] }),
+    '😀': smile(0.65, { jawOpen: [0.16], mouthUpperUpLeft: [0.16], mouthUpperUpRight: [0.16], browInnerUp: [0.2] }), // a glimpse of teeth
+    '👋': smile(0.4), '👍': smile(0.4), '👌': smile(0.4), '✋': smile(0.4),
+    '🤔': { browInnerUp: [0.3], browDownLeft: [0.3], eyeSquintLeft: [0.2], mouthRight: [0.15], mouthPressLeft: [0.2], mouthPressRight: [0.1] }, // a gentle "hmm"
+  };
+  for (const [em, vs] of Object.entries(FACES)) {
+    let e = head.animEmojis[em];
+    if (e && e.link) e = head.animEmojis[e.link];
+    if (!e) continue;
+    const keep = Object.fromEntries(Object.entries(e.vs).filter(([k]) => /^(hand|gesture|pose)/.test(k))); // her hands stay as they were
+    e.vs = { ...keep, ...vs };
+  }
 }
 
 /** Darker the further back into the mouth (z = front to back), like shadow inside a real mouth. */
@@ -512,6 +563,7 @@ if (head) {
     ev => { if (ev && ev.lengthComputable) pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`; },
   ).then(() => {
     tune();
+    if (MODEL === MODELS.mpfb) naturalMouth(); // shaped for her model's mouth
     gaze = makeGaze();
     smooth();
     frame();
