@@ -1241,6 +1241,16 @@
     const el = card.querySelector('video');
     el.play().catch(() => {});
     el.addEventListener('ended', () => localStorage.setItem(WV_SEEN, '1'));
+    // v4.2.9: on a phone the card sits low on the page, so the video opened half below the screen.
+    // Bring it into view; and rest her 3D video meanwhile (an iPhone has little memory for both).
+    requestAnimationFrame(() => card.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    const head = window.Lena && window.Lena.head;
+    if (head && head.isRunning) {
+      head.stop();
+      const wake = () => { if (!document.hidden) head.start(); };
+      ['pause', 'ended', 'error'].forEach(ev => el.addEventListener(ev, wake));
+      window.addEventListener('hashchange', wake, { once: true }); // left the home screen mid-video
+    }
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('.wv-play');
