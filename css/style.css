@@ -1116,3 +1116,18 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
 @media (min-width: 821px) { .call .topbar .lvl-stat b { color: var(--acc); } .call .topbar .lvl-stat.untested b { color: var(--muted); } }
 .call .level-head .lvl-test.due { border-color: var(--acc); color: var(--acc); }
 .call .rtile { border: 1px solid rgba(43, 45, 66, .07); box-shadow: var(--soft); }
+
+/* ---------- Lena's welcome video (home screen) ---------- */
+.welcome-card { display: flex; align-items: center; gap: 14px; margin: 14px 0 4px; padding: 10px; border-radius: 18px; background: #fff; box-shadow: var(--soft, 0 6px 20px rgba(60, 40, 120, .10)); text-align: left; }
+.welcome-card .wv-play { position: relative; flex: 0 0 46%; max-width: 260px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #ddd; aspect-ratio: 16 / 9; }
+.welcome-card .wv-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.welcome-card .wv-btn { position: absolute; left: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px; font-size: 18px; color: #fff; background: rgba(108, 92, 231, .9); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); transition: transform .15s; }
+.welcome-card .wv-play:hover .wv-btn { transform: scale(1.08); }
+.welcome-card .wv-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.welcome-card .wv-text b { font-size: 1.05rem; }
+.welcome-card .wv-text small { color: #6b6880; }
+.welcome-card.seen .wv-play { flex-basis: 30%; max-width: 150px; }
+.welcome-card.seen .wv-btn { left: 6px; bottom: 6px; width: 30px; height: 30px; font-size: 12px; }
+.welcome-card.playing { flex-direction: column; align-items: stretch; }
+.welcome-card.playing video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16 / 9; }
+.welcome-card.playing .wv-text b { font-size: 1rem; line-height: 1.35; }

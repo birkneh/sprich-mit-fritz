@@ -1218,6 +1218,35 @@
     </div>`;
   }
 
+  // ---------- the tutor's welcome video (Lena v4.2) ----------
+  const WV_SEEN = 'fritz-welcome-seen';
+  function welcomeCard() {
+    const v = window.WELCOME_VIDEO;
+    if (!v) return '';
+    const seen = localStorage.getItem(WV_SEEN);
+    return `<div class="welcome-card${seen ? ' seen' : ''}">
+      <button class="wv-play" aria-label="Play ${esc(TN)}'s welcome video">
+        <img src="${v.poster}" alt="" loading="lazy"><span class="wv-btn">▶</span>
+      </button>
+      <div class="wv-text"><b>👋 Meet ${esc(TN)}</b><small>${seen ? 'Watch her welcome again' : `A ${v.secs}-second hello from your teacher`}</small></div>
+    </div>`;
+  }
+  function playWelcome(card) {
+    const v = window.WELCOME_VIDEO;
+    Speech.stopAll();
+    card.classList.remove('seen');
+    card.classList.add('playing');
+    card.innerHTML = `<video src="${v.src}" poster="${v.poster}" playsinline controls autoplay></video>
+      <div class="wv-text"><b lang="de">${esc(v.de)}</b><small>${esc(v.en)}</small></div>`;
+    const el = card.querySelector('video');
+    el.play().catch(() => {});
+    el.addEventListener('ended', () => localStorage.setItem(WV_SEEN, '1'));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.wv-play');
+    if (b) playWelcome(b.closest('.welcome-card'));
+  });
+
   function renderHome() {
     navId++;
     if (S && !S.finished) tickStudy(); // a lesson left half-way still counts towards the study session
@@ -1247,6 +1276,7 @@
             <a class="btn big talk-btn" href="#/talk">🗣️ Daily talk</a>
             ${hasCards ? `<a class="btn big" href="#/review">🔁 Practice${due ? ` <span class="pill">${due} due</span>` : ''}</a>` : ''}
           </div>
+          ${welcomeCard()}
           <div class="goal-card">
             <div class="goal-top"><b>🎯 Daily goal</b><span>${todayXP()} / ${SET.dailyGoal} XP</span></div>
             <div class="bar"><span style="width:${goalPct}%"></span></div>

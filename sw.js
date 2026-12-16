@@ -1,6 +1,6 @@
 /* Offline support. Network first, so updates always show when online;
  * the cached copy is used only when there's no connection. */
-const CACHE = 'fritz-v4.2.6';
+const CACHE = 'fritz-v4.2.7';
 const SHELL = ['./', './index.html', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {
@@ -24,6 +24,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (!own && !font) return;
+  if (/\/video\//.test(url.pathname)) return; // videos stream in pieces (range requests): leave them to the browser
   e.respondWith(
     fetch(req)
       .then(res => {

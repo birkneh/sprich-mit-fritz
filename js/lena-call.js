@@ -9,6 +9,12 @@
  */
 (function () {
   document.body.classList.add('call');
+  // Her welcome video (made with ElevenLabs), shown on the home screen by js/app.js.
+  window.WELCOME_VIDEO = {
+    src: '../video/lena-welcome.mp4', poster: '../video/lena-welcome.jpg', secs: 7,
+    de: 'Hallo! Ich bin Lena, deine Deutschlehrerin. Schön, dass du da bist. Wollen wir zusammen sprechen?',
+    en: "Hi! I'm Lena, your German teacher. Nice to have you here. Shall we talk together?",
+  };
   const stage = document.createElement('section');
   stage.className = 'call-stage';
   stage.setAttribute('aria-label', 'Video call with Lena, your German teacher');

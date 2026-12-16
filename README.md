@@ -204,6 +204,7 @@ js/lena-stage.js     Lena v4.0's fixed video panel with captions
 js/lena-call.js      Lena's video-call screen (v4.1+): call bar and timer, captions, your "Du" tile
 js/lena-human.js     Lena (v4.2) herself: TalkingHead + avatars/lena.glb, lip-sync timed from audio-lena/mouth.js
 avatars/lena.glb     the realistic 3D woman (CC0, from TalkingHead's mpfb.glb)
+video/               Lena's welcome video on the home screen (made with ElevenLabs, 640×360, ~1.5 MB)
 js/tutor-lena.js     turns Fritz's lines into Lena's (name, pronouns), shared with the recording tool
 audio-lena/          Lena's recordings, clips.js and mouth.js
 js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
