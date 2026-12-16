@@ -107,7 +107,8 @@ def eleven_align(path, text):
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode('utf-8', 'replace')
             if e.code in (429, 500, 502, 503, 504): last = f'{e.code} {msg}'
-            elif e.code == 401: sys.exit('ElevenLabs refused the key (it needs the "Speech to Text" permission), or the plan has no credits left: ' + msg)
+            elif e.code in (401, 403) or 'authentication_error' in msg or 'invalid_api_key' in msg or 'missing_permissions' in msg:
+                sys.exit('ElevenLabs refused the key. Use the secret key itself (it starts with "sk_"), not the key ID, and make sure it has the "Speech to Text" permission. ' + msg)
             elif e.code in (400, 422): print(f'  could not align {text[:40]!r}: {msg[:120]}', flush=True); return None
             else: sys.exit(f'ElevenLabs error {e.code}: {msg}')
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
