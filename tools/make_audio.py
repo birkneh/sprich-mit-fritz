@@ -69,17 +69,23 @@ def eleven(path, body=None, soft=False):
     if not EL_KEY: sys.exit('Set ELEVENLABS_API_KEY in this terminal first (see the top of this file).')
     req = urllib.request.Request('https://api.elevenlabs.io/v1/' + path, data=json.dumps(body).encode() if body else None,
                                  headers={'xi-api-key': EL_KEY, 'Content-Type': 'application/json', 'User-Agent': 'make_audio'})
-    for attempt in range(8):
+    last = ''
+    for attempt in range(12):  # busy or slow: wait longer each time (up to about 10 minutes in all)
         try:
             with urllib.request.urlopen(req, timeout=120) as r: return r.read()
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode('utf-8', 'replace')
-            if e.code in (429, 500, 502, 503, 504): time.sleep(min(60, 3 * 2 ** attempt)); continue
-            if soft: return None
-            if e.code == 401: sys.exit('ElevenLabs refused the key, or the plan has no characters left: ' + msg)
-            sys.exit(f'ElevenLabs error {e.code}: {msg}')
-        except urllib.error.URLError: time.sleep(5)
-    sys.exit('ElevenLabs did not answer; try again later (the recording carries on where it stopped).')
+            if e.code in (429, 500, 502, 503, 504):
+                last = f'{e.code} {msg}'
+            elif soft: return None
+            elif e.code == 401: sys.exit('ElevenLabs refused the key, or the plan has no characters left: ' + msg)
+            else: sys.exit(f'ElevenLabs error {e.code}: {msg}')
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = f'network: {e}'
+        wait = min(90, 3 * 2 ** attempt)
+        print(f'  ElevenLabs: {last[:160]} - trying again in {wait}s', flush=True)
+        time.sleep(wait)
+    sys.exit(f'ElevenLabs did not answer ({last[:200]}). Run the same command again later: it carries on where it stopped.')
 
 def eleven_wav(voice, text, dst, model='eleven_multilingual_v2'):
     # Steady (the same voice in all 1,000 lines), close to the original, warm, a touch unhurried.
