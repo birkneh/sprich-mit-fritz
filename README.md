@@ -18,6 +18,7 @@ All versions share the course, progress and settings, so you can switch any time
 - **She looks at you:** her eyes are aimed at the camera, that is at you, every frame, so they stay on you while her head moves. Like real eyes they make tiny shifts every second or so, and she glances away now and then while she talks or waits, but never while you're speaking.
 - **She listens like a person:** while you talk she tilts her head towards you, raises her brows when you start, and nods along (sometimes with a little smile, an "mhm").
 - **Cut in any time:** tap her while she's talking and she stops at once; in hands-free mode the microphone then opens if it's your turn. On a computer, hands-free also starts with the very first question if the site already has microphone permission.
+- **A new voice:** a warm, smooth woman's voice ("Sarah" from ElevenLabs) instead of the old, rougher one.
 - **Smoother:** drawn at 60 frames a second (30 if a phone can't keep up), and her head and body drift slowly instead of jumping to a new position every second.
 
 **What Lena does (v4.1 and later):**
@@ -32,7 +33,7 @@ All versions share the course, progress and settings, so you can switch any time
 **What Lena does (v4.0):**
 
 - **Always with you:** she sits in a big video panel that stays on screen (on the left on a computer, at the top on a phone), and her words appear as captions under her. The lesson sits beside or below her.
-- **Her own voice:** every line is recorded with a female German voice (Piper's "Kerstin", CC0) in `audio-lena/`, and she says it as Lena ("Hallo, ich bin Lena"), with the lessons' role-plays told about her.
+- **Her own voice:** every line is recorded with a woman's voice (since v4.2 ElevenLabs' "Sarah", warm and smooth) in `audio-lena/`, and she says it as Lena ("Hallo, ich bin Lena"), with the lessons' role-plays told about her.
 - **Talks in sync and gestures:** her mouth follows her voice, and her hands move as she explains.
 - **Shows how it went:** she cheers and claps when you're right, looks sorry when you're not, leans in with her hands together while listening, and puts a hand to her chin while thinking. She waves hello, and again when you tap her.
 - **A cosy room:** a sunny window with fairy lights, a sofa, a bookshelf, plants, a lamp, a "HALLO!" letter board and a clock that shows the real time.
@@ -88,9 +89,10 @@ Version 1 is preserved as the git tag `v1.0.0`.
 ## 🔊 The voices
 
 Every word, sentence, question and conversation line (about 1,060 in all) is a **recording** made with
-[Piper](https://github.com/OHF-Voice/piper1-gpl), a free, open-source neural speech engine: Fritz uses its German
-"Thorsten" voice ([Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0), and Lena uses
-"Kerstin" ([dataset](https://github.com/rhasspy/dataset-voice-kerstin), CC0).
+[Piper](https://github.com/OHF-Voice/piper1-gpl), a free, open-source neural speech engine, with its German
+"Thorsten" voice ([Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice), CC0) for Fritz.
+Since v4.2, Lena's voice is "Sarah" from [ElevenLabs](https://elevenlabs.io) (model `eleven_turbo_v2_5`,
+recorded on a paid plan with a commercial licence), a warm, smooth woman's voice; both Lenas (v4.0 and v4.2) use it.
 
 - Fritz sounds clear and identical on every phone and computer.
 - Anything without a recording falls back to the device's own voice.
@@ -105,8 +107,10 @@ curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thors
 python tools/make_audio.py de_DE-thorsten-high.onnx
 python tools/make_mouth.py        # lip-sync data for 3D Fritz
 
-# Lena (same steps with de/de_DE/kerstin/low/de_DE-kerstin-low.onnx and .onnx.json)
-python tools/make_audio.py de_DE-kerstin-low.onnx --tutor js/tutor-lena.js --out audio-lena
+# Lena: needs your own ElevenLabs key (with Text to Speech access), set in the terminal, never in a file here.
+# Only lines that aren't recorded yet are sent (about 0.5 credit per character).
+export ELEVENLABS_API_KEY=...
+python tools/make_audio.py eleven:EXAVITQu4vr4xnSDxMaL:eleven_turbo_v2_5 --tutor js/tutor-lena.js --out audio-lena
 python tools/make_mouth.py audio-lena
 ```
 
