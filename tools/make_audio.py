@@ -10,6 +10,9 @@ set in the terminal first (never put it in a file in this folder):
 To hear the women's voices and pick one (writes tools/.work/samples/index.html):
     python tools/make_audio.py eleven --samples        (about 100 characters per voice)
     python tools/make_audio.py azure --samples
+Exact timing of every sound in Lena's clips, for her lip-sync (writes <out>/align.js; ElevenLabs'
+forced alignment, billed like speech-to-text: needs the key's "Speech to Text" permission):
+    python tools/make_audio.py eleven --align --tutor js/tutor-lena.js --out audio-lena
 ElevenLabs model: add it after the voice id, e.g. eleven:<id>:eleven_turbo_v2_5 (half the credits);
 the default, eleven_multilingual_v2, sounds best. A recording can be stopped and run again: it
 carries on where it stopped, and the old voice stays until every line has the new one.
@@ -25,6 +28,7 @@ ap.add_argument('model', help="Piper voice (.onnx), or azure:<voice name>")
 ap.add_argument('--samples', action='store_true', help='record one line in every female voice (eleven or azure), to choose one')
 ap.add_argument('--out', default='audio', help='folder for the clips (relative to the app)')
 ap.add_argument('--tutor', help="a js/tutor-*.js file: record that tutor's version of every line")
+ap.add_argument('--align', action='store_true', help="time every letter of the clips already in --out (ElevenLabs forced alignment), for lip-sync")
 args = ap.parse_args()
 MODEL = args.model
 SP = os.path.join(HERE, '.work')
@@ -79,6 +83,32 @@ def eleven(path, body=None, soft=False):
                 last = f'{e.code} {msg}'
             elif soft: return None
             elif e.code == 401: sys.exit('ElevenLabs refused the key, or the plan has no characters left: ' + msg)
+            else: sys.exit(f'ElevenLabs error {e.code}: {msg}')
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = f'network: {e}'
+        wait = min(90, 3 * 2 ** attempt)
+        print(f'  ElevenLabs: {last[:160]} - trying again in {wait}s', flush=True)
+        time.sleep(wait)
+    sys.exit(f'ElevenLabs did not answer ({last[:200]}). Run the same command again later: it carries on where it stopped.')
+
+def eleven_align(path, text):
+    """ElevenLabs forced alignment: when each letter and word of `text` is said in the clip at `path`."""
+    if not EL_KEY: sys.exit('Set ELEVENLABS_API_KEY in this terminal first (see the top of this file).')
+    b = '----lena' + os.urandom(8).hex()
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="text"\r\n\r\n{text}\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="clip.m4a"\r\nContent-Type: audio/mp4\r\n\r\n').encode() \
+        + open(path, 'rb').read() + f'\r\n--{b}--\r\n'.encode()
+    req = urllib.request.Request('https://api.elevenlabs.io/v1/forced-alignment', data=body,
+                                 headers={'xi-api-key': EL_KEY, 'Content-Type': f'multipart/form-data; boundary={b}', 'User-Agent': 'make_audio'})
+    last = ''
+    for attempt in range(12):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r: return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            msg = e.read()[:300].decode('utf-8', 'replace')
+            if e.code in (429, 500, 502, 503, 504): last = f'{e.code} {msg}'
+            elif e.code == 401: sys.exit('ElevenLabs refused the key (it needs the "Speech to Text" permission), or the plan has no credits left: ' + msg)
+            elif e.code in (400, 422): print(f'  could not align {text[:40]!r}: {msg[:120]}', flush=True); return None
             else: sys.exit(f'ElevenLabs error {e.code}: {msg}')
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             last = f'network: {e}'
@@ -157,6 +187,50 @@ for t in texts:
     assert h not in hashes or hashes[h] == t, f'hash collision: {t!r} / {hashes[h]!r}'
     hashes[h] = t
 
+def speakable(t):
+    # Read „quotes“ and dashes naturally; keep everything else as written.
+    return t.replace('„', '').replace('“', '').replace('–', ',').replace('…', '.')
+
+LETTER = re.compile(r'[^\W_]', re.UNICODE)
+def align_code(t, r):
+    """One clip's timing as stored in align.js, or None if the aligned words don't match the line's words."""
+    words = [w for w in norm(t).split(' ') if LETTER.search(w)]
+    got = [w for w in (r or {}).get('words', []) if LETTER.search(w.get('text', ''))]
+    chars = [c for c in (r or {}).get('characters', []) if LETTER.search(c.get('text', ''))]
+    if not r or len(got) != len(words): return None
+    cs = lambda x: max(0, round(x * 100))
+    out, k = [], 0
+    for w in got:
+        n = len(LETTER.findall(w['text']))
+        letters = [cs(c['start']) for c in chars[k:k + n]]; k += n
+        out.append(','.join(map(str, [cs(w['start']), cs(w['end'])] + letters)))
+    return ';'.join(out)
+
+if args.align:
+    # For each clip: its words (as the app splits them: at spaces, keeping those with a letter or digit),
+    # each as start,end then the start of each of its letters, in hundredths of a second.
+    # Stored as "s,e,c1,c2…;s,e,…" per clip in <out>/align.js, read by js/lena-human.js.
+    path = os.path.join(OUT, 'align.js')
+    try: ALIGN = json.loads(open(path, encoding='utf-8').read().split('const ALIGN = ', 1)[1].rstrip().rstrip(';'))
+    except (OSError, IndexError, ValueError): ALIGN = {}
+    def write():
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write('// Generated by tools/make_audio.py --align (ElevenLabs forced alignment): for each clip, its words as\n'
+                    '// start,end,<start of each letter> in hundredths of a second, words split by ";". Used for Lena\'s lip-sync.\n')
+            f.write('const ALIGN = ' + json.dumps(ALIGN, separators=(',', ':'), sort_keys=True) + ';\n')
+    todo = [(h, t) for h, t in hashes.items() if h not in ALIGN and os.path.exists(os.path.join(OUT, f'{h}.m4a'))]
+    print(f'{len(todo)} clips to time ({len(ALIGN)} done before)', flush=True)
+    bad = 0
+    for i, (h, t) in enumerate(todo):
+        code = align_code(t, eleven_align(os.path.join(OUT, f'{h}.m4a'), speakable(t)))
+        if not code:
+            bad += 1; print(f'  skipped (words did not match): {t[:60]}', flush=True); continue
+        ALIGN[h] = code
+        if (i + 1) % 50 == 0: write(); print(f'{i + 1} of {len(todo)} timed', flush=True)
+    write()
+    print(f'done: {len(ALIGN)} clips timed in {os.path.relpath(path, APP)}' + (f', {bad} skipped (they keep the old lip-sync)' if bad else ''))
+    sys.exit()
+
 AZURE = MODEL.startswith('azure:') and MODEL[6:]
 ELEVEN = MODEL.startswith('eleven:') and MODEL[7:].split(':')
 if ELEVEN:
@@ -177,10 +251,6 @@ else:
     from piper import PiperVoice, SynthesisConfig
     voice = PiperVoice.load(MODEL)
     cfg = SynthesisConfig(length_scale=1.05, noise_scale=0.6, noise_w_scale=0.7)
-
-def speakable(t):
-    # Read „quotes“ and dashes naturally; keep everything else as written.
-    return t.replace('„', '').replace('“', '').replace('–', ',').replace('…', '.')
 
 t0 = time.time(); made = 0
 for i, (h, t) in enumerate(hashes.items()):

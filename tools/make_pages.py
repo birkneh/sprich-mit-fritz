@@ -14,7 +14,7 @@ import os, re
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THREE = 'https://cdn.jsdelivr.net/npm/three@0.170.0'
-V = '4.2.5'  # bump to make phones fetch the new files (only in file links; not shown)
+V = '4.2.6'  # bump to make phones fetch the new files (only in file links; not shown)
 SRC = open(os.path.join(APP, 'tools', 'page.html'), encoding='utf-8').read()  # paths in it are as seen from the main folder
 SRC = re.sub(r'\?v=[0-9][0-9.\-]*"', f'?v={V}"', SRC)
 # Lena v4.1 uses TalkingHead (MIT, github.com/met4citizen/TalkingHead), which needs three.js r186.
@@ -90,7 +90,7 @@ build('lena', [
     ('(mic opens by itself after Fritz asks)', '(mic opens by itself after Lena asks)'),
     (LINKS, links('2.2', '3.0', '4.0')),
     ('  <script src="../audio/clips.js', f'  <script src="../js/tutor-lena.js?v={V}"></script>\n  <script src="../audio-lena/clips.js'),
-    ('  <script src="../js/match.js', f'  <script src="../audio-lena/mouth.js?v={V}"></script>\n  <script src="../js/match.js'),
+    ('  <script src="../js/match.js', f'  <script src="../audio-lena/mouth.js?v={V}"></script>\n  <script src="../audio-lena/align.js?v={V}"></script>\n  <script src="../js/match.js'),
     ('  <script src="../js/app.js', f'  <script src="../js/lena-call.js?v={V}"></script>\n  <script src="../js/app.js'),
     ('</body>', IMPORTMAP_TH + f'  <script type="module" src="../js/lena-human.js?v={V}"></script>\n</body>'),
 ])

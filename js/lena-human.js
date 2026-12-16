@@ -8,8 +8,10 @@
  *
  * Her voice is still the recorded clips played by js/speech.js (so it works with an iPhone's
  * silent switch). When a clip starts, speech.js sends 'fritz:speak'; here we work out when each
- * word is said (from the clip's loudness track in audio-lena/mouth.js) and let TalkingHead move
- * her lips to German visemes, word by word, in time with the sound. The caption words light up too.
+ * word is said and let TalkingHead move her lips to German visemes in time with the sound. The
+ * caption words light up too. With audio-lena/align.js (ElevenLabs forced alignment: when each
+ * letter is said), every mouth shape lands on its own sound; without it, word times are estimated
+ * from the clip's loudness track (audio-lena/mouth.js).
  *
  * New in v4.2:
  *  - Eye contact: her eyes are aimed at the camera (that is, at you) every frame, so they stay on
@@ -180,6 +182,38 @@ function wordTimes(words, spans) {
   return { times, durs };
 }
 
+/** Exact timing from audio-lena/align.js: per word { s, e, c: [start of each letter] } in ms, or null. */
+function aligned(hash, n) {
+  const code = hash && typeof ALIGN !== 'undefined' && ALIGN[hash];
+  if (!code) return null;
+  const ws = code.split(';').map(w => { const a = w.split(',').map(x => +x * 10); return { s: a[0], e: a[1], c: a.slice(2) }; });
+  return ws.length === n && ws.every(w => w.e > w.s && w.c.length) ? ws : null;
+}
+
+/** Visemes for each word, each placed on the letters it comes from (ms, clip time). */
+function alignedVisemes(words, al) {
+  const visemes = [], vtimes = [], vdurations = [];
+  words.forEach((w, i) => {
+    const a = al[i];
+    let v = null;
+    try { v = head.lipsyncWordsToVisemes(head.lipsyncPreProcessText(w, 'de'), 'de'); } catch (e) { /* no visemes */ }
+    if (!v || !v.visemes || !v.visemes.length) return;
+    const last = v.visemes.length - 1;
+    const units = v.times[last] + v.durations[last];
+    const n = a.c.length;
+    const at = u => { // position in the word's visemes → time, through the letters' own times
+      const f = Math.min(n, Math.max(0, (u / units) * n)), k = Math.min(n - 1, Math.floor(f));
+      const t0 = a.c[k], t1 = k + 1 < n ? a.c[k + 1] : a.e;
+      return t0 + (t1 - t0) * (f - k);
+    };
+    v.visemes.forEach((vis, j) => {
+      const t = at(v.times[j]), t2 = at(v.times[j] + v.durations[j]);
+      visemes.push(vis); vtimes.push(t); vdurations.push(Math.min(260, Math.max(45, t2 - t)));
+    });
+  });
+  return { visemes, vtimes, vdurations };
+}
+
 // The words of the caption light up as she says them.
 let karaokeTimers = [];
 function karaoke(text, times, scale) {
@@ -201,8 +235,8 @@ window.addEventListener('fritz:speak', e => {
   const { text, hash, rate = 1, ms = 0, at = 0, synth } = e.detail || {};
   const words = norm(text).split(' ').filter(w => WORD.test(w));
   if (!words.length || !ms) return;
-  const spans = synth ? [[0, ms * rate]] : voicedSpans(hash, ms);
-  const { times, durs } = wordTimes(words, spans);
+  const al = !synth && aligned(hash, words.length);
+  const { times, durs } = al ? { times: al.map(a => a.s), durs: al.map(a => a.e - a.s) } : wordTimes(words, synth ? [[0, ms * rate]] : voicedSpans(hash, ms));
   if (gaze) gaze.speaking(words.length);
   // Now and then, on a longer sentence, the teacher's raised index finger.
   if (words.length >= 7 && !head.gesture && Math.random() < 0.3) setTimeout(() => { if (!head.gesture) head.playGesture('index', 1.8, Math.random() < 0.5); }, 350);
@@ -217,19 +251,24 @@ window.addEventListener('fritz:speak', e => {
     const total = Math.max(...wtimes.map((t, i) => t + wdurations[i])) + 200;
     const audio = ctx.createBuffer(1, Math.max(1, Math.ceil((ctx.sampleRate * total) / 1000)), ctx.sampleRate); // silence: the sound is the <audio> clip
     head.stopSpeaking();
-    head.speakAudio({ audio, words, wtimes, wdurations }, { lipsyncLang: 'de' });
-    softenVisemes();
+    let vis = {};
+    if (al) {
+      const v = alignedVisemes(words, al);
+      vis = { visemes: v.visemes, vtimes: v.vtimes.map(t => Math.max(0, (t - shift) * scale)), vdurations: v.vdurations.map(d => d * scale) };
+    }
+    head.speakAudio({ audio, words, wtimes, wdurations, ...vis }, { lipsyncLang: 'de' });
+    softenVisemes(al ? 1.3 : 1); // exact visemes come in at 0.6: a little more, as with the estimated ones
   } catch (err) { console.warn('[Lena] lip-sync', err); }
 });
 // TalkingHead opens the mouth wide and pushes the tongue out for d/n/t sounds, which looked odd on
 // this model. Speak with a more natural, smaller mouth; keep closing the lips firmly for b/p/m/f.
 const VISEME_SCALE = { PP: 0.9, FF: 0.85, aa: 0.72, O: 0.75, U: 0.75, E: 0.68, I: 0.68, DD: 0.45, nn: 0.45, TH: 0.4, kk: 0.55, SS: 0.6, CH: 0.6, RR: 0.6 };
-function softenVisemes() {
+function softenVisemes(boost = 1) {
   for (const x of head.animQueue) {
     if (!x.template || x.template.name !== 'viseme' || x._soft) continue;
     x._soft = true;
     for (const [k, vals] of Object.entries(x.vs)) {
-      const f = VISEME_SCALE[k.replace('viseme_', '')] ?? 0.7;
+      const f = Math.min(1, (VISEME_SCALE[k.replace('viseme_', '')] ?? 0.7) * boost);
       x.vs[k] = vals.map(v => (typeof v === 'number' ? v * f : v));
     }
   }

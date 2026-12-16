@@ -118,6 +118,9 @@ python tools/make_mouth.py        # lip-sync data for 3D Fritz
 export ELEVENLABS_API_KEY=...
 python tools/make_audio.py eleven:EXAVITQu4vr4xnSDxMaL:eleven_turbo_v2_5 --tutor js/tutor-lena.js --out audio-lena
 python tools/make_mouth.py audio-lena
+# Exact timing of every sound, for Lena's lip-sync (the key also needs Speech to Text access).
+# Only clips not timed yet are sent; clips without timing keep the loudness-based lip-sync.
+python tools/make_audio.py eleven --align --tutor js/tutor-lena.js --out audio-lena
 ```
 
 ## 📱 On your phone
