@@ -4,14 +4,16 @@ A free, open-source web app for practising **spoken German** with a tutor who ta
 
 ## Four versions, same lessons
 
+The main address, **https://birkneh.github.io/sprich-mit-fritz/**, opens the newest version, Lena v4.2.
+
 | Version | Link | Your tutor |
 |---|---|---|
-| **Fritz v2.2** (classic) | https://birkneh.github.io/sprich-mit-fritz/ | Fritz, a flat cartoon fox |
+| **Fritz v2.2** (classic) | https://birkneh.github.io/sprich-mit-fritz/fritz/ | Fritz, a flat cartoon fox (until v4.2 this was the main address) |
 | **Fritz v3.0 (3D)** | https://birkneh.github.io/sprich-mit-fritz/3d/ | Fritz as a 3D toy fox, drawn live |
 | **Lena v4.0 (3D doll)** | https://birkneh.github.io/sprich-mit-fritz/lena-doll/ | Lena as a doll-like 3D teacher in her living room |
 | **Lena v4.2 (video call)** | https://birkneh.github.io/sprich-mit-fritz/lena/ | Lena as a realistic 3D woman: the lesson is a video call with her, and she looks at you and reacts as you speak |
 
-All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0*, *Lena v4.0* and *Lena v4.2*. (A Home Screen icon keeps the name it was given: to see the new name, remove the icon and add it again from Safari.)
+All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0*, *Lena v4.0* and *Lena v4.2*. (A Home Screen icon keeps the name it was given: to see the new name, remove the icon and add it again from Safari. An old *Fritz v2.2* icon made from the main address now opens Lena; add Fritz again from the /fritz/ link to keep him.)
 
 **What's new in Lena v4.2:**
 
@@ -155,7 +157,7 @@ git add -A && git commit -m "Describe the change" && git push
 ```
 
 The live site updates about a minute later. If you change JavaScript or CSS, bump the `?v=` number on the
-`<script>` and `<link>` tags in `index.html`, and the `CACHE` name in `sw.js`, so returning visitors don't get a cached old version.
+pages: change `V` in `tools/make_pages.py` and run it, and change the `CACHE` name in `sw.js`, so returning visitors don't get a cached old version.
 
 ## Browser support
 
@@ -172,11 +174,13 @@ The live site updates about a minute later. If you change JavaScript or CSS, bum
 ## Project layout
 
 ```
-index.html           Fritz v2.2 (classic): page shell, header, settings dialog
-3d/index.html        Fritz v3.0 (3D fox): made from index.html by tools/make_pages.py; don't edit it by hand
+tools/page.html      the page all versions are made from: shell, header, settings dialog (edit this, then run tools/make_pages.py)
+index.html           the main address: opens Lena v4.2 (made by tools/make_pages.py)
+fritz/index.html     Fritz v2.2 (classic): made by tools/make_pages.py; don't edit the built pages by hand
+3d/index.html        Fritz v3.0 (3D fox): also made by tools/make_pages.py
 lena-doll/index.html Lena v4.0 (3D doll): also made by tools/make_pages.py
 lena/index.html      Lena v4.2 (video call): also made by tools/make_pages.py
-3d/, lena-doll/, lena/manifest.webmanifest  Home Screen names and icons for those versions
+fritz/, 3d/, lena-doll/, lena/manifest.webmanifest  Home Screen names and icons for each version
 css/style.css        styling and Fritz's animations
 js/course/base.js    W(), P(), Q() helpers for writing content
 js/course/a0.js …    one file per level, so it's easy to add units
@@ -184,7 +188,7 @@ js/match.js          forgiving answer matching (fuzzy, umlaut/ß-tolerant, wildc
 js/speech.js         recorded voice + device-voice fallback; listening that checks answers as you speak
 audio/               recordings (*.m4a), clips.js (the list of recorded lines), mouth.js (lip-sync)
 tools/               make_audio.py + collect_texts.js (re-record lines), make_mouth.py (lip-sync),
-                     make_pages.py (rebuild 3d/, lena-doll/ and lena/ after changing index.html),
+                     make_pages.py (rebuild every page after changing tools/page.html),
                      slim_avatar.py (shrink the avatar: python tools/slim_avatar.py mpfb.glb avatars/lena.glb)
 js/buddy.js          Fritz: SVG cartoon, moods, talking mouth, speech bubble
 js/fox3d.js          3D Fritz (three.js): body, moods, lip-sync, blinking, tail; sits on top of buddy.js
@@ -196,7 +200,6 @@ avatars/lena.glb     the realistic 3D woman (CC0, from TalkingHead's mpfb.glb)
 js/tutor-lena.js     turns Fritz's lines into Lena's (name, pronouns), shared with the recording tool
 audio-lena/          Lena's recordings, clips.js and mouth.js
 js/app.js            lessons, exercises, XP/streak/goal, spaced review, daily talk, routing
-manifest.webmanifest app name and icons for "Add to Home Screen"
 sw.js                offline support (network first, so updates always show; the avatar and CDN libraries are cached once)
 icons/               app icons (made from Fritz's drawing)
 ```

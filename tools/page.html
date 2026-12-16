@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sprich mit Fritz v2.2 – Learn to speak German</title>
+  <meta name="description" content="Learn to speak German out loud with Fritz the fox: 35 units, 350 words and real conversations, from first words to C1.">
+  <meta name="theme-color" content="#FFF8EF">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Fritz v2.2">
+  <script>
+    // Installable app on Android and computers. Not on iPhone/iPad: there a Home Screen app
+    // can't use speech recognition, so the icon should open the page in Safari instead.
+    (function () {
+      var ua = navigator.userAgent;
+      var ios = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (ios) return;
+      var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest';
+      document.head.appendChild(l);
+    })();
+  </script>
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4.2.1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><span class="brand-mark">🦊</span><span>Sprich mit <b>Fritz</b> <small class="ed">v2.2</small></span></a>
+    <div class="stats">
+      <span class="stat streak" title="Day streak">🔥 <b id="streak">0</b></span>
+      <span class="stat" title="Total XP">⭐ <b id="xp">0</b></span>
+      <span class="stat goal" id="goal" title="Daily goal">
+        <svg viewBox="0 0 36 36" class="ring" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.9" pathLength="100" class="ring-bg"/>
+          <circle cx="18" cy="18" r="15.9" pathLength="100" class="ring-fg" id="goal-ring"/>
+        </svg>
+        <span id="goal-text">0/30</span>
+      </span>
+      <button class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h2>Settings</h2>
+      <label class="check"><input type="checkbox" id="recorded"> Clear recorded voice (recommended)</label>
+      <label>Device voice <small class="muted">(used when the recorded voice is off)</small>
+        <select id="voice-select"></select>
+      </label>
+      <p class="small muted" id="voice-note"></p>
+      <label>Speaking speed <span id="rate-val"></span>
+        <input type="range" id="rate" min="0.6" max="1.2" step="0.05">
+      </label>
+      <label>Daily goal
+        <select id="daily-goal">
+          <option value="10">Casual · 10 XP</option>
+          <option value="30">Regular · 30 XP</option>
+          <option value="50">Serious · 50 XP</option>
+          <option value="80">Intense · 80 XP</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="hands-free"> Hands-free conversation (mic opens by itself after Fritz asks)</label>
+      <label class="check"><input type="checkbox" id="show-en"> Show English translations</label>
+      <label class="check"><input type="checkbox" id="sfx"> Sound effects</label>
+      <label class="check"><input type="checkbox" id="unlock-all"> Unlock all lessons (skip ahead)</label>
+      <p class="small editions">Other versions: <a class="link" href="3d/">Fritz v3.0 (3D fox)</a> · <a class="link" href="lena-doll/">Lena v4.0 (3D doll)</a> · <a class="link" href="lena/">Lena v4.2 (video call)</a></p>
+      <div class="row">
+        <button type="button" class="btn small" id="test-voice">🔊 Test voice</button>
+        <button type="button" class="btn small danger" id="reset">Reset progress</button>
+      </div>
+      <div class="row end"><button class="btn primary">Done</button></div>
+    </form>
+  </dialog>
+
+  <script src="js/course/base.js?v=4.2.1"></script>
+  <script src="js/course/a0.js?v=4.2.1"></script>
+  <script src="js/course/a1.js?v=4.2.1"></script>
+  <script src="js/course/a2.js?v=4.2.1"></script>
+  <script src="js/course/b1.js?v=4.2.1"></script>
+  <script src="js/course/b2.js?v=4.2.1"></script>
+  <script src="js/course/c1.js?v=4.2.1"></script>
+  <script src="audio/clips.js?v=4.2.1"></script>
+  <script src="js/match.js?v=4.2.1"></script>
+  <script src="js/speech.js?v=4.2.1"></script>
+  <script src="js/buddy.js?v=4.2.1"></script>
+  <script src="js/app.js?v=4.2.1"></script>
+</body>
+</html>
