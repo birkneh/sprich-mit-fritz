@@ -60,7 +60,12 @@ def azure_wav(voice, text, dst):
 
 # ---------- ElevenLabs ----------
 EL_KEY = os.environ.get('ELEVENLABS_API_KEY', '')
-def eleven(path, body=None):
+# ElevenLabs' own (premade) women's voices, for keys that may not list voices.
+EL_WOMEN = {'Sarah': 'EXAVITQu4vr4xnSDxMaL', 'Laura': 'FGY2WhTYpPnrIDTdsKH5', 'Alice': 'Xb7hH8MSUJpSbSDYk0k2',
+            'Matilda': 'XrExE9yKIg1WjnnlVkGX', 'Jessica': 'cgSgspJ2msm6clMCkdW9', 'Lily': 'pFZP5JQG7iQjIQuC4Bku',
+            'Charlotte': 'XB0fDUnXU5powFXDhCwa', 'Aria': '9BWtsMINqrJLrRacOk9x', 'Rachel': '21m00Tcm4TlvDq8ikWAM'}
+
+def eleven(path, body=None, soft=False):
     if not EL_KEY: sys.exit('Set ELEVENLABS_API_KEY in this terminal first (see the top of this file).')
     req = urllib.request.Request('https://api.elevenlabs.io/v1/' + path, data=json.dumps(body).encode() if body else None,
                                  headers={'xi-api-key': EL_KEY, 'Content-Type': 'application/json', 'User-Agent': 'make_audio'})
@@ -70,6 +75,7 @@ def eleven(path, body=None):
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode('utf-8', 'replace')
             if e.code in (429, 500, 502, 503, 504): time.sleep(min(60, 3 * 2 ** attempt)); continue
+            if soft: return None
             if e.code == 401: sys.exit('ElevenLabs refused the key, or the plan has no characters left: ' + msg)
             sys.exit(f'ElevenLabs error {e.code}: {msg}')
         except urllib.error.URLError: time.sleep(5)
@@ -109,7 +115,11 @@ if args.samples:
     out = os.path.join(SP, 'samples'); os.makedirs(out, exist_ok=True)
     line = 'Hallo! Ich bin Lena, deine Deutschlehrerin. Wie geht es dir heute? Super, das hast du sehr gut gesagt!'
     if MODEL.startswith('eleven'):
-        voices = [v for v in json.loads(eleven('voices'))['voices'] if (v.get('labels') or {}).get('gender') == 'female']
+        listed = eleven('voices', soft=True)  # needs the key's "Voices: Read" permission
+        if listed is None:
+            print("This key can't list voices (no 'Voices: Read' permission): sampling ElevenLabs' own women's voices.", flush=True)
+            listed = json.dumps({'voices': [{'name': n, 'voice_id': i, 'labels': {'gender': 'female'}} for n, i in EL_WOMEN.items()]})
+        voices = [v for v in json.loads(listed)['voices'] if (v.get('labels') or {}).get('gender') == 'female']
         voices = [{'ShortName': f"{v['name'].split(' ')[0]}-{v['voice_id']}", 'id': v['voice_id'],
                    'VoiceType': ', '.join(x for x in [(v.get('labels') or {}).get('accent'), (v.get('labels') or {}).get('description') or (v.get('labels') or {}).get('descriptive')] if x)} for v in voices]
     else:
