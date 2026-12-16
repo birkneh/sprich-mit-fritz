@@ -2,9 +2,9 @@
  * Lena v4.1+: the lesson is a video call with Lena.
  *  - Her video fills the screen (behind the lesson on a computer, the top half on a phone),
  *    with a softly blurred living room behind her, like a real call.
- *  - Her words appear as live captions, each word lighting up as she says it (js/lena-human.js).
- *  - A "Du" tile shows what the microphone is hearing, word by word, and a ring that fills
- *    up until your answer is checked (tap the mic again to check at once).
+ *  - Her words appear as a chat bubble, each word lighting up as she says it (js/lena-human.js).
+ *  - Your words appear as your own bubble while the microphone hears them, and a ring on the
+ *    mic fills up until your answer is checked (tap the mic again to check at once).
  * Loaded right after buddy.js; js/lena-human.js then puts the 3D Lena into .call-video.
  */
 (function () {
@@ -42,6 +42,8 @@
     you.classList.add('has-words');
     you.classList.remove('bump'); void you.offsetWidth; you.classList.add('bump');
   });
+  // Your words show as a chat bubble under hers; hers moves up by your bubble's height.
+  if (window.ResizeObserver) new ResizeObserver(() => stage.style.setProperty('--you-h', you.offsetHeight + 'px')).observe(you);
   // Clear it a little after listening ends, so you can still read what was heard.
   new MutationObserver(() => {
     if (document.body.classList.contains('mic-rec')) { clearTimeout(clearTimer); if (!you.classList.contains('has-words')) heard.textContent = ''; return; }

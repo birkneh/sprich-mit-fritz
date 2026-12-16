@@ -15,6 +15,8 @@ The main address, **https://birkneh.github.io/sprich-mit-fritz/**, opens the new
 
 All versions share the course, progress and settings, so you can switch any time (⚙️ Settings links to the others). Add any of them to your Home Screen; their icons are named *Fritz v2.2*, *Fritz v3.0*, *Lena v4.0* and *Lena v4.2*. (A Home Screen icon keeps the name it was given: to see the new name, remove the icon and add it again from Safari. An old *Fritz v2.2* icon made from the main address now opens Lena; add Fritz again from the /fritz/ link to keep him.)
 
+**New look (immersive call):** Lena fills the screen, face to face. What she says and what you say appear as chat bubbles over the video, and the lesson sits on a frosted sheet: under her on a phone (with a big round mic under your thumb), beside her on a computer.
+
 **What's new in Lena v4.2:**
 
 - **She looks at you:** her eyes are aimed at the camera, that is at you, every frame, so they stay on you while her head moves. Like real eyes they make tiny shifts every second or so, and she glances away now and then while she talks or waits, but never while you're speaking.
