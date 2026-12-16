@@ -303,10 +303,11 @@ function tintLips(mesh) {
 }
 
 // Framing: on a phone the video is small, so come in to head and shoulders (her eyes and mouth
-// are what you need to see); on a computer show her from the waist up.
+// are what you need to see), high in the picture so the lesson sheet never covers it;
+// on a computer show her from the waist up.
 function frame() {
   const small = matchMedia('(max-width: 820px)').matches;
-  head.setView('upper', small ? { cameraDistance: -1.5, cameraY: -0.45 } : { cameraDistance: -0.4, cameraY: -0.12 });
+  head.setView('upper', small ? { cameraDistance: -1.5, cameraY: -0.3 } : { cameraDistance: -0.4, cameraY: -0.12 });
 }
 
 // ---------- v4.2: eye contact ----------

@@ -962,17 +962,26 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
 @media (max-width: 820px) {
   /* Lena fills the screen; her video is the top part, fading into the room at its foot;
      the lesson is a frosted sheet that starts just under her, and slides over her as you scroll. */
-  .call { --sheet-top: 47vh; --stage-h: 100vh; padding-top: 0; background: #2B211C; }
+  .call { --sheet-top: 47vh; --vid-h: calc(47vh + 36px); --stage-h: 100vh; padding-top: 0; background: #2B211C; display: flow-root; }
+  /* in a lesson the sheet starts higher, so the exercise and its buttons fit on one screen;
+     her video keeps its size (so she doesn't jump), and her face sits in its top part */
+  .call.in-session { --sheet-top: 37vh; }
+  /* questions and conversations already show her words in the card: her bubble steps aside and the sheet goes a little higher */
+  .call.in-session:has(.session-body:is([data-type=ask], [data-type=dialogue])) { --sheet-top: 31vh; }
+  .call.in-session:has(.session-body:is([data-type=ask], [data-type=dialogue])) .call-stage .bubble { opacity: 0; }
   @supports (height: 1dvh) {
-    .call { --sheet-top: 47dvh; --stage-h: 100dvh; }
+    .call { --sheet-top: 47dvh; --vid-h: calc(47dvh + 36px); --stage-h: 100dvh; }
+    .call.in-session { --sheet-top: 37dvh; }
+    .call.in-session:has(.session-body:is([data-type=ask], [data-type=dialogue])) { --sheet-top: 31dvh; }
     .call main#app { min-height: calc(100dvh - var(--sheet-top)); }
   }
-  .call.typing { --sheet-top: calc(150px + env(safe-area-inset-top)); }
+  .call.typing { --sheet-top: calc(150px + env(safe-area-inset-top)); --vid-h: calc(186px + env(safe-area-inset-top)); }
   .call-stage { inset: 0; height: auto; bottom: 0; border-radius: 0; box-shadow: none; z-index: 0; }
   /* iPhones give a page little memory, and Lena's 3D video needs most of it: so the blurred room
      covers only the part above the sheet, and nothing big is blurred live (the sheet is solid). */
-  .call-bg { right: -60px; bottom: auto; height: calc(var(--sheet-top) + 120px); }
-  .call-video, .call-stage .buddy { bottom: auto; height: calc(var(--sheet-top) + 36px); }
+  .call-bg { right: -60px; bottom: auto; height: calc(var(--vid-h) + 84px); }
+  .call-video { bottom: auto; height: var(--vid-h); }
+  .call-stage .buddy { bottom: auto; height: calc(var(--sheet-top) + 36px); }
   .call-loading { top: calc(var(--sheet-top) / 2); }
   .call .topbar { z-index: 16; }
   main#app { position: relative; z-index: 5; margin-top: var(--sheet-top); min-height: calc(100vh - var(--sheet-top));
@@ -988,6 +997,47 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
   .call .session-top .icon-btn { width: 36px; height: 36px; font-size: .95rem; }
   .call .ask-card { padding: 13px 16px; }
   .call .ask-card .q-de { font-size: 1.2rem; }
+
+  /* compact lesson: same big words, less air around them */
+  .call.in-session main#app { padding-top: 8px; }
+  .call.in-session main#app::before { margin: 0 auto 6px; }
+  .call .session-top { gap: 10px; }
+  .call .ex-label { margin: 2px 0 8px; font-size: .9rem; }
+  .call .phrase-card { padding: 12px 16px; margin-bottom: 10px; }
+  .call .word-card .emoji { font-size: 2.5rem; margin-bottom: 0; }
+  .call .phrase-card .gender, .call .phrase-card .tip { margin-top: 4px; }
+  .call .controls { margin-bottom: 8px; }
+  .call .controls .btn { min-height: 44px; padding: 8px 10px; }
+  .call .prompt { margin-bottom: 10px; gap: 10px; }
+  .call .prompt-en { padding: 8px 14px; }
+  .call .speaker.big { width: 64px; height: 64px; font-size: 1.7rem; }
+  .call .options { gap: 8px; }
+  .call .option { min-height: 48px; padding: 10px 14px; }
+  /* answer options two by two: all of them in view at once */
+  .call .options:not(.articles) { grid-template-columns: 1fr 1fr; }
+  .call .options:not(.articles) .option { min-height: 58px; padding: 8px 12px; font-size: .98rem; line-height: 1.25; }
+  .call .answer-line { min-height: 50px; margin-bottom: 10px; padding: 6px 0; background: none; }
+  .call .bank { gap: 6px; }
+  .call .tile { min-height: 42px; padding: 6px 12px; }
+  .call .match { gap: 6px; }
+  .call .match .col { gap: 6px; }
+  .call .mtile { min-height: 44px; padding: 8px 10px; }
+  .call .ask-card { margin-bottom: 10px; }
+  .call .session-body[data-type=ask] .ex-label:not(:has(.pill)) { display: none; }
+  .call .session-body[data-type=ask] .ex-ask { padding-top: 4px; }
+  .call .turn-controls .row .btn { min-height: 42px; }
+  .call .typebox { margin: 8px 0; }
+  .call .typebox input, .call .typebox .btn { min-height: 44px; }
+  .call .chat { max-height: 24vh; min-height: 80px; padding: 8px; margin-bottom: 10px; }
+  .call .scene { padding: 6px 12px; margin-bottom: 8px; }
+  .call .feedback { min-height: 0; }
+  .call .footer-in { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); min-height: 0; gap: 10px; }
+  .call .footer-in .btn { min-height: 50px; }
+  .call.in-session main#app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* her bubble stays small so it doesn't cover her face */
+  .call.in-session .call-stage .bubble { padding: 7px 13px; }
+  .call.in-session .call-stage .bubble-de { font-size: .98rem; }
+  .call.in-session .call-stage .bubble-en { font-size: .78rem; }
 
   /* bubbles just above the sheet */
   .call-stage .bubble { left: 12px; bottom: calc(100% - var(--sheet-top) + 14px); max-width: calc(100% - 64px); padding: 9px 14px; border-radius: 20px 20px 20px 6px; }
@@ -1015,4 +1065,15 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
   .call.in-session .footer { background: #FBF8F6; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .call.in-session .footer.is-good { background: #E8F8F0; }
   .call.in-session .footer.is-bad { background: #FDECEE; }
+}
+
+/* small phones (iPhone SE, mini): the lesson sheet goes up to just under her chin, and her
+   bubble steps aside (the card shows the words), so the whole exercise still fits */
+@media (max-width: 820px) and (max-height: 620px) {
+  .call.in-session, .call.in-session:has(.session-body:is([data-type=ask], [data-type=dialogue])) { --sheet-top: 29vh; }
+  .call.in-session .call-stage .bubble { opacity: 0; }
+  .call .word-card .emoji { font-size: 2rem; }
+  .call .options:not(.articles) .option { min-height: 50px; }
+  .call .mtile { min-height: 40px; padding: 7px 8px; }
+  .call .answer-line { min-height: 46px; }
 }
