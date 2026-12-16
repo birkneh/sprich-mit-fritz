@@ -365,7 +365,7 @@ function makeGaze() {
   const rest = q0.map(q => new THREE.Vector3(0, 1, 0).applyQuaternion(q)); // where each eye looks, in the head's frame
   // The eyeballs are turned by their bones; the lids, lashes and brows follow by face shapes.
   const balls = [], lids = [];
-  head.armature.traverse(o => { if (o.isMesh && o.morphTargetDictionary && 'eyeLookUpLeft' in o.morphTargetDictionary) (o.name === 'Humanhigh-poly' ? balls : lids).push(o); });
+  head.armature.traverse(o => { if (o.isMesh && o.morphTargetDictionary && 'eyeLookUpLeft' in o.morphTargetDictionary) (o.name === 'Humanhigh-poly' || o.name === 'Eye_Mesh' ? balls : lids).push(o); });
   const LOOK = ['eyeLookUpLeft', 'eyeLookUpRight', 'eyeLookDownLeft', 'eyeLookDownRight', 'eyeLookInLeft', 'eyeLookInRight', 'eyeLookOutLeft', 'eyeLookOutRight', 'eyesLookUp', 'eyesLookDown'];
   const setM = (o, k, v) => { const i = o.morphTargetDictionary[k]; if (i !== undefined) o.morphTargetInfluences[i] = v; };
   const P = new THREE.Vector3(), C = new THREE.Vector3(), D = new THREE.Vector3(), R = new THREE.Vector3(), U = new THREE.Vector3();
@@ -486,12 +486,29 @@ function smooth() {
 }
 
 // ---------- go ----------
+// Her model: 'mpfb' is the CC0 MakeHuman woman (avatars/lena.glb); 'avaturn' is a face designed in
+// ElevenLabs and built in 3D by Avaturn (avatars/lena-face.glb, Avaturn "Type 2": ARKit face shapes
+// and visemes). Try another with ?model=… in the address.
+const MODELS = {
+  mpfb: {
+    url: `${BASE}avatars/lena.glb?v=4.1.1-2`,
+    baseline: { eyesLookDown: 0, eyeWideLeft: 0.22, eyeWideRight: 0.22, mouthSmile: 0.12, browInnerUp: 0.08 }, // awake, friendly
+  },
+  avaturn: {
+    url: `${BASE}avatars/lena-face.glb?v=1`,
+    // Avaturn's skeleton stands a little differently from TalkingHead's: settings from TalkingHead's own example.
+    retarget: {
+      Hips: { y: 0.03 }, Spine: { y: 0.02 }, Spine1: { y: 0.02, z: 0.01 }, Spine2: { y: 0.02, z: 0.01 },
+      Neck: { z: 0.02, y: 0.01 }, Head: { z: 0.02 }, LeftShoulder: { rx: -0.5 }, RightShoulder: { rx: -0.5 }, scaleToHipsLevel: 1.0,
+    },
+    baseline: { headRotateX: -0.05, eyeBlinkLeft: 0.12, eyeBlinkRight: 0.12, mouthSmile: 0.1, browInnerUp: 0.05 },
+  },
+};
+const MODEL_NAME = new URLSearchParams(location.search).get('model') || 'mpfb';
+const MODEL = MODELS[MODEL_NAME] || MODELS.mpfb;
 if (head) {
   head.showAvatar(
-    {
-      url: `${BASE}avatars/lena.glb?v=4.1.1-2`, body: 'F', avatarMood: 'happy', lipsyncLang: 'de',
-      baseline: { eyesLookDown: 0, eyeWideLeft: 0.22, eyeWideRight: 0.22, mouthSmile: 0.12, browInnerUp: 0.08 }, // awake, friendly
-    },
+    { body: 'F', avatarMood: 'happy', lipsyncLang: 'de', ...MODEL },
     ev => { if (ev && ev.lengthComputable) pct.textContent = `${Math.round((ev.loaded / ev.total) * 100)}%`; },
   ).then(() => {
     tune();
