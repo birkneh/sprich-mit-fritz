@@ -703,6 +703,12 @@ main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 .call-stage.no-video .call-spin { display: none; }
 .call-pct { font-weight: 800; opacity: .85; }
 .call-loading b { padding: 0 24px; text-align: center; }
+/* v4.3 video test (js/lena-call.js): the real video Lena, listening between lines, talking in them */
+.call-stage.vid .call-video, .call-stage.vid .call-loading { display: none; }
+.call-stage .vid { position: absolute; left: 0; top: 0; width: calc(100% - var(--vr)); height: 100%; object-fit: cover; object-position: 57% 35%; pointer-events: none; background: #3A2D26; }
+.call-stage .vid-line { opacity: 0; transition: opacity .3s ease-out; } /* she leans in a little as she talks: ease back to the loop */
+.call-stage.vid-talk .vid-line { opacity: 1; transition-duration: .06s; }
+.call-test { display: table; margin-top: 6px; padding: 3px 8px; border-radius: 8px; background: #E8743B; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .call-top { position: absolute; z-index: 3; left: 18px; top: 16px; pointer-events: none; }
@@ -982,6 +988,7 @@ body:not(.mic-rec) .call-stage.she-talks .you-txt b::after { content: ' · tap L
      covers only the part above the sheet, and nothing big is blurred live (the sheet is solid). */
   .call-bg { right: -60px; bottom: auto; height: calc(var(--vid-h) + 84px); }
   .call-video { bottom: auto; height: var(--vid-h); }
+  .call-stage .vid { height: var(--vid-h); } /* v4.3 video test: the same top part as the 3D video */
   .call-stage .buddy { bottom: auto; height: calc(var(--sheet-top) + 36px); }
   .call-loading { top: calc(var(--sheet-top) / 2); }
   .call .topbar { z-index: 16; }

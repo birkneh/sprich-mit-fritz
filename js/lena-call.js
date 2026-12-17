@@ -34,6 +34,8 @@
   stage.appendChild(Buddy.el); // her captions (the bubble) and the tap-to-wave area
   Buddy.mount = () => {};
 
+  videoTest(stage);
+
   // The call timer, like a real video call.
   const t0 = Date.now(), timeEl = stage.querySelector('.call-time');
   const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); timeEl.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
@@ -69,4 +71,64 @@
   // The desktop lesson panel scrolls by itself, so new exercises start at its top.
   const app = document.getElementById('app');
   window.addEventListener('hashchange', () => { if (app) app.scrollTop = 0; });
+
+  /*
+   * v4.3 test: a real video Lena instead of the 3D one (made in ElevenLabs: HeyGen 6 Turbo for
+   * each line, a Seedance loop of her listening between lines). Only for the 8 lines below so far;
+   * turn it on with ?video=1 in the address (it stays on), off with ?video=0. While it's on, the
+   * 3D model isn't loaded at all. Her voice still comes from the recordings (js/speech.js): the
+   * line videos play muted, in step with it.
+   */
+  function videoTest(stage) {
+    const q = new URLSearchParams(location.search);
+    try { if (q.has('video')) localStorage.setItem('lenaVideoTest', q.get('video') === '0' ? '' : '1'); } catch (e) { /* private mode */ }
+    let on = q.get('video') === '1';
+    try { on = on || localStorage.getItem('lenaVideoTest') === '1'; } catch (e) { /* private mode */ }
+    if (!on) return;
+    window.LENA_VIDEO = true;
+    const DIR = (window.FRITZ_BASE || '') + 'video/lines/';
+    // Hallo! · Guten Morgen! · Wie geht's? · Mir geht's gut, danke. · Tschüss! · Auf Wiedersehen! · Super! · Fast! Hör noch einmal zu.
+    const LINES = ['773cded2', '8b9ef13f', '009f1e4b', '91b64324', '0756c18e', 'ba19e111', 'd6708ecf', 'b77fc469'];
+    const VER = '4.3.0';
+    stage.classList.add('vid');
+    stage.querySelector('.call-top').insertAdjacentHTML('beforeend', '<span class="call-test">Video test · 8 lines</span>');
+    const make = cls => {
+      const v = document.createElement('video');
+      v.className = `vid ${cls}`;
+      v.muted = v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      return v;
+    };
+    const idle = make('vid-idle'), line = make('vid-line');
+    idle.loop = true; idle.autoplay = true; idle.preload = 'auto';
+    idle.poster = `${DIR}listen.jpg?v=${VER}`; idle.src = `${DIR}listen.mp4?v=${VER}`;
+    stage.querySelector('.call-video').after(idle, line);
+    const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); return p; };
+    play(idle);
+    document.addEventListener('pointerdown', () => play(idle), { once: true, capture: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(idle); });
+
+    // The line videos are small (about 1 s each): load them all now, so each starts the moment she speaks.
+    const ready = {};
+    LINES.forEach(h => fetch(`${DIR}${h}.mp4?v=${VER}`).then(r => (r.ok ? r.blob() : null))
+      .then(b => { if (b) ready[h] = URL.createObjectURL(b); }).catch(() => {}));
+
+    const quiet = () => stage.classList.remove('vid-talk');
+    window.addEventListener('fritz:speak', e => {
+      const { hash, rate = 1, at = 0, synth } = e.detail || {};
+      const src = !synth && ready[hash];
+      if (!src) { quiet(); line.pause(); return; } // no video for this line yet: she listens on
+      line.src = src;
+      const start = () => {
+        line.defaultPlaybackRate = line.playbackRate = rate || 1; // slow replays slow the video too
+        try { line.currentTime = at / 1000; } catch (err) { /* not seekable yet */ }
+      };
+      start();
+      line.onloadedmetadata = start;
+      line.onplaying = () => stage.classList.add('vid-talk');
+      play(line);
+    });
+    line.addEventListener('ended', quiet);
+    window.addEventListener('fritz:hush', () => { quiet(); line.pause(); });
+  }
 })();

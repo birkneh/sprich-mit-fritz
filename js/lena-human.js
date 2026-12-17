@@ -38,7 +38,7 @@ const failed = msg => {
 
 let head = null;
 try {
-  head = new TalkingHead(node, {
+  if (!window.LENA_VIDEO) head = new TalkingHead(node, { // v4.3 video test: no 3D at all
     lipsyncModules: ['de'],
     lipsyncLang: 'de',
     cameraView: 'upper',
@@ -231,20 +231,20 @@ function karaokeDone() {
 }
 
 window.addEventListener('fritz:speak', e => {
-  if (!head || !head.armature) return;
   const { text, hash, rate = 1, ms = 0, at = 0, synth } = e.detail || {};
   const words = norm(text).split(' ').filter(w => WORD.test(w));
   if (!words.length || !ms) return;
   const al = !synth && aligned(hash, words.length);
   const { times, durs } = al ? { times: al.map(a => a.s), durs: al.map(a => a.e - a.s) } : wordTimes(words, synth ? [[0, ms * rate]] : voicedSpans(hash, ms));
+  const scale = 1 / (rate || 1);
+  const shift = at; // the clip may already have played a few ms
+  karaoke(text, times.map(t => t - shift), scale); // the captions light up even without her 3D video (v4.3 video test)
+  if (!head || !head.armature) return;
   if (gaze) gaze.speaking(words.length);
   // Now and then, on a longer sentence, the teacher's raised index finger.
   if (words.length >= 7 && !head.gesture && Math.random() < 0.3) setTimeout(() => { if (!head.gesture) head.playGesture('index', 1.8, Math.random() < 0.5); }, 350);
-  const scale = 1 / (rate || 1);
-  const shift = at; // the clip may already have played a few ms
   const wtimes = times.map(t => Math.max(0, (t - shift) * scale));
   const wdurations = durs.map(d => d * scale);
-  karaoke(text, times.map(t => t - shift), scale);
   try {
     const ctx = head.audioCtx;
     if (ctx.state !== 'running') return; // no tap yet: she still talks, the captions still run
