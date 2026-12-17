@@ -74,7 +74,7 @@
 
   /*
    * v4.3 test: a real video Lena instead of the 3D one (made in ElevenLabs: HeyGen 6 Turbo for
-   * each line, a Seedance loop of her listening between lines). Only for the 8 lines below so far;
+   * each line, a Seedance loop of her listening between lines). Only for the first lesson's lines so far;
    * turn it on with ?video=1 in the address (it stays on), off with ?video=0. While it's on, the
    * 3D model isn't loaded at all. Her voice still comes from the recordings (js/speech.js): the
    * line videos play muted, in step with it.
@@ -87,11 +87,17 @@
     if (!on) return;
     window.LENA_VIDEO = true;
     const DIR = (window.FRITZ_BASE || '') + 'video/lines/';
-    // Hallo! · Guten Morgen! · Wie geht's? · Mir geht's gut, danke. · Tschüss! · Auf Wiedersehen! · Super! · Fast! Hör noch einmal zu.
-    const LINES = ['773cded2', '8b9ef13f', '009f1e4b', '91b64324', '0756c18e', 'ba19e111', 'd6708ecf', 'b77fc469'];
+    // Every line of the first lesson (Greetings · Words) and its praise and prompts: 31 so far.
+    const LINES = [
+      '773cded2', '8b9ef13f', '009f1e4b', '91b64324', '0756c18e', 'ba19e111', '91a13a5b', // Hallo! … Auf Wiedersehen!, Guten Tag!
+      '9f02b107', 'd578e8db', 'ceb4cd04', 'e10848f8', 'c5065250', '08002714', '9c93c84b', '6c3f7a14', '48dfbc73', 'f5d7bbdd', // the 10 words
+      'd6708ecf', '3134915a', '31b4557e', '5f9b9c37', '300a577e', '021f2d3c', 'c84ee765', // Super! Sehr gut! Toll gemacht! Prima! Genau! Wunderbar! Klasse!
+      'b77fc469', '0a2f516a', '78bad00e', '4becbe78', '3f35978c', '54c1bf97', // Fast! … / Hmm, noch einmal … / Du machst das super! / Wie sagt man das …? / Finde die Paare!
+      '4b854b25', // Hallo! Ich bin Lena. Lass uns Deutsch sprechen!
+    ];
     const VER = '4.3.0';
     stage.classList.add('vid');
-    stage.querySelector('.call-top').insertAdjacentHTML('beforeend', '<span class="call-test">Video test · 8 lines</span>');
+    stage.querySelector('.call-top').insertAdjacentHTML('beforeend', '<span class="call-test">Video test · lesson 1</span>');
     const make = cls => {
       const v = document.createElement('video');
       v.className = `vid ${cls}`;
