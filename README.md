@@ -1,10 +1,31 @@
-# 🦊 Sprich mit Fritz & Lena: learn to *speak* German
+# 🦊 Fritz erzählt: learn German with short stories
+
+**https://birkneh.github.io/sprich-mit-fritz/**
+
+Fritz the fox reads a short story aloud in German. Then you talk about it together.
+
+- **Listen:** ten illustrated stories (A1, A2, B1). The sentence being read is highlighted. *Langsam* slows Fritz down, *English* shows translations, and tapping any word shows its meaning.
+- **Talk:** Fritz asks five questions about each story. Answer by voice or typing. You can also ask him questions, such as *Wie heißt der Hund?* or *Was bedeutet Sahne?*
+- **Live conversation (optional):** with your own Anthropic API key in Settings, Fritz answers anything, corrects your sentences and writes new stories on your topics. The key is kept in your browser only; never put one in a file here.
+
+| File | What it is |
+|---|---|
+| `js/stories.js` | the stories, questions and prepared answers, as plain text: add a story here |
+| `js/dict.js` | the meaning of each word |
+| `js/scenes.js` | the pictures |
+| `js/stories-app.js`, `css/stories.css`, `index.html` | the app |
+| `audio-stories/` | recordings, made by `tools/make_story_audio.py` (Piper's free "Thorsten" voice) |
+| `tools/make_claude_page.py`, `js/packs.js` | the copy that runs inside Claude |
+
+After a change, raise the `?v=` numbers in `index.html` and `CACHE` in `sw.js`.
+
+# The earlier apps: Sprich mit Fritz & Lena
+
+These lesson apps still work at their own links, below. The main address now opens the stories.
 
 A free, open-source web app for practising **spoken German** with a tutor who talks, listens and reacts.
 
 ## Four versions, same lessons
-
-The main address, **https://birkneh.github.io/sprich-mit-fritz/**, opens the newest version, Lena v4.2.
 
 | Version | Link | Your tutor |
 |---|---|---|
@@ -182,7 +203,6 @@ pages: change `V` in `tools/make_pages.py` and run it, and change the `CACHE` na
 
 ```
 tools/page.html      the page all versions are made from: shell, header, settings dialog (edit this, then run tools/make_pages.py)
-index.html           the main address: opens Lena v4.2 (made by tools/make_pages.py)
 fritz/index.html     Fritz v2.2 (classic): made by tools/make_pages.py; don't edit the built pages by hand
 3d/index.html        Fritz v3.0 (3D fox): also made by tools/make_pages.py
 lena-doll/index.html Lena v4.0 (3D doll): also made by tools/make_pages.py

@@ -1,6 +1,6 @@
 """Build every version's page from one template, tools/page.html, so all versions share everything else.
 
-    index.html            the main address: opens the newest version, Lena v4.2 (keeps any #/… lesson link)
+    (index.html, the story app at the main address, is not made here)
     fritz/index.html      Fritz v2.2 (classic): the flat cartoon fox (until v4.2 this was the main address)
     3d/index.html         Fritz v3.0: the 3D fox (js/fox3d.js)
     lena-doll/index.html  Lena v4.0: a 3D doll-like teacher in a living room (js/lena-stage.js, js/lena3d.js)
@@ -14,7 +14,7 @@ import os, re
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THREE = 'https://cdn.jsdelivr.net/npm/three@0.170.0'
-V = '4.3.0'  # bump to make phones fetch the new files (only in file links; not shown)
+V = '6.0.0'  # bump to make phones fetch the new files (only in file links; not shown)
 SRC = open(os.path.join(APP, 'tools', 'page.html'), encoding='utf-8').read()  # paths in it are as seen from the main folder
 SRC = re.sub(r'\?v=[0-9][0-9.\-]*"', f'?v={V}"', SRC)
 # Lena v4.1 uses TalkingHead (MIT, github.com/met4citizen/TalkingHead), which needs three.js r186.
@@ -95,26 +95,4 @@ build('lena', [
     ('</body>', IMPORTMAP_TH + f'  <script type="module" src="../js/lena-human.js?v={V}"></script>\n</body>'),
 ])
 
-# The main address: straight to the newest version, keeping the rest of the link (#/lesson/…).
-# A Home Screen icon made from it before v4.2 (Fritz v2.2) now opens Lena too.
-open(os.path.join(APP, 'index.html'), 'w', encoding='utf-8').write('''<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sprich mit Lena v4.2 – Learn to speak German</title>
-  <meta name="description" content="Learn to speak German out loud with Lena, your German teacher on a video call: 35 units, 350 words and real conversations, from first words to C1.">
-  <meta name="apple-mobile-web-app-title" content="Lena v4.2">
-  <link rel="apple-touch-icon" href="icons/lena-apple-touch-icon.png">
-  <link rel="icon" href="icons/lena-192.png" type="image/png">
-  <link rel="canonical" href="lena/">
-  <script>location.replace('lena/' + location.search + location.hash);</script>
-  <meta http-equiv="refresh" content="0; url=lena/">
-</head>
-<body style="font: 18px system-ui, sans-serif; text-align: center; padding: 3em 1em">
-  <p>Opening <a href="lena/">Sprich mit Lena v4.2</a>…</p>
-  <p style="font-size: 15px; opacity: .7">Other versions: <a href="fritz/">Fritz v2.2 (classic)</a> · <a href="3d/">Fritz v3.0 (3D fox)</a> · <a href="lena-doll/">Lena v4.0 (3D doll)</a></p>
-</body>
-</html>
-''')
-print('wrote index.html (opens lena/)')
+# The main address (index.html, "Fritz erzählt") is written by hand and not made here.

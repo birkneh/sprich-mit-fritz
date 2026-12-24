@@ -1,0 +1,373 @@
+/*
+ * "Fritz erzählt": listen to a short story, then talk about it with Fritz.
+ *   #            the bookshelf          #<id>        a story          #<id>-reden   the talk about it
+ * The talk works in two ways:
+ *   built in  Fritz's own questions, forgiving checks and prepared answers (js/stories.js). Free, no account.
+ *   live      an AI answers as Fritz: Claude's page capability inside Claude, or the learner's own Anthropic key.
+ */
+const $ = s => document.querySelector(s);
+const app = $('#app'), sheet = $('#sheet');
+/** h('p.en', {onclick}, 'text', node…): everything that isn't a node goes in as plain text. */
+function h(tag, props, ...kids) {
+  const [name, ...cls] = tag.split('.');
+  const el = document.createElement(name || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'svg') el.innerHTML = v; // only for the drawings in this app
+    else if (k in el && k !== 'list') el[k] = v; else el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter(k => k != null && k !== false));
+  return el;
+}
+const ico = d => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = {
+  play: ico('M7 4l13 8-13 8z'), pause: ico('M6 4h4v16H6zM14 4h4v16h-4z'), back: ico('M15 4l2 2-6 6 6 6-2 2-8-8z'),
+  mic: ico('M12 2a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-7 0v-6A3.5 3.5 0 0 1 12 2zM5 11h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V22h-2v-4.1A7 7 0 0 1 5 11z'),
+  send: ico('M3 20l18-8L3 4v6l11 2-11 2z'),
+  gear: ico('M4 6h9v2H4zM17 6h3v2h-3zM13 4h3v6h-3zM4 16h3v2H4zM11 16h9v2h-9zM7 14h3v6H7z'),
+};
+
+// ---------- what is remembered on this device ----------
+const KEY = 'fritz-erzaehlt';
+const st = { done: {}, words: {}, own: [], slow: false, en: false, key: '' };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } };
+const all = () => [...STORIES, ...st.own];
+const LEVELS = { A1: ['Erste Geschichten', 'Short sentences, the present tense'], A2: ['Es war einmal gestern', 'Stories in the spoken past tense'], B1: ['Lange Abende', 'Longer sentences and the written past tense'] };
+
+// ---------- voice ----------
+let tts = null, sample = null;
+const inClaude = !!(window.claude && window.claude.use);
+if (inClaude) {
+  window.claude.use('tts').then(t => { tts = t; }).catch(() => {});
+  window.claude.use('sample').then(s => { sample = s; if (s && !location.hash.slice(1)) home(); }).catch(() => {});
+}
+const live = () => !!(sample || st.key);
+let turn = 0; // goes up whenever something new should be said, which silences what came before
+function hush() { turn++; Speech.stopAll(); if (tts) { try { tts.stop(); } catch (e) { /* not speaking */ } } Buddy.el.classList.remove('talking'); }
+async function voice(text, my) {
+  if (window.FRITZ_READY) { await window.FRITZ_READY; if (my !== turn) return; } // recordings in packs (js/packs.js)
+  Speech.configure({ rate: 0.95, levelMul: st.slow ? 0.78 : 1 });
+  Buddy.el.classList.add('talking');
+  try {
+    if (tts && !Speech.hasRecording(text)) {
+      try { await tts.speak(text, { language: 'de', rate: st.slow ? 0.72 : 0.9 }); } catch (e) { if (my === turn && e.code !== 'viewer_stopped') await Speech.speak(text); }
+    } else await Speech.speak(text);
+  } finally { if (my === turn) Buddy.el.classList.remove('talking'); }
+}
+/** Say lines one after the other. Resolves true if nothing interrupted them. */
+async function say(...lines) {
+  hush();
+  const my = turn;
+  for (const t of lines) { if (my !== turn) return false; await voice(t, my); }
+  return my === turn;
+}
+addEventListener('pointerdown', () => Speech.unlock(), { capture: true });
+
+// ---------- the live conversation ----------
+async function ask(messages, signal) {
+  let text;
+  if (sample) text = (await sample(messages, { cache: false, signal })).text;
+  else {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', signal,
+      headers: { 'content-type': 'application/json', 'x-api-key': st.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-5-6', max_tokens: 4000, messages }),
+    });
+    if (!r.ok) throw { code: r.status === 401 ? 'key' : r.status === 429 ? 'rate_limited' : 'http' };
+    text = (await r.json()).content.filter(c => c.type === 'text').map(c => c.text).join('');
+  }
+  return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+}
+const WHY = {
+  key: "Your Anthropic key wasn't accepted. Check it in Settings.", rate_limited: 'The live conversation needs a short break. Fritz goes on with his own questions.',
+  not_granted: 'The live conversation is off. Fritz goes on with his own questions.',
+};
+const why = e => WHY[e && e.code] || "The live conversation didn't answer. Fritz goes on with his own questions.";
+const HOW = { A1: 'Use only very common words, the present tense and main clauses of at most 9 words.', A2: 'Use common words and short sentences of at most 13 words; the Perfekt is fine.', B1: 'Use clear everyday German; subordinate clauses are fine, at most 18 words a sentence.' };
+const brief = s => `You are Fritz, a warm, funny cartoon fox who tells German stories to an adult learner at CEFR level ${s.level}. You have just told the story below, and now you talk about it together.
+${HOW[s.level]}
+- One or two short sentences per reply, then exactly ONE question, so the learner keeps talking. React to what they said first.
+- If they ask you something, about the story, a word, grammar or anything else suitable, answer it first. You may invent small details that fit the story.
+- If they write in English, help them say it in German.
+- If their German has a real mistake, give their sentence corrected; ignore punctuation, capital letters and spelling, since they may be using speech recognition. Never invent a mistake.
+- Useful questions, in this order, but follow the conversation: ${s.q.map(q => q.de).join(' / ')}
+- After about six exchanges, set "done" to true but keep answering.
+Answer ONLY with JSON: {"reply":"German","reply_en":"English translation","fixed":"their corrected German sentence, or empty","fixed_en":"one short English reason, or empty","done":false}
+
+THE STORY: ${s.title}
+${s.s.map(x => x.de).join(' ')}`;
+
+// ---------- screens ----------
+function show(...nodes) { hush(); app.replaceChildren(...nodes); app.className = ''; document.body.classList.toggle('show-en', st.en); scrollTo(0, 0); }
+const go = to => { if (location.hash.slice(1) === to) route(); else location.hash = to; };
+const bar = (title, back, ...right) => h('header.bar', {}, h('.wrap', {},
+  back != null && h('button', { svg: I.back, 'aria-label': 'Back', onclick: () => go(back) }), h('b', {}, title), ...right,
+  h('button', { svg: I.gear, 'aria-label': 'Settings', onclick: settings })));
+const enBtn = cls => { const b = h(cls || 'button.tgl', { onclick: () => { st.en = !st.en; save(); document.body.classList.toggle('show-en', st.en); b.setAttribute('aria-pressed', st.en); } }, 'English'); b.setAttribute('aria-pressed', st.en); return b; };
+const slowBtn = () => { const b = h('button.tgl', { onclick: () => { st.slow = !st.slow; save(); b.setAttribute('aria-pressed', st.slow); } }, 'Langsam'); b.setAttribute('aria-pressed', st.slow); return b; };
+const stars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const fox = () => { const f = h('.fox-box'); Buddy.set('idle'); Buddy.mount(f); return f; };
+
+function home() {
+  const next = STORIES.find(s => !st.done[s.id]) || STORIES[Math.floor(Math.random() * STORIES.length)];
+  const book = s => h('button.book', { onclick: () => go(s.id) }, h('.pic', { svg: SCENES(s.id) }), h('.txt', {}, h('h3', { lang: 'de' }, s.title), h('p.en', {}, s.en), st.done[s.id] && h('p.stars', { 'aria-label': `${st.done[s.id]} of 3 stars` }, stars(st.done[s.id]))));
+  show(bar('Fritz erzählt', null),
+    h('section.hero', {}, h('.wrap', {},
+      h('.hello', {}, fox(), h('h1', { lang: 'de' }, 'Hör zu. Dann reden wir.')),
+      h('button.next', { onclick: () => go(next.id) }, h('.pic', { svg: SCENES(next.id) }),
+        h('.txt', {}, h('p', {}, `Deine nächste Geschichte · ${next.level}`), h('h2', { lang: 'de' }, next.title), h('p.en', {}, next.en), h('span.go', {}, 'Geschichte öffnen'))))),
+    h('.wrap', {},
+      st.own.length > 0 && h('section.lvl', {}, h('h2', {}, 'Deine Geschichten'), h('p', {}, 'Made for you'), h('.grid', {}, st.own.map(book))),
+      ...Object.entries(LEVELS).map(([l, [de, en]]) => h('section.lvl', {}, h('h2', { lang: 'de' }, `${l} · ${de}`), h('p', {}, en), h('.grid', {}, STORIES.filter(s => s.level === l).map(book)))),
+      maker(),
+      !inClaude && h('footer', {}, 'The earlier lesson apps are still here: ', h('a', { href: 'lena/' }, 'Lena'), ' · ', h('a', { href: 'fritz/' }, 'Fritz'), ' · ', h('a', { href: '3d/' }, 'Fritz 3D'))));
+}
+
+/** Ask for a brand-new story about a topic of your own. */
+function maker() {
+  const box = h('section.own', {}, h('h2', { lang: 'de' }, 'Eine neue Geschichte'));
+  if (!live()) { box.append(h('p', {}, 'With the live conversation on, Fritz writes new stories about anything you like and answers every question you ask.'), h('.row', {}, h('button.btn', { onclick: settings }, 'Turn it on'))); return box; }
+  const topic = h('input', { id: 'topic', placeholder: 'e.g. a doctor on a night train', 'aria-label': 'What should it be about?', maxLength: 200 });
+  const lvl = h('select', { id: 'level', 'aria-label': 'Level' }, Object.keys(LEVELS).map(l => h('option', { value: l }, l)));
+  const note = h('p.en', { role: 'status' }, 'Tell Fritz what it should be about. He writes it in German.');
+  const btn = h('button.btn', {
+    async onclick() {
+      btn.disabled = true; note.textContent = 'Fritz is thinking of a story…';
+      try {
+        const o = await ask([{ role: 'user', content: `Write an original, charming short story in German for an adult learner at CEFR level ${lvl.value}. It must have a small surprise at the end. Topic: ${topic.value.trim() || 'your choice, from everyday life'}.
+${HOW[lvl.value]} Correct, natural German. 11 to 14 sentences.
+Answer ONLY with JSON: {"title":"German title, at most 5 words","en":"English title","sentences":[["German sentence","English"]],"questions":[["German question about the story","English","right answer words in lower case separated by /, any one is enough","model answer in German","its English",number of the sentence with the answer]],"words":{"every noun, verb and adjective exactly as it appears in the story, lower case":"short English meaning"}}
+Give 5 questions; the last one is a personal question to the learner with * as its right answer words and 0 as its number.` }]);
+        const s = {
+          id: 'eigene' + Date.now().toString(36), level: lvl.value, title: String(o.title), en: String(o.en || ''), ask: [], w: o.words || {},
+          s: o.sentences.map(([de, en]) => ({ de: String(de), en: String(en) })), q: o.questions.map(q => ({ de: String(q[0]), en: String(q[1]), ok: String(q[2]), a: String(q[3]), aEn: String(q[4]), at: +q[5] || 0 })),
+        };
+        if (!s.s.length || !s.q.length) throw {};
+        st.own.unshift(s); st.own.length = Math.min(st.own.length, 12); save();
+        if (box.isConnected) go(s.id);
+      } catch (e) { note.textContent = e && WHY[e.code] ? WHY[e.code].split('. ')[0] + '.' : "That didn't work. Please try again."; btn.disabled = false; }
+    },
+  }, 'Schreib sie!');
+  box.append(note, h('.row', {}, topic, lvl, btn));
+  return box;
+}
+
+function story(s) {
+  let at = 0, playing = false;
+  const spans = [];
+  const text = h('.text', { lang: 'de' });
+  let p;
+  s.s.forEach((x, i) => {
+    if (!p || x.p || (!STORIES.includes(s) && i % 4 === 0)) text.append(p = h('p'));
+    const span = h('span.sent', {}, x.de.split(' ').flatMap((w, k) => [k ? ' ' : '', h('span.w', { onclick: () => { stop(); at = i; mark(); word(s, w, x); } }, w)]));
+    spans.push(span); p.append(span, h('span.en', { lang: 'en' }, x.en), ' ');
+  });
+  const mark = () => spans.forEach((e, i) => e.classList.toggle('on', i === at));
+  const play = h('button.play', { svg: I.play, 'aria-label': 'Play', onclick: () => (playing ? stop() : run()) });
+  const face = () => { play.innerHTML = playing ? I.pause : I.play; play.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
+  function stop() { if (playing) { playing = false; hush(); face(); } }
+  async function run() {
+    if (at >= s.s.length) at = 0;
+    playing = true; face(); hush();
+    const my = turn;
+    while (at < s.s.length) {
+      mark();
+      const r = spans[at].getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight - 180) spans[at].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (s.s[at + 1]) Speech.preload([s.s[at + 1].de]);
+      await voice(s.s[at].de, my);
+      if (my !== turn) return;
+      await new Promise(r => setTimeout(r, st.slow ? 700 : 350));
+      if (my !== turn) return;
+      at++;
+    }
+    playing = false; at = 0; face(); spans.forEach(e => e.classList.remove('on'));
+  }
+  Speech.preload([s.s[0].de]);
+  show(bar(s.title, ''), h('article.read', {}, h('.pic', { svg: SCENES(s.id) }),
+    h('.wrap', {}, h('h1', { lang: 'de' }, s.title), h('p.tip', {}, `${s.en} · ${s.level} · Tap any word to see what it means.`), text)),
+    h('.dock', {}, h('.wrap', {}, h('.ctl', {}, play, slowBtn(), enBtn()), h('button.btn', { onclick: () => go(s.id + '-reden') }, 'Reden wir darüber!'))));
+}
+
+const clean = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const lookUp = (s, w) => (s.w && typeof s.w[w] === 'string' && { en: s.w[w], base: '' }) || (Object.hasOwn(DICT, w) ? DICT[w] : null);
+function word(s, raw, x) {
+  const w = clean(raw), d = lookUp(s, w), shown = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  if (d) { const l = st.words[s.id] = st.words[s.id] || []; if (!l.includes(w)) { l.push(w); save(); } }
+  open(h('div', {}, h('h2', { lang: 'de' }, d && /^(der|die|das) \p{Lu}/u.test(d.base) ? d.base : shown),
+    h('p.mean', {}, d ? d.en : /^\p{Lu}/u.test(shown) ? 'A name, or a word not in the list yet' : 'Not in the list yet'),
+    d && d.base && clean(d.base) !== w && !/^(der|die|das) \p{Lu}/u.test(d.base) && h('p.en', {}, 'From: ', h('span', { lang: 'de' }, d.base)),
+    h('.ctx', {}, h('p', { lang: 'de' }, x.de), h('p.en', {}, x.en)),
+    h('.row', {}, h('button.btn', { onclick: () => say(x.de) }, 'Satz hören'), h('button.btn.alt', { onclick: () => say(shown) }, 'Wort hören'), h('button.btn.alt', { onclick: () => sheet.close() }, 'Zu'))));
+}
+function open(node) { sheet.replaceChildren(node); if (!sheet.open) sheet.showModal(); }
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener('close', () => { if (!$('.play[aria-label=Pause]')) hush(); });
+
+function settings() {
+  const key = h('input', { id: 'api-key', type: 'password', autocomplete: 'off', placeholder: st.key ? 'Saved on this device' : 'sk-ant-…' });
+  const at = location.hash;
+  open(h('div', {}, h('h2', {}, 'Settings'),
+    inClaude
+      ? h('p', {}, sample ? 'The live conversation is on. It uses your own Claude account.' : 'The live conversation is not available here. Fritz uses his own questions and answers.')
+      : [h('p', {}, h('strong', {}, 'Live conversation (optional). '), 'Fritz can answer anything you ask and write new stories. This needs your own Anthropic API key, and Anthropic bills you for its use. The key stays in this browser and is sent only to Anthropic.'),
+        h('label', {}, 'Anthropic API key', key)],
+    h('.row', {},
+      !inClaude && h('button.btn', { onclick: () => { if (key.value.trim()) { st.key = key.value.trim(); save(); } sheet.close(); if (location.hash === at && !at.slice(1)) home(); else if (/-reden$/.test(at)) route(); } }, 'Save'),
+      !inClaude && st.key && h('button.btn.alt', { onclick: () => { st.key = ''; save(); sheet.close(); route(); } }, 'Remove key'),
+      h('button.btn.alt', { onclick: () => sheet.close() }, 'Close')),
+    h('p.en', {}, 'Speaking needs Safari or Chrome. In the Claude app, use the microphone on your keyboard instead, with a German keyboard added.')));
+}
+
+// ---------- understanding the learner without AI ----------
+const QW = /^(wer|wen|wem|was|wo|wohin|woher|wann|warum|wieso|wie|welche[rsn]?|worüber|what|who|where|when|why|how|does|is|did)\b/i;
+const SMALL = new Set('der die das den dem ein eine einen und ist sind hat haben war in im am an zu von mit sie er es'.split(' '));
+function preparedAnswer(s, said, min) {
+  let best = null, top = 0;
+  const a = Match.words(said).filter(w => !SMALL.has(w));
+  for (const q of s.ask) for (const form of [q.de, q.en]) {
+    const b = Match.words(form).filter(w => !SMALL.has(w));
+    const hit = b.filter(w => a.some(x => Match.sim(x, w) >= 0.78)).length;
+    const score = 2 * hit / (a.length + b.length || 1);
+    if (score > top) { top = score; best = q; }
+  }
+  return top >= min ? best : null;
+}
+function meaning(s, said) {
+  const m = said.match(/(?:was (?:bedeutet|heißt|ist)|what does|what is|what's|meaning of)\s+(?:das wort |the word |der |die |das |the )?[„"“']?([\p{L}]+)[“"”']?\s*(?:mean|auf englisch|in english)?\s*\??$/iu);
+  const w = m && clean(m[1]), d = w && lookUp(s, w);
+  return d ? { w: m[1], d } : null;
+}
+function isRight(q, said) {
+  if (q.ok.trim() === '*') return Match.words(said).length > 0;
+  const a = Match.words(said);
+  return q.ok.split('/').some(alt => alt.split('+').every(part => { const p = Match.norm(part); return p && a.some(x => Match.sim(x, p) >= 0.8 || (p.length > 4 && x.includes(p))); }));
+}
+
+function talk(s) {
+  let qi = 0, tries = 0, good = 0, turns = 0, busy = false, over = false, offline = !live(), asked = new Set(), picks = 0;
+  const chat = [];
+  const box = h('.wrap', { role: 'log' }), log = h('.log', {}, box);
+  const add = el => { box.append(el); log.scrollTop = log.scrollHeight; return el; };
+  const fritz = (de, en, cls = '') => add(h('button.msg' + cls, { onclick: e => { e.currentTarget.classList.toggle('open'); say(de); } }, h('span', { lang: 'de' }, de), en && h('p.en', { lang: 'en' }, en)));
+  const note = t => add(h('p.note', {}, t));
+  const line = ([de, en]) => { fritz(de, en); return de; };
+  const pick = l => l[picks++ % l.length];
+  const mood = m => Buddy.set(m);
+
+  // Every "say" in the talk ends with Fritz listening, unless something new started meanwhile.
+  const speak = async (...l) => { if (await say(...l)) mood('listening'); };
+  const question = () => { const q = s.q[qi]; fritz(q.de, q.en, '.q'); return q.de; };
+  function next(...before) {
+    qi++; tries = 0; chips();
+    if (qi < s.q.length) return speak(...before, question());
+    over = true; chips();
+    return speak(...before, line(LINES.yours));
+  }
+  const giveUp = () => { const q = s.q[qi]; mood('happy'); const t = line(LINES.tell); fritz(q.a, q.aEn); next(t, q.a); };
+
+  function builtIn(text) {
+    const m = meaning(s, text);
+    if (m) { mood('happy'); fritz(`${m.d.base || m.w}: ${m.d.en}`); return; }
+    const isQ = /\?\s*$/.test(text) || QW.test(text), a = preparedAnswer(s, text, isQ ? 0.55 : 0.8);
+    if (a) { asked.add(a); chips(); mood('happy'); fritz(a.a, a.aEn); return over ? speak(a.a) : speak(a.a, question()); }
+    if (isQ || over) { mood('sad'); const t = line(LINES.noidea); if (!live()) note('Fritz only knows the answers to the questions below. In Settings you can turn on the live conversation, and then he can answer anything.'); return speak(t); }
+    const q = s.q[qi];
+    if (isRight(q, text)) {
+      if (!tries) good++;
+      mood('happy');
+      if (q.ok.trim() === '*') return next(line(pick(LINES.open)));
+      const t = line(pick(LINES.right)); fritz(q.a, q.aEn); return next(t, q.a);
+    }
+    if (tries++) return giveUp();
+    mood('sad');
+    const t = line(LINES.again), x = s.s[q.at - 1];
+    if (x) fritz(x.de, x.en);
+    speak(t, ...(x ? [x.de] : []), question());
+  }
+
+  async function withAI(text) {
+    const wait = add(h('p.wait', { role: 'status' }, 'Fritz überlegt…')); mood('thinking'); busy = true;
+    chat.push({ role: 'user', content: text });
+    try {
+      const r = await ask([{ role: 'user', content: brief(s) }, ...chat]);
+      if (!r.reply) throw {};
+      wait.remove(); if (!box.isConnected) return;
+      chat.push({ role: 'assistant', content: JSON.stringify(r) });
+      const same = !r.fixed || Match.norm(r.fixed) === Match.norm(text);
+      if (!same) add(h('div.msg.fix', {}, h('small', {}, 'Besser so'), h('span', { lang: 'de' }, String(r.fixed)), r.fixed_en && h('p.en', {}, String(r.fixed_en))));
+      else good++;
+      mood('happy'); fritz(String(r.reply), String(r.reply_en || ''), '.q');
+      over = over || r.done === true || turns >= 6; chips();
+      speak(String(r.reply));
+    } catch (e) {
+      wait.remove(); if (!box.isConnected) return;
+      chat.length = 0; offline = true; note(why(e)); builtIn(text);
+    } finally { busy = false; }
+  }
+
+  function heard(text) {
+    text = text.trim(); if (!text || busy) return;
+    hush(); turns++; input.value = '';
+    add(h('p.msg.me', { lang: 'de' }, text));
+    if (offline) builtIn(text); else withAI(text);
+  }
+
+  const row = h('.chips');
+  function chips() {
+    row.replaceChildren(...[
+      (over || turns > 3) && h('button.tgl', { onclick: finish }, 'Fertig'),
+      !over && h('button.tgl', { onclick: () => { if (busy) return; if (offline) { hush(); turns++; giveUp(); } else heard('Ich weiß es nicht.'); } }, 'Ich weiß es nicht'),
+      ...s.ask.filter(q => !asked.has(q)).map(q => h('button.tgl', { lang: 'de', title: q.en, onclick: () => { if (!busy) { asked.add(q); heard(q.de); chips(); } } }, q.de)),
+    ].filter(Boolean));
+  }
+
+  const input = h('input', { id: 'say', lang: 'de', placeholder: 'Antworte oder frag etwas …', 'aria-label': 'Your answer or question in German', autocomplete: 'off', enterKeyHint: 'send' });
+  const form = h('form.in', { onsubmit: e => { e.preventDefault(); heard(input.value); } });
+  const mic = h('button.mic', {
+    type: 'button', svg: I.mic, 'aria-label': 'Speak',
+    async onclick() {
+      if (Speech.isListening()) return Speech.finishListening();
+      if (busy) return;
+      hush(); mood('listening'); mic.classList.add('on'); input.placeholder = 'Sprich jetzt …';
+      try { const alts = await Speech.listen({ onInterim: t => { input.value = t; }, silenceMs: 1900, waitMs: 9000, maxMs: 45000 }); if (mic.isConnected) heard(alts[0]); } catch (e) {
+        if (e.code === 'no-speech') note("I didn't hear anything. Tap the microphone and try again.");
+        else if (e.code !== 'aborted') { mic.remove(); note(inClaude ? "The page can't use the microphone here. Tap the text field and use the microphone on your keyboard, set to German." : e.code === 'ios-home-screen' ? 'Open the page in Safari to speak, or use the microphone on your keyboard.' : 'The microphone is not available. Allow it for this page, or type your answer.'); }
+      }
+      mic.classList.remove('on'); input.placeholder = 'Antworte oder frag etwas …';
+    },
+  });
+  form.append(...[Speech.canListen && mic, input, h('button.send', { svg: I.send, 'aria-label': 'Send' })].filter(Boolean));
+
+  function finish() {
+    const n = offline ? (good >= 4 ? 3 : good >= 2 ? 2 : 1) : Math.min(3, Math.max(1, Math.ceil(turns / 2)));
+    st.done[s.id] = Math.max(n, st.done[s.id] || 0); save();
+    const words = (st.words[s.id] || []).map(w => [w, lookUp(s, w)]).filter(x => x[1]);
+    const i = STORIES.indexOf(s), nx = STORIES[i + 1] || STORIES[0];
+    show(bar(s.title, s.id), h('.wrap.end', {}, h('.hello', {}, fox(), h('h1', { lang: 'de' }, 'Toll gemacht!')),
+      h('p.stars.big', { 'aria-label': `${n} of 3 stars` }, stars(n)), h('p', {}, `You spoke or wrote ${turns} ${turns === 1 ? 'time' : 'times'} about “${s.title}”.`),
+      words.length > 0 && h('section', {}, h('h2', { lang: 'de' }, 'Deine Wörter'), h('ul', {}, words.map(([w, d]) => h('li', {}, h('b', { lang: 'de' }, d.base || w), h('span', {}, d.en))))),
+      h('.row', {}, h('button.btn', { onclick: () => go(nx.id) }, `Weiter: ${nx.title}`), h('button.btn.alt', { onclick: () => go(s.id) }, 'Noch einmal hören'), h('button.btn.alt', { onclick: () => go('') }, 'Alle Geschichten'))));
+    Buddy.set('happy'); say(LINES.end[0]);
+  }
+
+  chips();
+  show(h('.talk', {}, h('div', {}, bar('Reden wir!', s.id, enBtn('button')), h('.stage', {}, h('.wrap', {}, fox(), h('p', {}, offline ? 'Answer Fritz in German, or ask him one of the questions below.' : 'Live: answer Fritz, or ask him anything about the story.')))),
+    log, h('.say', {}, h('.wrap', {}, row, form))));
+  const hi = line(LINES.start), q = question();
+  if (!offline) chat.push({ role: 'assistant', content: JSON.stringify({ reply: `${hi} ${q}`, reply_en: '', fixed: '', fixed_en: '', done: false }) });
+  Speech.preload(s.q.flatMap(x => [x.de, x.a]));
+  speak(hi, q);
+}
+
+function route() {
+  if (sheet.open) sheet.close();
+  const [, id, t] = location.hash.slice(1).match(/^([a-z0-9]*)(-reden)?/) || [];
+  const s = all().find(x => x.id === id);
+  if (s && window.FRITZ_LOAD) window.FRITZ_LOAD(s.id);
+  if (!s) home(); else if (t) talk(s); else story(s);
+}
+addEventListener('hashchange', route);
+route();
+if (!inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

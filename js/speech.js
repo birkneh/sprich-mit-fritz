@@ -27,7 +27,7 @@ const Speech = (() => {
   const AUDIO = window.FRITZ_AUDIO || 'audio/'; // Lena v4.0 has her own recordings in audio-lena/
   // In Lena v4.0 every line is first turned into Lena's version (js/tutor-lena.js).
   const own = t => (typeof TUTOR !== 'undefined' ? TUTOR.fix(t) : t);
-  const clipURL = text => { const h = hash(own(text)); return clips.has(h) ? `${BASE}${AUDIO}${h}.m4a?v=${typeof CLIPS_VERSION !== 'undefined' ? CLIPS_VERSION : 1}` : null; };
+  const clipURL = text => { const h = hash(own(text)); return !clips.has(h) ? null : window.FRITZ_CLIP ? window.FRITZ_CLIP(h) : `${BASE}${AUDIO}${h}.${window.FRITZ_EXT || `m4a?v=${typeof CLIPS_VERSION !== 'undefined' ? CLIPS_VERSION : 1}`}`; };
   const player = typeof Audio !== 'undefined' ? new Audio() : null;
   if (player) { player.preload = 'auto'; player.preservesPitch = true; player.webkitPreservesPitch = true; }
   let useRecordings = true;
