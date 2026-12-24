@@ -1,6 +1,7 @@
 /*
  * "Fritz erzählt": listen to a short story, then talk about it with Fritz.
  *   #            the bookshelf          #<id>        a story          #<id>-reden   the talk about it
+ *   #<id>-test   understanding and new words                         #woerter      practice of all words met so far
  * The talk works in two ways:
  *   built in  Fritz's own questions, forgiving checks and prepared answers (js/stories.js). Free, no account.
  *   live      an AI answers as Fritz: Claude's page capability inside Claude, or the learner's own Anthropic key.
@@ -29,7 +30,7 @@ const I = {
 
 // ---------- what is remembered on this device ----------
 const KEY = 'fritz-erzaehlt';
-const st = { done: {}, words: {}, own: [], slow: false, en: false, key: '' };
+const st = { done: {}, words: {}, test: {}, box: {}, own: [], slow: false, en: false, key: '' };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } };
 const all = () => [...STORIES, ...st.own];
@@ -45,15 +46,36 @@ if (inClaude) {
 const live = () => !!(sample || st.key);
 let turn = 0; // goes up whenever something new should be said, which silences what came before
 function hush() { turn++; Speech.stopAll(); if (tts) { try { tts.stop(); } catch (e) { /* not speaking */ } } Buddy.el.classList.remove('talking'); }
-async function voice(text, my) {
+/** Light up the words one by one while a line is spoken. Recordings have exact times (audio-stories/times.js). */
+function follow(text, els, my) {
+  const known = typeof TIMES !== 'undefined' && Speech.hasRecording(text) && TIMES[Speech.hash(text)];
+  const len = els.map(e => e.textContent.length + 1), total = len.reduce((a, b) => a + b, 0) * 72 / (st.slow ? 0.75 : 1);
+  let sum = 0;
+  const at = known ? known.split(' ').map(Number) : len.map(n => { const t = sum; sum += n * 72 / (st.slow ? 0.75 : 1); return t; });
+  let t0 = 0, last = -1, off = false;
+  const begin = () => { t0 = t0 || performance.now(); };
+  addEventListener('fritz:speak', begin, { once: true });
+  if (tts && !known) begin();
+  const tick = () => {
+    if (off || my !== turn) return done();
+    const ms = known ? Speech.clock() : t0 ? Math.min(total, performance.now() - t0) : null;
+    if (ms !== null) { const i = at.filter(t => t <= ms + 40).length - 1; if (i !== last && i >= 0) { if (els[last]) els[last].classList.remove('now'); if (els[i]) els[i].classList.add('now'); last = i; } }
+    requestAnimationFrame(tick);
+  };
+  const done = () => { off = true; removeEventListener('fritz:speak', begin); els.forEach(e => e.classList.remove('now')); };
+  requestAnimationFrame(tick);
+  return done;
+}
+async function voice(text, my, els) {
   if (window.FRITZ_READY) { await window.FRITZ_READY; if (my !== turn) return; } // recordings in packs (js/packs.js)
   Speech.configure({ rate: 0.95, levelMul: st.slow ? 0.78 : 1 });
   Buddy.el.classList.add('talking');
+  const quiet = els && follow(text, els, my);
   try {
     if (tts && !Speech.hasRecording(text)) {
       try { await tts.speak(text, { language: 'de', rate: st.slow ? 0.72 : 0.9 }); } catch (e) { if (my === turn && e.code !== 'viewer_stopped') await Speech.speak(text); }
     } else await Speech.speak(text);
-  } finally { if (my === turn) Buddy.el.classList.remove('talking'); }
+  } finally { if (quiet) quiet(); if (my === turn) Buddy.el.classList.remove('talking'); }
 }
 /** Say lines one after the other. Resolves true if nothing interrupted them. */
 async function say(...lines) {
@@ -111,13 +133,14 @@ const fox = () => { const f = h('.fox-box'); Buddy.set('idle'); Buddy.mount(f); 
 
 function home() {
   const next = STORIES.find(s => !st.done[s.id]) || STORIES[Math.floor(Math.random() * STORIES.length)];
-  const book = s => h('button.book', { onclick: () => go(s.id) }, h('.pic', { svg: SCENES(s.id) }), h('.txt', {}, h('h3', { lang: 'de' }, s.title), h('p.en', {}, s.en), st.done[s.id] && h('p.stars', { 'aria-label': `${st.done[s.id]} of 3 stars` }, stars(st.done[s.id]))));
+  const book = s => h('button.book', { onclick: () => go(s.id) }, h('.pic', { svg: SCENES(s.id) }), h('.txt', {}, h('h3', { lang: 'de' }, s.title), h('p.en', {}, s.en), (st.done[s.id] || st.test[s.id]) && h('p.marks', {}, st.done[s.id] && h('span.stars', { 'aria-label': `${st.done[s.id]} of 3 stars` }, stars(st.done[s.id])), st.test[s.id] && h('span', {}, `Test ${st.test[s.id]} %`))));
   show(bar('Fritz erzählt', null),
     h('section.hero', {}, h('.wrap', {},
       h('.hello', {}, fox(), h('h1', { lang: 'de' }, 'Hör zu. Dann reden wir.')),
       h('button.next', { onclick: () => go(next.id) }, h('.pic', { svg: SCENES(next.id) }),
         h('.txt', {}, h('p', {}, `Deine nächste Geschichte · ${next.level}`), h('h2', { lang: 'de' }, next.title), h('p.en', {}, next.en), h('span.go', {}, 'Geschichte öffnen'))))),
     h('.wrap', {},
+      due().length > 0 && h('section.due', {}, h('div', {}, h('h2', { lang: 'de' }, 'Wörter üben'), h('p', {}, `${due().length} ${due().length === 1 ? 'word is' : 'words are'} ready to practise`)), h('button.btn', { onclick: () => go('woerter') }, 'Los!')),
       st.own.length > 0 && h('section.lvl', {}, h('h2', {}, 'Deine Geschichten'), h('p', {}, 'Made for you'), h('.grid', {}, st.own.map(book))),
       ...Object.entries(LEVELS).map(([l, [de, en]]) => h('section.lvl', {}, h('h2', { lang: 'de' }, `${l} · ${de}`), h('p', {}, en), h('.grid', {}, STORIES.filter(s => s.level === l).map(book)))),
       maker(),
@@ -138,10 +161,13 @@ function maker() {
         const o = await ask([{ role: 'user', content: `Write an original, charming short story in German for an adult learner at CEFR level ${lvl.value}. It must have a small surprise at the end. Topic: ${topic.value.trim() || 'your choice, from everyday life'}.
 ${HOW[lvl.value]} Correct, natural German. 11 to 14 sentences.
 Answer ONLY with JSON: {"title":"German title, at most 5 words","en":"English title","sentences":[["German sentence","English"]],"questions":[["German question about the story","English","right answer words in lower case separated by /, any one is enough","model answer in German","its English",number of the sentence with the answer]],"words":{"every noun, verb and adjective exactly as it appears in the story, lower case":"short English meaning"}}
-Give 5 questions; the last one is a personal question to the learner with * as its right answer words and 0 as its number.` }]);
+Give 5 questions; the last one is a personal question to the learner with * as its right answer words and 0 as its number.
+Add to the same JSON: "new":[["one word exactly as in the story","its dictionary form, nouns with der/die/das","English"]] with the 8 most useful new words, "choose":[["German question","right answer","wrong answer","wrong answer","English of the question"]] with 3 questions, and "truefalse":[["German statement about the story",true or false,"English"]] with 2 statements.` }]);
         const s = {
           id: 'eigene' + Date.now().toString(36), level: lvl.value, title: String(o.title), en: String(o.en || ''), ask: [], w: o.words || {},
           s: o.sentences.map(([de, en]) => ({ de: String(de), en: String(en) })), q: o.questions.map(q => ({ de: String(q[0]), en: String(q[1]), ok: String(q[2]), a: String(q[3]), aEn: String(q[4]), at: +q[5] || 0 })),
+          neu: (o.new || []).map(x => ({ form: String(x[0]), de: String(x[1]), en: String(x[2]) })), rf: (o.truefalse || []).map(x => ({ de: String(x[0]), ok: x[1] === true || x[1] === 'true', en: String(x[2] || '') })),
+          mc: (o.choose || []).map(x => ({ de: String(x[0]), ok: String(x[1]), no: [String(x[2]), String(x[3])], en: String(x[4] || '') })),
         };
         if (!s.s.length || !s.q.length) throw {};
         st.own.unshift(s); st.own.length = Math.min(st.own.length, 12); save();
@@ -160,7 +186,7 @@ function story(s) {
   let p;
   s.s.forEach((x, i) => {
     if (!p || x.p || (!STORIES.includes(s) && i % 4 === 0)) text.append(p = h('p'));
-    const span = h('span.sent', {}, x.de.split(' ').flatMap((w, k) => [k ? ' ' : '', h('span.w', { onclick: () => { stop(); at = i; mark(); word(s, w, x); } }, w)]));
+    const span = h('span.sent', {}, x.de.split(' ').flatMap((w, k) => [k ? ' ' : '', h('span.w' + (isNew(s, w) ? '.new' : ''), { onclick: () => { stop(); at = i; mark(); word(s, w, x); } }, w)]));
     spans.push(span); p.append(span, h('span.en', { lang: 'en' }, x.en), ' ');
   });
   const mark = () => spans.forEach((e, i) => e.classList.toggle('on', i === at));
@@ -174,9 +200,9 @@ function story(s) {
     while (at < s.s.length) {
       mark();
       const r = spans[at].getBoundingClientRect();
-      if (r.top < 70 || r.bottom > innerHeight - 180) spans[at].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (r.top < innerHeight * .2 || r.bottom > innerHeight * .62) spans[at].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       if (s.s[at + 1]) Speech.preload([s.s[at + 1].de]);
-      await voice(s.s[at].de, my);
+      await voice(s.s[at].de, my, [...spans[at].querySelectorAll('.w')]);
       if (my !== turn) return;
       await new Promise(r => setTimeout(r, st.slow ? 700 : 350));
       if (my !== turn) return;
@@ -186,11 +212,13 @@ function story(s) {
   }
   Speech.preload([s.s[0].de]);
   show(bar(s.title, ''), h('article.read', {}, h('.pic', { svg: SCENES(s.id) }),
-    h('.wrap', {}, h('h1', { lang: 'de' }, s.title), h('p.tip', {}, `${s.en} · ${s.level} · Tap any word to see what it means.`), text)),
-    h('.dock', {}, h('.wrap', {}, h('.ctl', {}, play, slowBtn(), enBtn()), h('button.btn', { onclick: () => go(s.id + '-reden') }, 'Reden wir darüber!'))));
+    h('.wrap', {}, h('h1', { lang: 'de' }, s.title), h('p.tip', {}, `${s.en} · ${s.level} · `, h('b', {}, 'Bold'), ' words are new. Tap any word to see what it means.'), text)),
+    h('.dock', {}, h('.wrap', {}, h('.ctl', {}, play, slowBtn(), enBtn(), fox()), h('.two', {}, hasTest(s) && h('button.btn', { onclick: () => go(s.id + '-test') }, 'Fragen & Wörter'), h('button.btn' + (hasTest(s) ? '.alt' : ''), { onclick: () => go(s.id + '-reden') }, 'Reden wir!')))));
 }
 
 const clean = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const isNew = (s, w) => (s.neu || []).some(n => clean(n.form) === clean(w));
+const hasTest = s => (s.neu || []).length > 3 && (s.mc || []).length > 0;
 const lookUp = (s, w) => (s.w && typeof s.w[w] === 'string' && { en: s.w[w], base: '' }) || (Object.hasOwn(DICT, w) ? DICT[w] : null);
 function word(s, raw, x) {
   const w = clean(raw), d = lookUp(s, w), shown = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
@@ -200,6 +228,86 @@ function word(s, raw, x) {
     d && d.base && clean(d.base) !== w && !/^(der|die|das) \p{Lu}/u.test(d.base) && h('p.en', {}, 'From: ', h('span', { lang: 'de' }, d.base)),
     h('.ctx', {}, h('p', { lang: 'de' }, x.de), h('p.en', {}, x.en)),
     h('.row', {}, h('button.btn', { onclick: () => say(x.de) }, 'Satz hören'), h('button.btn.alt', { onclick: () => say(shown) }, 'Wort hören'), h('button.btn.alt', { onclick: () => sheet.close() }, 'Zu'))));
+}
+
+// ---------- the test: understanding, then new words ----------
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const DAY = 864e5, WAIT = [0, 1, 3, 7, 16, 35]; // days until a word comes back, by how often it was right
+/** Every word from a story he has tested on, by its German form: { b: how often right in a row, d: when it's due }. */
+const due = () => all().flatMap(s => (s.neu || []).map(w => ({ ...w, s }))).filter((w, i, l) => st.box[w.de] && st.box[w.de].d <= Date.now() && l.findIndex(x => x.de === w.de) === i);
+const learned = (w, ok) => { const b = ok ? Math.min(5, ((st.box[w.de] || {}).b || 0) + 1) : 0; st.box[w.de] = { b, d: ok ? new Date().setHours(4, 0, 0, 0) + WAIT[b] * DAY : Date.now() }; save(); };
+const others = (w, pool, f) => shuffle([...new Set(pool.filter(x => x.de !== w.de && x.en !== w.en).map(x => x[f]))].filter(x => x !== w[f])).slice(0, 3);
+
+const ask1 = {
+  choose: q => ({ de: q.de, en: q.en, say: q.de, opts: shuffle([q.ok, ...q.no]), ok: q.ok, lang: 'de' }),
+  truth: q => ({ kind: 'Richtig oder falsch?', de: q.de, en: q.en, say: q.de, opts: ['Richtig', 'Falsch'], ok: q.ok ? 'Richtig' : 'Falsch', lang: 'de' }),
+  mean: (w, pool) => ({ w, kind: 'Was bedeutet das?', de: w.de, say: w.de, big: true, opts: shuffle([w.en, ...others(w, pool, 'en')]), ok: w.en }),
+  hear: (w, pool) => ({ w, kind: 'Hör zu. Welches Wort ist das?', say: w.de, listen: true, opts: shuffle([w.en, ...others(w, pool, 'en')]), ok: w.en, after: w.de }),
+  german: (w, pool) => ({ w, kind: 'Wie heißt das auf Deutsch?', de: w.en, big: true, opts: shuffle([w.de, ...others(w, pool, 'de')]), ok: w.de, lang: 'de', sayAfter: w.de }),
+  gap(w, pool) {
+    const x = w.s.s.find(l => l.de.split(' ').some(t => clean(t) === clean(w.form)));
+    if (!x) return ask1.german(w, pool);
+    let hit = false;
+    const de = x.de.split(' ').map(t => { if (hit || clean(t) !== clean(w.form)) return t; hit = true; return t.replace(/[\p{L}\p{N}]+/u, '_____'); }).join(' ');
+    const low = t => (/^(der|die|das) /.test(t.de) ? t.form[0].toUpperCase() + t.form.slice(1) : t.form.toLowerCase());
+    return { w, kind: 'Welches Wort fehlt?', de, en: x.en, opts: shuffle([low(w), ...shuffle(w.s.neu.filter(n => n.de !== w.de)).slice(0, 3).map(low)]), ok: low(w), lang: 'de', sayAfter: x.de };
+  },
+};
+
+/** First the new words to look at and hear, then the questions. */
+function test(s) {
+  const words = s.neu.map(w => ({ ...w, s })), kinds = shuffle(['mean', 'mean', 'hear', 'hear', 'german', 'german', 'gap', 'gap']);
+  const start = () => quiz(s.title, s.id, [...s.mc.map(ask1.choose), ...s.rf.map(ask1.truth), ...shuffle(words).map((w, i) => ask1[kinds[i % 8]](w, words))], pct => { st.test[s.id] = Math.max(pct, st.test[s.id] || 0); save(); }, s);
+  show(bar(s.title, s.id), h('.wrap.learn', {}, h('h1', { lang: 'de' }, 'Neue Wörter'), h('p.en', {}, 'Tap a word to hear it. Then test yourself.'),
+    h('.cards', {}, words.map(w => h('button.card', { onclick: () => say(w.de) }, h('b', { lang: 'de' }, w.de), h('span', {}, w.en)))),
+    h('button.btn', { onclick: start }, 'Test starten')));
+  Speech.preload([...s.mc, ...s.rf, ...s.neu].map(x => x.de));
+}
+function practise() {
+  const pool = all().flatMap(s => (s.neu || []).map(w => ({ ...w, s })));
+  const list = shuffle(due()).slice(0, 12);
+  if (!list.length) return go('');
+  if (window.FRITZ_LOAD) window.FRITZ_LOAD(...new Set(list.map(w => w.s.id)));
+  quiz('Wörter üben', '', list.map((w, i) => ask1[['mean', 'hear', 'german', 'gap'][(i + (st.box[w.de].b || 0)) % 4]](w, pool)), () => {}, null);
+}
+
+function quiz(title, back, qs, onEnd, s) {
+  const total = qs.length, missed = [];
+  let i = 0, good = 0;
+  const step = () => {
+    const q = qs[i], first = i < total;
+    if (!q) return finish();
+    const feedback = h('.fb', { role: 'status' }), f = fox();
+    const next = h('button.btn', { onclick: () => { i++; step(); } }, 'Weiter');
+    const opts = q.opts.map(o => h('button.opt', { lang: q.lang || 'en', onclick: () => {
+      const right = o === q.ok;
+      opts.forEach(b => { b.disabled = true; if (b.textContent === q.ok) b.classList.add('right'); });
+      if (!right) opts.find(b => b.textContent === o).classList.add('wrong');
+      if (first) { if (right) good++; else qs.push({ ...q, opts: shuffle(q.opts) }); if (!right) missed.push(q); if (q.w) learned(q.w, right); }
+      const cheer = LINES.right[i % 3][0];
+      feedback.append(h('p', {}, h('b', { lang: 'de' }, right ? cheer : 'Nicht ganz.'), ' ', !right && h('span', { lang: q.lang || 'en' }, `Richtig ist: ${q.ok}`), q.after && h('span', { lang: 'de' }, ` (${q.after})`)), next);
+      if (q.en && !q.big) card.classList.add('open');
+      say(...[right && cheer, q.sayAfter || (q.w && !right && q.say)].filter(Boolean));
+      Buddy.set(right ? 'happy' : 'sad'); next.focus({ preventScroll: true }); feedback.scrollIntoView({ block: 'nearest' });
+    } }, o));
+    const card = h('.ask', {}, q.kind && h('p.kind', { lang: 'de' }, q.kind),
+      q.listen ? h('button.play', { svg: ico('M4 9h4l6-5v16l-6-5H4zM16 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z'), 'aria-label': 'Listen again', onclick: () => say(q.say) })
+        : h('button.line' + (q.big ? '.big' : ''), { lang: q.lang === 'de' && q.big ? 'en' : 'de', onclick: () => q.say && say(q.say) }, q.de),
+      q.en && h('p.en', {}, q.en));
+    show(bar(title, back, enBtn('button')), h('.wrap.quiz', {}, h('.prog', { role: 'img', 'aria-label': `Question ${i + 1} of ${qs.length}` }, h('i', { style: `width:${100 * i / qs.length}%` })),
+      !first && h('p.kind', { lang: 'de' }, 'Noch einmal:'), h('.pair', {}, f, card), h('.opts', {}, opts), feedback));
+    if (q.say) say(q.say);
+  };
+  const finish = () => {
+    const pct = Math.round(100 * good / total); onEnd(pct);
+    show(bar(title, back), h('.wrap.end', {}, h('.hello', {}, fox(), h('h1', { lang: 'de' }, pct >= 60 ? 'Gut gemacht!' : 'Weiter so!')),
+      h('p.score', {}, `${good} von ${total}`), h('p', {}, good === total ? 'Everything right the first time.' : 'You then practised the ones you missed.'),
+      missed.some(q => q.w) && h('section', {}, h('h2', { lang: 'de' }, 'Diese Wörter noch üben'), h('ul', {}, missed.filter(q => q.w).map(q => h('li', {}, h('b', { lang: 'de' }, q.w.de), h('span', {}, q.w.en))))),
+      h('p.en', {}, 'Fritz brings the words back on the start page when it is time to practise them again.'),
+      h('.row', {}, s && h('button.btn', { onclick: () => go(s.id + '-reden') }, 'Jetzt reden wir!'), s && h('button.btn.alt', { onclick: () => go(s.id) }, 'Noch einmal hören'), h('button.btn' + (s ? '.alt' : ''), { onclick: () => go('') }, 'Alle Geschichten'))));
+    Buddy.set('happy');
+  };
+  step();
 }
 function open(node) { sheet.replaceChildren(node); if (!sheet.open) sheet.showModal(); }
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
@@ -363,10 +471,11 @@ function talk(s) {
 
 function route() {
   if (sheet.open) sheet.close();
-  const [, id, t] = location.hash.slice(1).match(/^([a-z0-9]*)(-reden)?/) || [];
+  if (location.hash === '#woerter') return practise();
+  const [, id, t] = location.hash.slice(1).match(/^([a-z0-9]*)(-reden|-test)?/) || [];
   const s = all().find(x => x.id === id);
   if (s && window.FRITZ_LOAD) window.FRITZ_LOAD(s.id);
-  if (!s) home(); else if (t) talk(s); else story(s);
+  if (!s) home(); else if (t === '-test' && hasTest(s)) test(s); else if (t === '-reden') talk(s); else story(s);
 }
 addEventListener('hashchange', route);
 route();

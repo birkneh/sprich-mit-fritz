@@ -10,5 +10,5 @@
     return v.url;
   };
   const get = id => asked[id] = asked[id] || fetch(`audio-packs/${id}.json`).then(r => r.json()).then(o => { for (const k in o) have[k] = { b64: o[k] }; }).catch(() => { delete asked[id]; });
-  window.FRITZ_LOAD = id => { window.FRITZ_READY = Promise.all([STORIES.some(s => s.id === id) && get(id), get('lines')]); };
+  window.FRITZ_LOAD = (...ids) => { window.FRITZ_READY = Promise.all([...ids.filter(id => STORIES.some(s => s.id === id)), 'lines'].map(get)); };
 }

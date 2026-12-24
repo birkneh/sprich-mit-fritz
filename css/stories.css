@@ -106,3 +106,23 @@ dialog > div, dialog form { display: grid; gap: 12px; } dialog h2 { font-size: 3
 .talking :is(.mouth-closed, .mouth-sad) { opacity: 0; } .talking .mouth-open { opacity: 1; animation: talk .18s ease-in-out infinite alternate; }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } } @keyframes talk { from { transform: scaleY(.35); } to { transform: scaleY(1.1); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* reading along */
+.w.new { font-weight: 700; } .w { transition: background .1s; }
+.w.now { background: var(--btn); color: var(--on-btn); box-shadow: 0 0 0 3px var(--btn); }
+.dock .fox-box { width: 50px; margin-left: auto; } .two { display: flex; gap: 8px; } .two .btn { flex: 1 1 auto; padding-inline: 14px; }
+.marks { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 14px; }
+.due { margin-top: 26px; background: var(--mark); border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; } .due h2 { font-size: 28px; } .due p { font-size: 15px; } .due .btn { flex: none; }
+
+/* new words and the test */
+.learn { padding-block: 24px 40px; display: grid; gap: 14px; max-width: 760px; } .learn h1 { font-size: 42px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.card { border: 0; background: var(--card); border-radius: 12px; padding: 12px 14px; text-align: left; display: grid; gap: 2px; align-content: start; overflow-wrap: anywhere; } .card b { font-size: 19px; line-height: 1.3; } .card span { color: var(--soft); font-size: 15px; } .card:active { background: var(--mark); }
+.quiz { --ok: light-dark(#0B7A43, #63D69A); max-width: 700px; padding-block: 16px 40px; display: grid; gap: 16px; }
+.prog { height: 10px; border-radius: 5px; background: var(--card); overflow: hidden; } .prog i { display: block; height: 100%; background: var(--red); border-radius: 5px; }
+.pair { display: flex; gap: 14px; align-items: center; min-height: 130px; } .pair .fox-box { width: 78px; flex: none; }
+.ask { flex: 1; display: grid; gap: 8px; justify-items: start; } .kind { color: var(--soft); font-size: 15px; } .ask .en { display: none; } .ask.open .en, .show-en .ask .en { display: block; }
+.line { border: 0; background: none; padding: 0; text-align: left; font-size: 22px; line-height: 1.4; font-weight: 700; } .line.big { font: 700 36px/1.1 var(--t); overflow-wrap: anywhere; }
+.opts { display: grid; gap: 10px; } .opt { border: 0; box-shadow: inset 0 0 0 2px var(--line); background: var(--bg); border-radius: 12px; min-height: 54px; padding: 10px 16px; text-align: left; font-size: 18px; }
+.opt:disabled { color: var(--soft); } .opt.right { box-shadow: inset 0 0 0 3px var(--ok); color: var(--ink); font-weight: 700; } .opt.right::after { content: " ✓"; color: var(--ok); } .opt.wrong { box-shadow: inset 0 0 0 3px var(--red); color: var(--ink); } .opt.wrong::after { content: " ✗"; color: var(--red); }
+.fb { display: grid; gap: 12px; min-height: 100px; align-content: start; } .score { font: 700 64px/1 var(--t); color: var(--red); }

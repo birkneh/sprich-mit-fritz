@@ -312,6 +312,7 @@ const Speech = (() => {
   function finishListening() { if (finishCurrent) finishCurrent(); else stopListening(); }
 
   return {
+    clock: () => (player && !player.paused ? player.currentTime * 1000 : null), // where the recording is, in ms
     speak, stopSpeaking, listen, stopListening, finishListening, configure, onVoices, preload, unlock, mouth,
     hasRecording: t => !!clipURL(t), missing, recordingCount: () => clips.size, hash, isIOS, iosHomeScreen,
     isListening: () => !!rec,

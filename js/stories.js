@@ -5,6 +5,9 @@
  *   German sentence | English sentence            (the story itself; "~" at the start begins a new paragraph)
  *   ? Frage | question | right words | model answer | its English | number of the sentence that has the answer
  *   ! Frage an Fritz | question | Fritz's answer | its English
+ *   + word as in the story | dictionary form | English          (new words: marked in the text, practised in the test)
+ *   % Frage | right answer | wrong | wrong | English of the question         (test: choose)
+ *   = Satz | r or f | English                                   (test: richtig oder falsch)
  *
  * "right words": any one of them (a/b/c) makes an answer right; words joined by + must all be there;
  * * means every answer is fine (a personal question).
@@ -35,6 +38,19 @@ Dann kauft er Anna ein neues Stück Kuchen. | Then he buys Anna a new piece of c
 ! Ist Anna böse? | Is Anna angry? | Nein, Anna ist nicht böse. Sie findet Bruno süß. | No, Anna isn't angry. She thinks Bruno is cute.
 ! Wer ist der alte Mann? | Who is the old man? | Der alte Mann ist der Besitzer von Bruno. Er sucht seinen Hund. | The old man is Bruno's owner. He is looking for his dog.
 ! Warum holt Anna eine Zeitung? | Why does Anna fetch a newspaper? | Sie möchte im Café etwas lesen. | She wants to read something in the café.
++ bestellt | bestellen | to order
++ Kuchen | der Kuchen | cake
++ allein | allein | alone
++ Kellner | der Kellner | waiter
++ Zeitung | die Zeitung | newspaper
++ Teller | der Teller | plate
++ leer | leer | empty
++ Sahne | die Sahne | cream
+% Was macht der Hund am Ende? | Er schläft. | Er spielt. | Er trinkt Kaffee. | What does the dog do at the end?
+% Was holt Anna? | eine Zeitung | ein Glas Wasser | einen Hund | What does Anna fetch?
+% Wer lacht? | der alte Mann | der Kellner | der Hund | Who laughs?
+= Der Kellner kennt den Hund. | f | The waiter knows the dog.
+= Die Nase von Bruno ist weiß. | r | Bruno's nose is white.
 
 # koffer | A1 | Der falsche Koffer | The wrong suitcase
 Paul ist am Flughafen in Hamburg. | Paul is at the airport in Hamburg.
@@ -60,6 +76,19 @@ Rosa gibt ihm seinen Koffer und einen kleinen Bären. | Rosa gives him his suitc
 ! Welche Farbe hat der Koffer? | What colour is the suitcase? | Der Koffer ist schwarz. Viele Koffer sind schwarz! | The suitcase is black. Many suitcases are black!
 ! Wie findet Paul Rosa? | How does Paul find Rosa? | Im Koffer ist eine Telefonnummer. Paul ruft einfach an. | There is a phone number in the suitcase. Paul simply calls.
 ! Warum bekommt Paul einen Bären? | Why does Paul get a bear? | Rosa möchte Danke sagen. | Rosa wants to say thank you.
++ Flughafen | der Flughafen | airport
++ Koffer | der Koffer | suitcase
++ öffnet | öffnen | to open
++ findet | finden | to find
++ Telefonnummer | die Telefonnummer | phone number
++ antwortet | antworten | to answer
++ Bahnhof | der Bahnhof | train station
++ Ärztin | die Ärztin | doctor (woman)
+% Was ist in dem Koffer von Rosa? | kleine Bären | Kleidung | Bücher | What is in Rosa's suitcase?
+% Mit wem arbeitet Rosa? | mit Kindern | mit Tieren | mit alten Menschen | Who does Rosa work with?
+% Was bekommt Paul am Ende? | seinen Koffer und einen Bären | zwanzig Bären | ein Ticket | What does Paul get in the end?
+= Paul öffnet den Koffer am Flughafen. | f | Paul opens the suitcase at the airport.
+= Rosa hat den Koffer von Paul. | r | Rosa has Paul's suitcase.
 
 # frueh | A1 | Allein im Büro | Alone in the office
 Es ist acht Uhr, und Mia schläft noch. | It is eight o'clock, and Mia is still asleep.
@@ -84,6 +113,19 @@ Mia lacht, kauft frische Brötchen und geht wieder nach Hause. | Mia laughs, buy
 ! Ist die Kollegin böse? | Is the colleague angry? | Nein, sie ist nur sehr müde. Dann schläft sie weiter. | No, she is just very tired. Then she goes back to sleep.
 ! Was kauft Mia? | What does Mia buy? | Mia kauft frische Brötchen für das Frühstück. | Mia buys fresh rolls for breakfast.
 ! Wann muss Mia arbeiten? | When does Mia have to work? | Sie arbeitet von Montag bis Freitag. | She works from Monday to Friday.
++ plötzlich | plötzlich | suddenly
++ spät | spät | late
++ Arbeit | die Arbeit | work
++ schnell | schnell | fast
++ Straße | die Straße | street
++ ruhig | ruhig | quiet
++ dunkel | dunkel | dark
++ Kollegin | die Kollegin | colleague (woman)
+% Wie fährt Mia zur Arbeit? | mit dem Bus | mit dem Auto | mit dem Fahrrad | How does Mia get to work?
+% Wo ist die Kollegin? | im Bett | im Büro | im Bus | Where is the colleague?
+% Was kauft Mia? | Brötchen | Kaffee | eine Uhr | What does Mia buy?
+= Der Bus ist sehr voll. | f | The bus is very full.
+= Die Tür vom Büro ist zu. | r | The office door is closed.
 
 # suppe | A1 | Omas Suppe | Grandma's soup
 Tim hat heute drei Gäste. | Tim has three guests today.
@@ -109,6 +151,19 @@ Sie sagt: „Das habe ich auch schon gemacht!“ | She says: "I've done that bef
 ! Warum ist Tim nervös? | Why is Tim nervous? | Er kocht zum ersten Mal für seine Freunde. | He is cooking for his friends for the first time.
 ! Was ist in der Suppe? | What is in the soup? | In der Suppe sind Kartoffeln, Karotten, Zwiebeln und leider viel Zucker. | There are potatoes, carrots, onions and unfortunately a lot of sugar in the soup.
 ! Schmeckt die Suppe gut? | Does the soup taste good? | Nein, sie schmeckt schrecklich! | No, it tastes terrible!
++ Gäste | der Gast | guest
++ kocht | kochen | to cook
++ braucht | brauchen | to need
++ Kartoffeln | die Kartoffel | potato
++ Zwiebeln | die Zwiebel | onion
++ Löffel | der Löffel | spoon
++ süß | süß | sweet
++ Zucker | der Zucker | sugar
+% Wie viele Gäste hat Tim? | drei | zwei | sieben | How many guests does Tim have?
+% Was trinkt Jonas? | Wasser | Suppe | Kaffee | What does Jonas drink?
+% Wen ruft Tim später an? | seine Oma | seine Schwester | den Kellner | Who does Tim call later?
+= Tim nimmt Zucker, kein Salz. | r | Tim uses sugar, not salt.
+= Lisa sagt: „Die Suppe ist gut.“ | f | Lisa says: "The soup is good."
 
 # schnee | A2 | Der Schlüssel im Schnee | The key in the snow
 Gestern hat es den ganzen Tag geschneit. | Yesterday it snowed all day.
@@ -134,6 +189,19 @@ Herr Klein hat dem Mädchen einen heißen Kakao gekocht. | Mr Klein made the gir
 ! Warum haben sie einen Schneemann gebaut? | Why did they build a snowman? | Ihnen war kalt, und beim Bauen wird man warm. | They were cold, and building warms you up.
 ! Was hat Herr Klein am Ende gemacht? | What did Mr Klein do in the end? | Er hat einen heißen Kakao für das Mädchen gekocht. | He made a hot cocoa for the girl.
 ! Wie lange haben sie gesucht? | How long did they search? | Sie haben eine Stunde lang gesucht. | They searched for an hour.
++ geschneit | schneien | to snow
++ Schlüssel | der Schlüssel | key
++ Tasche | die Tasche | bag, pocket
++ irgendwo | irgendwo | somewhere
++ erzählt | erzählen | to tell
++ Schlitten | der Schlitten | sledge
++ zusammen | zusammen | together
++ gebaut | bauen | to build
+% Was hat das Mädchen geholt? | einen Schlitten und eine Lampe | einen Kakao | einen Schlüssel | What did the girl fetch?
+% Warum haben sie einen Schneemann gebaut? | Ihnen war kalt. | Es war Sonntag. | Sie hatten Hunger. | Why did they build a snowman?
+% Was hat das Mädchen am Ende bekommen? | einen heißen Kakao | einen neuen Schlitten | eine Lampe | What did the girl get in the end?
+= Sie haben den Schlüssel sofort gefunden. | f | They found the key straight away.
+= Es war schon dunkel. | r | It was already dark.
 
 # trompete | A2 | Der Nachbar mit der Trompete | The neighbour with the trumpet
 Frau Sommer wohnt seit zwanzig Jahren in einem ruhigen Haus. | Mrs Sommer has lived in a quiet building for twenty years.
@@ -158,6 +226,19 @@ Frau Sommer hat in der ersten Reihe gesessen und geweint. | Mrs Sommer sat in th
 ! War Frau Sommer am Anfang böse? | Was Mrs Sommer angry at first? | Ja, ein bisschen. Die Musik war laut und nicht schön. | Yes, a little. The music was loud and not nice.
 ! Was hat der Mann falsch gemacht? | What did the man do wrong? | Er hat falsch geatmet. Beim Trompetespielen ist das Atmen sehr wichtig. | He was breathing wrong. When you play the trumpet, breathing is very important.
 ! Üben sie noch zusammen? | Do they still practise together? | Ja, jeden Dienstag. Und danach essen sie zusammen Kuchen. | Yes, every Tuesday. And afterwards they eat cake together.
++ ruhigen | ruhig | quiet
++ eingezogen | einziehen | to move in
++ schlecht | schlecht | bad
++ zugemacht | zumachen | to close
++ übe | üben | to practise
++ Hochzeit | die Hochzeit | wedding
++ atmen | atmen | to breathe
++ geweint | weinen | to cry
+% Wann spielt der Mann Trompete? | jeden Abend | jeden Morgen | nur am Sonntag | When does the man play the trumpet?
+% Was hat Frau Sommer am zweiten Abend gemacht? | Sie hat laut Radio gehört. | Sie hat die Polizei gerufen. | Sie hat getanzt. | What did Mrs Sommer do on the second evening?
+% Wo hat Frau Sommer auf der Hochzeit gesessen? | in der ersten Reihe | in der letzten Reihe | zu Hause | Where did Mrs Sommer sit at the wedding?
+= Der Mann wohnt unter Frau Sommer. | f | The man lives below Mrs Sommer.
+= Sie haben jeden Tag zusammen geübt. | r | They practised together every day.
 
 # bahn | A2 | Die letzte Bahn | The last train
 Es war fast Mitternacht, und Leila stand allein auf dem Bahnsteig. | It was almost midnight, and Leila was standing alone on the platform.
@@ -182,6 +263,19 @@ Unterwegs hat er alte Lieder gesungen und ihr die schönsten Straßen gezeigt. |
 ! Wann ist der Mann am Bahnhof? | When is the man at the station? | Er ist jeden Freitag in der Nacht dort. | He is there every Friday night.
 ! Hatte Leila Angst? | Was Leila scared? | Am Anfang ein bisschen. Aber der Mann war sehr freundlich. | A little at first. But the man was very kind.
 ! Hat Leila den Mann wieder getroffen? | Did Leila meet the man again? | Ja. Am nächsten Freitag hat sie Kuchen zum Bahnhof gebracht. | Yes. The next Friday she brought cake to the station.
++ Mitternacht | die Mitternacht | midnight
++ Bahnsteig | der Bahnsteig | platform
++ teuer | teuer | expensive
++ verpasst | verpassen | to miss (a train)
++ warte | warten | to wait
++ begleitet | begleiten | to accompany
++ Lieder | das Lied | song
++ geholfen | helfen | to help
+% Wo hat der alte Mann Gitarre gespielt? | neben dem Kiosk | im Taxi | vor dem Café | Where did the old man play the guitar?
+% Was war mit dem Handy von Leila? | Es war aus. | Es war neu. | Es war weg. | What was wrong with Leila's phone?
+% Wer ist die Frau von damals heute? | seine Frau | seine Schwester | seine Chefin | Who is the woman from back then today?
+= Der Mann hat heute die Bahn verpasst. | f | The man missed the train today.
+= Er wartet jeden Freitag am Bahnhof. | r | He waits at the station every Friday.
 
 # brief | B1 | Der Brief im alten Buch | The letter in the old book
 Auf dem Flohmarkt kaufte Jonas ein altes Kochbuch, das nur zwei Euro kostete. | At the flea market Jonas bought an old cookbook that cost only two euros.
@@ -206,6 +300,19 @@ Das Kochbuch schenkte Jonas den Schwestern, aber ein Rezept durfte er behalten. 
 ! Worüber haben die Schwestern gestritten? | What did the sisters argue about? | Über das Haus von ihren Eltern. Heute finden sie das beide dumm. | About their parents' house. Today they both think it was silly.
 ! Wie hat Jonas Hanna gefunden? | How did Jonas find Hanna? | Er hat viele Leute angerufen und in alten Telefonbüchern gesucht. | He called many people and searched in old phone books.
 ! Welches Rezept hat Jonas behalten? | Which recipe did Jonas keep? | Das Rezept für Apfelkuchen. Es ist das Lieblingsrezept von Ruth. | The recipe for apple cake. It is Ruth's favourite recipe.
++ Flohmarkt | der Flohmarkt | flea market
++ Brief | der Brief | letter
++ abgeschickt | abschicken | to send off
++ gestritten | streiten | to argue
++ verzeihen | verzeihen | to forgive
++ still | still | silent
++ leise | leise | quietly
++ behalten | behalten | to keep
+% Wie viel hat das Kochbuch gekostet? | zwei Euro | zwanzig Euro | nichts | How much did the cookbook cost?
+% Wo wohnt Hanna? | an der Ostsee | in Hamburg | in den Bergen | Where does Hanna live?
+% Was durfte Jonas behalten? | ein Rezept | den Brief | das Kochbuch | What was Jonas allowed to keep?
+= Ruth hat den Brief im Jahr 1989 abgeschickt. | f | Ruth sent the letter in 1989.
+= Hanna hat ihre Schwester noch am selben Abend angerufen. | r | Hanna called her sister that same evening.
 
 # dorf | B1 | Das Dorf ohne Internet | The village without internet
 An einem Montag fiel im Dorf Tannbach plötzlich das Internet aus. | One Monday the internet suddenly went down in the village of Tannbach.
@@ -229,6 +336,19 @@ Die Bäckerin lächelte und stellte Kaffee auf den langen Tisch. | The baker smi
 ! Wie viele Menschen wohnen in Tannbach? | How many people live in Tannbach? | Nur ungefähr zweihundert Menschen und sehr viele Kühe. | Only about two hundred people and a great many cows.
 ! Sind die Nachbarn jetzt Freunde? | Are the neighbours friends now? | Ja, sie reden wieder miteinander. Der Zaun ist auch sehr schön geworden. | Yes, they talk to each other again. The fence turned out very nice, too.
 ! War der Techniker böse? | Was the technician angry? | Nein, er hat einen Kaffee getrunken und ist zwei Stunden geblieben. | No, he had a coffee and stayed for two hours.
++ niemand | niemand | nobody
++ Reparatur | die Reparatur | repair
++ dauern | dauern | to last, to take (time)
++ Laden | der Laden | shop
++ gemeinsam | gemeinsam | together
++ Zaun | der Zaun | fence
++ funktionierte | funktionieren | to work, to function
++ lächelte | lächeln | to smile
+% Wohin hat die Bäckerin den Tisch gestellt? | vor ihren Laden | in die Kirche | in ihr Haus | Where did the baker put the table?
+% Was haben die Jugendlichen gelernt? | Karten spielen | Brot backen | Auto fahren | What did the teenagers learn?
+% Was hat der Techniker beim zweiten Mal gefunden? | Jemand hat den Stecker gezogen. | Das Internet war zu alt. | Der Tisch war kaputt. | What did the technician find the second time?
+= Zuerst haben sich alle gefreut. | f | At first everyone was happy.
+= Nach einer Woche war der Tisch wieder leer. | r | After a week the table was empty again.
 
 # uhr | B1 | Die Uhrmacherin | The clockmaker
 In einer engen Gasse in Freiburg lebte eine Uhrmacherin, deren Uhren berühmt waren. | In a narrow lane in Freiburg lived a clockmaker whose clocks were famous.
@@ -252,6 +372,19 @@ Am Abend merkte er, dass es der längste und schönste Tag seit Jahren gewesen w
 ! Wie hat die Uhrmacherin die Uhr gebaut? | How did the clockmaker build the clock? | Sie hat eine normale Uhr genommen und nur die Zeiger entfernt. | She took a normal clock and only removed the hands.
 ! Hat der Mann sein Leben geändert? | Did the man change his life? | Ja, er arbeitet jetzt weniger. Jeden Sonntag trägt er die Uhr ohne Zeiger. | Yes, he works less now. Every Sunday he wears the clock without hands.
 ! Wo lebt die Uhrmacherin? | Where does the clockmaker live? | Sie lebt in Freiburg, in einer engen Gasse. | She lives in Freiburg, in a narrow lane.
++ engen | eng | narrow
++ berühmt | berühmt | famous
++ Geschäft | das Geschäft | shop
++ genug | genug | enough
++ langsamer | langsam | slow
++ Zeiger | der Zeiger | hand (of a clock)
++ kaputt | kaputt | broken
++ bezahlt | bezahlen | to pay
+% Wann sollte der Mann wiederkommen? | in einem Monat | am nächsten Tag | in einem Jahr | When was the man supposed to come back?
+% Mit wem hat der Mann gespielt? | mit seiner Tochter | mit seinem Hund | mit der Uhrmacherin | Who did the man play with?
+% Wie war der Tag ohne Zeiger? | lang und schön | kurz und schlecht | sehr langweilig | What was the day without hands like?
+= Am Anfang dachte der Mann, die Uhr ist kaputt. | r | At first the man thought the clock was broken.
+= Der Mann hat viel Geld für die Uhr bezahlt. | f | The man paid a lot of money for the clock.
 `;
 
 /** What Fritz says between the questions (recorded, like the stories). */
@@ -270,10 +403,13 @@ const STORIES = STORY_TEXT.trim().split(/\n(?=# )/).map(block => {
   const cut = l => l.split('|').map(x => x.trim());
   const [head, ...rows] = block.trim().split('\n');
   const [id, level, title, en] = cut(head.slice(1));
-  const st = { id, level, title, en, s: [], q: [], ask: [] };
+  const st = { id, level, title, en, s: [], q: [], ask: [], neu: [], mc: [], rf: [] };
   for (const r of rows) {
     if (r[0] === '?') { const [de, e, ok, a, aEn, at] = cut(r.slice(1)); st.q.push({ de, en: e, ok, a, aEn, at: +at }); }
     else if (r[0] === '!') { const [de, e, a, aEn] = cut(r.slice(1)); st.ask.push({ de, en: e, a, aEn }); }
+    else if (r[0] === '+') { const [form, de, e] = cut(r.slice(1)); st.neu.push({ form, de, en: e }); }
+    else if (r[0] === '%') { const [de, ok, x, y, e] = cut(r.slice(1)); st.mc.push({ de, ok, no: [x, y], en: e }); }
+    else if (r[0] === '=') { const [de, v, e] = cut(r.slice(1)); st.rf.push({ de, ok: v === 'r', en: e }); }
     else { const p = r[0] === '~', [de, e] = cut(p ? r.slice(1) : r); st.s.push({ de, en: e, p }); }
   }
   return st;

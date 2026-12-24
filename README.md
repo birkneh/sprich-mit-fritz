@@ -4,7 +4,8 @@
 
 Fritz the fox reads a short story aloud in German. Then you talk about it together.
 
-- **Listen:** ten illustrated stories (A1, A2, B1). The sentence being read is highlighted. *Langsam* slows Fritz down, *English* shows translations, and tapping any word shows its meaning.
+- **Listen:** ten illustrated stories (A1, A2, B1). Each word lights up as he says it, and new words are bold. *Langsam* slows Fritz down, *English* shows translations, and tapping any word shows its meaning.
+- **Test:** *Fragen & Wörter* shows eight new words, then asks five questions about the story and one about each word. Words come back for practice after 1, 3, 7, 16 and 35 days.
 - **Talk:** Fritz asks five questions about each story. Answer by voice or typing. You can also ask him questions, such as *Wie heißt der Hund?* or *Was bedeutet Sahne?*
 - **Live conversation (optional):** with your own Anthropic API key in Settings, Fritz answers anything, corrects your sentences and writes new stories on your topics. The key is kept in your browser only; never put one in a file here.
 
