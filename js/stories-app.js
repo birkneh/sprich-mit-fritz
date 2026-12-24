@@ -30,7 +30,7 @@ const I = {
 
 // ---------- what is remembered on this device ----------
 const KEY = 'fritz-erzaehlt';
-const st = { done: {}, words: {}, test: {}, box: {}, own: [], slow: false, en: false, key: '' };
+const st = { done: {}, words: {}, test: {}, box: {}, dict: {}, own: [], slow: false, en: false, key: '' };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } };
 const all = () => [...STORIES, ...st.own];
@@ -121,7 +121,7 @@ THE STORY: ${s.title}
 ${s.s.map(x => x.de).join(' ')}`;
 
 // ---------- screens ----------
-function show(...nodes) { hush(); app.replaceChildren(...nodes); app.className = ''; document.body.classList.toggle('show-en', st.en); scrollTo(0, 0); }
+function show(...nodes) { hush(); closeBubble(); app.replaceChildren(...nodes); app.className = ''; document.body.classList.toggle('show-en', st.en); scrollTo(0, 0); }
 const go = to => { if (location.hash.slice(1) === to) route(); else location.hash = to; };
 const bar = (title, back, ...right) => h('header.bar', {}, h('.wrap', {},
   back != null && h('button', { svg: I.back, 'aria-label': 'Back', onclick: () => go(back) }), h('b', {}, title), ...right,
@@ -186,7 +186,7 @@ function story(s) {
   let p;
   s.s.forEach((x, i) => {
     if (!p || x.p || (!STORIES.includes(s) && i % 4 === 0)) text.append(p = h('p'));
-    const span = h('span.sent', {}, x.de.split(' ').flatMap((w, k) => [k ? ' ' : '', h('span.w' + (isNew(s, w) ? '.new' : ''), { onclick: () => { stop(); at = i; mark(); word(s, w, x); } }, w)]));
+    const span = h('span.sent', {}, tappable(x.de, s, x, () => { stop(); at = i; mark(); }));
     spans.push(span); p.append(span, h('span.en', { lang: 'en' }, x.en), ' ');
   });
   const mark = () => spans.forEach((e, i) => e.classList.toggle('on', i === at));
@@ -212,7 +212,7 @@ function story(s) {
   }
   Speech.preload([s.s[0].de]);
   show(bar(s.title, ''), h('article.read', {}, h('.pic', { svg: SCENES(s.id) }),
-    h('.wrap', {}, h('h1', { lang: 'de' }, s.title), h('p.tip', {}, `${s.en} · ${s.level} · `, h('b', {}, 'Bold'), ' words are new. Tap any word to see what it means.'), text)),
+    h('.wrap', {}, h('h1', { lang: 'de' }, s.title), h('p.tip', {}, `${s.en} · ${s.level} · `, h('b', {}, 'Bold'), ' words are new. Tap any word for its meaning in English.'), text)),
     h('.dock', {}, h('.wrap', {}, h('.ctl', {}, play, slowBtn(), enBtn(), fox()), h('.two', {}, hasTest(s) && h('button.btn', { onclick: () => go(s.id + '-test') }, 'Fragen & Wörter'), h('button.btn' + (hasTest(s) ? '.alt' : ''), { onclick: () => go(s.id + '-reden') }, 'Reden wir!')))));
 }
 
@@ -220,15 +220,45 @@ const clean = w => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const isNew = (s, w) => (s.neu || []).some(n => clean(n.form) === clean(w));
 const hasTest = s => (s.neu || []).length > 3 && (s.mc || []).length > 0;
 const lookUp = (s, w) => (s.w && typeof s.w[w] === 'string' && { en: s.w[w], base: '' }) || (Object.hasOwn(DICT, w) ? DICT[w] : null);
-function word(s, raw, x) {
-  const w = clean(raw), d = lookUp(s, w), shown = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-  if (d) { const l = st.words[s.id] = st.words[s.id] || []; if (!l.includes(w)) { l.push(w); save(); } }
-  open(h('div', {}, h('h2', { lang: 'de' }, d && /^(der|die|das) \p{Lu}/u.test(d.base) ? d.base : shown),
-    h('p.mean', {}, d ? d.en : /^\p{Lu}/u.test(shown) ? 'A name, or a word not in the list yet' : 'Not in the list yet'),
-    d && d.base && clean(d.base) !== w && !/^(der|die|das) \p{Lu}/u.test(d.base) && h('p.en', {}, 'From: ', h('span', { lang: 'de' }, d.base)),
-    h('.ctx', {}, h('p', { lang: 'de' }, x.de), h('p.en', {}, x.en)),
-    h('.row', {}, h('button.btn', { onclick: () => say(x.de) }, 'Satz hören'), h('button.btn.alt', { onclick: () => say(shown) }, 'Wort hören'), h('button.btn.alt', { onclick: () => sheet.close() }, 'Zu'))));
+/** German text whose words show their English meaning when tapped. `x` is the sentence they're in ({de, en}). */
+const tappable = (text, s, x, before) => text.split(' ').flatMap((w, k) => [k ? ' ' : '',
+  /\p{L}/u.test(w) ? h('span.w' + (s && isNew(s, w) ? '.new' : ''), { onclick: e => { e.stopPropagation(); if (before) before(); word(e.currentTarget, s, w, x); } }, w) : w]);
+
+let bubble = null;
+const closeBubble = () => { if (bubble) { bubble.for.classList.remove('sel'); bubble.remove(); bubble = null; } };
+addEventListener('pointerdown', e => { if (bubble && !bubble.contains(e.target)) closeBubble(); }, true);
+addEventListener('scroll', closeBubble, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeBubble(); });
+
+/** The small English bubble above a tapped word. Words that aren't in the list are looked up live, once. */
+function word(el, s, raw, x) {
+  closeBubble();
+  const w = clean(raw), shown = raw.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), noun = b => /^(der|die|das) \p{Lu}/u.test(b);
+  const de = h('b', { lang: 'de' }), mean = h('span.mean', { role: 'status' });
+  const b = bubble = h('.tipbox', {}, h('div', {}, de, mean), h('button', { svg: SPEAKER, 'aria-label': 'Hear the word', onclick: () => say(shown) }));
+  b.for = el; el.classList.add('sel');
+  const fill = d => { de.textContent = d.base && (noun(d.base) || clean(d.base) !== w) ? (noun(d.base) && d.base.slice(4) === shown ? d.base : `${shown} (${d.base})`) : shown; mean.textContent = d.en; place(); };
+  const place = () => {
+    if (!b.isConnected) return;
+    const r = el.getClientRects()[0], n = b.getBoundingClientRect();
+    b.style.left = Math.max(10, Math.min(innerWidth - n.width - 10, r.left + r.width / 2 - n.width / 2)) + 'px';
+    b.style.top = (r.top - n.height - 10 > 60 ? r.top - n.height - 10 : r.bottom + 10) + 'px';
+  };
+  document.body.append(b);
+  const d = (s && lookUp(s, w)) || (Object.hasOwn(DICT, w) && DICT[w]) || st.dict[w];
+  if (d) {
+    if (s) { const l = st.words[s.id] = st.words[s.id] || []; if (lookUp(s, w) && !l.includes(w)) { l.push(w); save(); } }
+    return fill(d);
+  }
+  if (NAMES.has(w)) return fill({ en: 'a name' });
+  if (!live()) return fill({ en: x && x.en ? `In the sentence: ${x.en}` : 'not in the word list yet' });
+  fill({ en: '…' });
+  ask([{ role: 'user', content: `What does the German word "${shown}" mean in this sentence? "${x ? x.de : shown}"\nAnswer ONLY with JSON: {"en":"English meaning, at most 5 words","base":"dictionary form; nouns with der/die/das"}` }])
+    .then(o => { const d = { en: String(o.en), base: String(o.base || '') }; st.dict[w] = d; save(); if (b.isConnected) fill(d); })
+    .catch(() => { if (b.isConnected) fill({ en: x && x.en ? `In the sentence: ${x.en}` : 'not found' }); });
 }
+const NAMES = new Set('anna bruno paul rosa mia tim lisa jonas emma leila hanna ruth fritz hamburg freiburg tannbach'.split(' '));
+const SPEAKER = ico('M4 9h4l6-5v16l-6-5H4zM16 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z');
 
 // ---------- the test: understanding, then new words ----------
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -291,8 +321,9 @@ function quiz(title, back, qs, onEnd, s) {
       Buddy.set(right ? 'happy' : 'sad'); next.focus({ preventScroll: true }); feedback.scrollIntoView({ block: 'nearest' });
     } }, o));
     const card = h('.ask', {}, q.kind && h('p.kind', { lang: 'de' }, q.kind),
-      q.listen ? h('button.play', { svg: ico('M4 9h4l6-5v16l-6-5H4zM16 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z'), 'aria-label': 'Listen again', onclick: () => say(q.say) })
-        : h('button.line' + (q.big ? '.big' : ''), { lang: q.lang === 'de' && q.big ? 'en' : 'de', onclick: () => q.say && say(q.say) }, q.de),
+      q.listen ? h('button.play', { svg: SPEAKER, 'aria-label': 'Listen again', onclick: () => say(q.say) })
+        : h('p.line' + (q.big ? '.big' : ''), { lang: q.lang === 'de' && q.big ? 'en' : 'de' }, q.big ? q.de : tappable(q.de, (q.w && q.w.s) || s, { de: q.de, en: q.en }),
+          q.say && h('button.hear', { svg: SPEAKER, 'aria-label': 'Listen again', onclick: () => say(q.say) })),
       q.en && h('p.en', {}, q.en));
     show(bar(title, back, enBtn('button')), h('.wrap.quiz', {}, h('.prog', { role: 'img', 'aria-label': `Question ${i + 1} of ${qs.length}` }, h('i', { style: `width:${100 * i / qs.length}%` })),
       !first && h('p.kind', { lang: 'de' }, 'Noch einmal:'), h('.pair', {}, f, card), h('.opts', {}, opts), feedback));
@@ -358,7 +389,11 @@ function talk(s) {
   const chat = [];
   const box = h('.wrap', { role: 'log' }), log = h('.log', {}, box);
   const add = el => { box.append(el); log.scrollTop = log.scrollHeight; return el; };
-  const fritz = (de, en, cls = '') => add(h('button.msg' + cls, { onclick: e => { e.currentTarget.classList.toggle('open'); say(de); } }, h('span', { lang: 'de' }, de), en && h('p.en', { lang: 'en' }, en)));
+  const fritz = (de, en, cls = '') => {
+    const m = h('div.msg' + cls, {}, h('span', { lang: 'de' }, en ? tappable(de, s, { de, en }) : de), en && h('p.en', { lang: 'en' }, en),
+      en && h('.acts', {}, h('button', { svg: SPEAKER, 'aria-label': 'Hear it again', onclick: () => say(de) }), h('button', { onclick: () => m.classList.toggle('open') }, 'English')));
+    return add(m);
+  };
   const note = t => add(h('p.note', {}, t));
   const line = ([de, en]) => { fritz(de, en); return de; };
   const pick = l => l[picks++ % l.length];
@@ -461,7 +496,7 @@ function talk(s) {
   }
 
   chips();
-  show(h('.talk', {}, h('div', {}, bar('Reden wir!', s.id, enBtn('button')), h('.stage', {}, h('.wrap', {}, fox(), h('p', {}, offline ? 'Answer Fritz in German, or ask him one of the questions below.' : 'Live: answer Fritz, or ask him anything about the story.')))),
+  show(h('.talk', {}, h('div', {}, bar('Reden wir!', s.id, enBtn('button')), h('.stage', {}, h('.wrap', {}, fox(), h('p', {}, offline ? 'Answer Fritz in German, or ask him a question. Tap any word for its meaning.' : 'Live: answer Fritz, or ask him anything. Tap any word for its meaning.')))),
     log, h('.say', {}, h('.wrap', {}, row, form))));
   const hi = line(LINES.start), q = question();
   if (!offline) chat.push({ role: 'assistant', content: JSON.stringify({ reply: `${hi} ${q}`, reply_en: '', fixed: '', fixed_en: '', done: false }) });
