@@ -16,6 +16,7 @@ Fritz the fox reads a short story aloud in German. Then you talk about it togeth
 | `js/scenes.js` | the pictures |
 | `js/stories-app.js`, `css/stories.css`, `index.html` | the app |
 | `audio-stories/` | recordings, made by `tools/make_story_audio.py` (Piper's free "Thorsten" voice) |
+| `tools/make_story_audio_eleven.py`, `tools/story_lines.json` | the same recordings in an ElevenLabs voice (needs your own key and about 8,000 credits) |
 | `tools/make_claude_page.py`, `js/packs.js` | the copy that runs inside Claude |
 
 After a change, raise the `?v=` numbers in `index.html` and `CACHE` in `sw.js`.
