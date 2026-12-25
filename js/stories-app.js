@@ -34,7 +34,7 @@ const st = { done: {}, words: {}, test: {}, box: {}, dict: {}, own: [], slow: fa
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* private mode */ } };
 const all = () => [...STORIES, ...st.own];
-const LEVELS = { A1: ['Erste Geschichten', 'Short sentences, the present tense'], A2: ['Es war einmal gestern', 'Stories in the spoken past tense'], B1: ['Lange Abende', 'Longer sentences and the written past tense'] };
+const LEVELS = { A0: ['Ganz am Anfang', 'Tiny stories with three to six words a sentence. They get a little harder one by one'], A1: ['Erste Geschichten', 'Short sentences, the present tense'], A2: ['Es war einmal gestern', 'Stories in the spoken past tense'], B1: ['Lange Abende', 'Longer sentences and the written past tense'] };
 
 // ---------- voice ----------
 let tts = null, sample = null;
@@ -106,7 +106,7 @@ const WHY = {
   not_granted: 'The live conversation is off. Fritz goes on with his own questions.',
 };
 const why = e => WHY[e && e.code] || "The live conversation didn't answer. Fritz goes on with his own questions.";
-const HOW = { A1: 'Use only very common words, the present tense and main clauses of at most 9 words.', A2: 'Use common words and short sentences of at most 13 words; the Perfekt is fine.', B1: 'Use clear everyday German; subordinate clauses are fine, at most 18 words a sentence.' };
+const HOW = { A0: 'The learner is an absolute beginner. Use only the most basic 300 words, the present tense and main clauses of 3 to 6 words. Repeat words often.', A1: 'Use only very common words, the present tense and main clauses of at most 9 words.', A2: 'Use common words and short sentences of at most 13 words; the Perfekt is fine.', B1: 'Use clear everyday German; subordinate clauses are fine, at most 18 words a sentence.' };
 const brief = s => `You are Fritz, a warm, funny cartoon fox who tells German stories to an adult learner at CEFR level ${s.level}. You have just told the story below, and now you talk about it together.
 ${HOW[s.level]}
 - One or two short sentences per reply, then exactly ONE question, so the learner keeps talking. React to what they said first.
@@ -134,6 +134,7 @@ const fox = () => { const f = h('.fox-box'); Buddy.set('idle'); Buddy.mount(f); 
 function home() {
   const next = STORIES.find(s => !st.done[s.id]) || STORIES[Math.floor(Math.random() * STORIES.length)];
   const book = s => h('button.book', { onclick: () => go(s.id) }, h('.pic', { svg: SCENES(s.id) }), h('.txt', {}, h('h3', { lang: 'de' }, s.title), h('p.en', {}, s.en), (st.done[s.id] || st.test[s.id]) && h('p.marks', {}, st.done[s.id] && h('span.stars', { 'aria-label': `${st.done[s.id]} of 3 stars` }, stars(st.done[s.id])), st.test[s.id] && h('span', {}, `Test ${st.test[s.id]} %`))));
+  const shelf = (id, de, en, list) => h('section.lvl', { id: 's-' + id }, h('h2', { lang: 'de' }, de), h('p', {}, `${en}. ${list.filter(s => st.done[s.id] || st.test[s.id]).length} of ${list.length} done.`), h('.grid', {}, list.map(book)));
   show(bar('Fritz erzählt', null),
     h('section.hero', {}, h('.wrap', {},
       h('.hello', {}, fox(), h('h1', { lang: 'de' }, 'Hör zu. Dann reden wir.')),
@@ -142,7 +143,9 @@ function home() {
     h('.wrap', {},
       due().length > 0 && h('section.due', {}, h('div', {}, h('h2', { lang: 'de' }, 'Wörter üben'), h('p', {}, `${due().length} ${due().length === 1 ? 'word is' : 'words are'} ready to practise`)), h('button.btn', { onclick: () => go('woerter') }, 'Los!')),
       st.own.length > 0 && h('section.lvl', {}, h('h2', {}, 'Deine Geschichten'), h('p', {}, 'Made for you'), h('.grid', {}, st.own.map(book))),
-      ...Object.entries(LEVELS).map(([l, [de, en]]) => h('section.lvl', {}, h('h2', { lang: 'de' }, `${l} · ${de}`), h('p', {}, en), h('.grid', {}, STORIES.filter(s => s.level === l).map(book)))),
+      h('nav.jump', { 'aria-label': 'Jump to' }, ['Gespräche', ...Object.keys(LEVELS)].map(l => h('button.tgl', { onclick: () => $('#s-' + l.slice(0, 2)).scrollIntoView({ behavior: 'smooth' }) }, l))),
+      shelf('Ge', 'Gespräche', "Everyday conversations for beginners, in Lena's voice", STORIES.filter(s => s.talk)),
+      ...Object.entries(LEVELS).map(([l, [de, en]]) => shelf(l, `${l} · ${de}`, en, STORIES.filter(s => s.level === l && !s.talk))),
       maker(),
       !inClaude && h('footer', {}, 'The earlier lesson apps are still here: ', h('a', { href: 'lena/' }, 'Lena'), ' · ', h('a', { href: 'fritz/' }, 'Fritz'), ' · ', h('a', { href: '3d/' }, 'Fritz 3D'))));
 }
@@ -159,7 +162,7 @@ function maker() {
       btn.disabled = true; note.textContent = 'Fritz is thinking of a story…';
       try {
         const o = await ask([{ role: 'user', content: `Write an original, charming short story in German for an adult learner at CEFR level ${lvl.value}. It must have a small surprise at the end. Topic: ${topic.value.trim() || 'your choice, from everyday life'}.
-${HOW[lvl.value]} Correct, natural German. 11 to 14 sentences.
+${HOW[lvl.value]} Correct, natural German. ${lvl.value === 'A0' ? '8 to 10' : '11 to 14'} sentences.
 Answer ONLY with JSON: {"title":"German title, at most 5 words","en":"English title","sentences":[["German sentence","English"]],"questions":[["German question about the story","English","right answer words in lower case separated by /, any one is enough","model answer in German","its English",number of the sentence with the answer]],"words":{"every noun, verb and adjective exactly as it appears in the story, lower case":"short English meaning"}}
 Give 5 questions; the last one is a personal question to the learner with * as its right answer words and 0 as its number.
 Add to the same JSON: "new":[["one word exactly as in the story","its dictionary form, nouns with der/die/das","English"]] with the 8 most useful new words, "choose":[["German question","right answer","wrong answer","wrong answer","English of the question"]] with 3 questions, and "truefalse":[["German statement about the story",true or false,"English"]] with 2 statements.` }]);
@@ -257,7 +260,7 @@ function word(el, s, raw, x) {
     .then(o => { const d = { en: String(o.en), base: String(o.base || '') }; st.dict[w] = d; save(); if (b.isConnected) fill(d); })
     .catch(() => { if (b.isConnected) fill({ en: x && x.en ? `In the sentence: ${x.en}` : 'not found' }); });
 }
-const NAMES = new Set('anna bruno paul rosa mia tim lisa jonas emma leila hanna ruth fritz hamburg freiburg tannbach'.split(' '));
+const NAMES = new Set('anna bruno paul rosa mia tim lisa jonas emma leila hanna ruth fritz hamburg freiburg tannbach m sam hilde max thomas lukas maria peter lina mimi ben nina weber tom leo mila ella daniel sara karl braun paula jan eva felix lang moritz samira fischer roth amir berlin england kanada münchen köln seoul klein'.split(' '));
 const SPEAKER = ico('M4 9h4l6-5v16l-6-5H4zM16 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z');
 
 // ---------- the test: understanding, then new words ----------
@@ -484,7 +487,7 @@ function talk(s) {
   form.append(...[Speech.canListen && mic, input, h('button.send', { svg: I.send, 'aria-label': 'Send' })].filter(Boolean));
 
   function finish() {
-    const n = offline ? (good >= 4 ? 3 : good >= 2 ? 2 : 1) : Math.min(3, Math.max(1, Math.ceil(turns / 2)));
+    const n = offline ? (good >= s.q.length - 1 ? 3 : good >= 2 ? 2 : 1) : Math.min(3, Math.max(1, Math.ceil(turns / 2)));
     st.done[s.id] = Math.max(n, st.done[s.id] || 0); save();
     const words = (st.words[s.id] || []).map(w => [w, lookUp(s, w)]).filter(x => x[1]);
     const i = STORIES.indexOf(s), nx = STORIES[i + 1] || STORIES[0];

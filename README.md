@@ -4,9 +4,9 @@
 
 Fritz the fox reads a short story aloud in German. Then you talk about it together.
 
-- **Listen:** ten illustrated stories (A1, A2, B1). Each word lights up as he says it, and new words are bold. *Langsam* slows Fritz down, *English* shows translations, and tapping any word (in the talk and the test too) shows its meaning in English.
-- **Test:** *Fragen & Wörter* shows eight new words, then asks five questions about the story and one about each word. Words come back for practice after 1, 3, 7, 16 and 35 days.
-- **Talk:** Fritz asks five questions about each story. Answer by voice or typing. You can also ask him questions, such as *Wie heißt der Hund?* or *Was bedeutet Sahne?*
+- **Listen:** 48 illustrated stories: 16 everyday conversations, 16 tiny A0 stories, ten at A1, three at A2 and three at B1. Each word lights up as he says it, and new words are bold. *Langsam* slows Fritz down, *English* shows translations, and tapping any word (in the talk and the test too) shows its meaning in English.
+- **Test:** *Fragen & Wörter* shows the new words, then asks a few questions about the story and one about each word. Words come back for practice after 1, 3, 7, 16 and 35 days.
+- **Talk:** Fritz asks a few questions about each story. Answer by voice or typing. You can also ask him questions, such as *Wie heißt der Hund?* or *Was bedeutet Sahne?*
 - **Live conversation (optional):** with your own Anthropic API key in Settings, Fritz answers anything, corrects your sentences and writes new stories on your topics. The key is kept in your browser only; never put one in a file here.
 
 | File | What it is |
@@ -15,8 +15,8 @@ Fritz the fox reads a short story aloud in German. Then you talk about it togeth
 | `js/dict.js` | the meaning of each word |
 | `js/scenes.js` | the pictures |
 | `js/stories-app.js`, `css/stories.css`, `index.html` | the app |
-| `audio-stories/` | recordings, made by `tools/make_story_audio.py` (Piper's free "Thorsten" voice) |
-| `tools/make_story_audio_eleven.py`, `tools/story_lines.json` | the same recordings in an ElevenLabs voice (needs your own key and about 8,000 credits) |
+| `audio-stories/` | recordings, made by `tools/make_story_audio.py`: lines Lena already has (ElevenLabs' "Sarah") are reused, the rest is Supertonic 3, a free lady voice |
+| `tools/make_story_audio_eleven.py`, `tools/story_lines.json` | the same recordings in an ElevenLabs voice for the lines Lena doesn't have (needs your own key; `--check` says how many credits) |
 | `tools/make_claude_page.py`, `js/packs.js` | the copy that runs inside Claude |
 
 After a change, raise the `?v=` numbers in `index.html` and `CACHE` in `sw.js`.

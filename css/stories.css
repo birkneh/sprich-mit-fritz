@@ -133,3 +133,5 @@ dialog > div, dialog form { display: grid; gap: 12px; } dialog h2 { font-size: 3
 .tipbox button, .hear, .acts button { border: 0; background: none; color: inherit; min-width: 44px; min-height: 44px; border-radius: 10px; flex: none; } .tipbox svg, .hear svg { width: 24px; height: 24px; margin: auto; }
 .w.sel { background: var(--btn); color: var(--on-btn); box-shadow: 0 0 0 3px var(--btn); }
 .hear { vertical-align: middle; } .acts { display: flex; gap: 4px; margin: 2px 0 -8px -12px; color: var(--soft); } .acts button { font-size: 14px; } .acts svg { width: 20px; height: 20px; margin: auto; }
+
+.jump { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 22px calc(var(--g) * -1) -10px; padding-inline: var(--g); } .jump .tgl { flex: none; } .lvl { scroll-margin-top: calc(50px + env(safe-area-inset-top, 0px)); }

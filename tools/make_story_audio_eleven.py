@@ -1,4 +1,4 @@
-"""Give Fritz an ElevenLabs voice: records every line of the stories, with the exact time of each word.
+"""Give Fritz an ElevenLabs voice: records every line that Lena's recordings don't have, with the time of each word.
 
     export ELEVENLABS_API_KEY=...        (in the terminal only; never put the key in a file here)
     python3 tools/make_story_audio_eleven.py --check                 what it needs and what you have left
@@ -14,7 +14,7 @@ OUT = os.path.join(APP, 'audio-stories')
 API = os.environ.get('ELEVENLABS_URL', 'https://api.elevenlabs.io/v1/')
 KEY = os.environ.get('ELEVENLABS_API_KEY') or sys.exit('First: export ELEVENLABS_API_KEY=...')
 MODEL = 'eleven_turbo_v2_5'  # half a credit per character
-SPEED = {'A1': 0.85, 'A2': 0.92, 'B1': 0.98}
+SPEED = {'A0': 0.8, 'A1': 0.85, 'A2': 0.92, 'B1': 0.98}
 LINES = json.load(open(os.path.join(APP, 'tools', 'story_lines.json'), encoding='utf-8'))  # [hash, text, level]
 
 def call(path, body=None):
@@ -57,14 +57,13 @@ for i, (h, text, level) in enumerate(LINES):
         json.dump(word_times(text, r['alignment']) if r.get('alignment') else None, open(tim, 'w'))
     if (i + 1) % 50 == 0: print(i + 1, 'of', len(LINES), flush=True)
 
-times = {}
-for f in os.listdir(OUT):
-    if f.endswith('.mp3'): os.remove(os.path.join(OUT, f))
+TIMES = os.path.join(OUT, 'times.js')
+times = json.loads(open(TIMES, encoding='utf-8').read().split('=', 1)[1].rstrip(';\n '))  # Lena's lines keep theirs
 for h, _, _ in LINES:
     shutil.copy(os.path.join(WORK, h + '.mp3'), OUT)
     t = json.load(open(os.path.join(WORK, h + '.json')))
     if t: times[h] = t
-open(os.path.join(OUT, 'times.js'), 'w').write('const TIMES = ' + json.dumps(times, separators=(',', ':')) + ';\n')
+open(TIMES, 'w').write('const TIMES = ' + json.dumps(times, separators=(',', ':')) + ';\n')
 v = str(int(time.time()))  # new links, so phones fetch the new voice
 page = os.path.join(APP, 'index.html'); s = open(page, encoding='utf-8').read()
 s = re.sub(r"window\.FRITZ_EXT = '[^']*'", f"window.FRITZ_EXT = 'mp3?v={v}'", s)

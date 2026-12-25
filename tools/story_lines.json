@@ -1,461 +1,6557 @@
 [
-["9fffc4e6", "Der Hund im Café", "A1"],
-["c31665b1", "Anna geht in ein Café.", "A1"],
-["0c078312", "Sie bestellt einen Kaffee und ein Stück Kuchen.", "A1"],
-["b6b211a9", "Unter dem Tisch sitzt ein kleiner Hund.", "A1"],
-["9d1e1d30", "Der Hund ist allein.", "A1"],
-["a4f35bf5", "„Wem gehört der Hund?“, fragt Anna.", "A1"],
-["f6f1f5a6", "„Das weiß ich nicht“, sagt der Kellner.", "A1"],
-["ccceac06", "Anna steht auf und holt eine Zeitung.", "A1"],
-["33a764c4", "Dann kommt sie zurück.", "A1"],
-["889ec9e7", "Der Teller ist leer!", "A1"],
-["175d4771", "Der Hund schläft, und seine Nase ist weiß von Sahne.", "A1"],
-["c92a92de", "Da kommt ein alter Mann in das Café.", "A1"],
-["ecda6715", "„Da bist du ja, Bruno!“, ruft er.", "A1"],
-["ec19f2ff", "Er sieht den Teller und lacht.", "A1"],
-["89ebb1e1", "Dann kauft er Anna ein neues Stück Kuchen.", "A1"],
-["f70585a3", "Was bestellt Anna im Café?", "A1"],
-["a3fe1650", "Wo sitzt der Hund?", "A1"],
-["f7ff13fa", "Der Hund sitzt unter dem Tisch.", "A1"],
-["0062fcf1", "Warum ist der Teller leer?", "A1"],
-["548abeef", "Der Hund hat den Kuchen gefressen.", "A1"],
-["45ec7391", "Was kauft der alte Mann?", "A1"],
-["e40994b0", "Er kauft ein neues Stück Kuchen für Anna.", "A1"],
-["140dc24f", "Magst du Hunde?", "A1"],
-["204bf3cf", "Ja, ich mag Hunde sehr.", "A1"],
-["9bfdfec5", "bestellen", "A1"],
-["94a165c0", "der Kuchen", "A1"],
-["fb977f80", "allein", "A1"],
-["87c8ce49", "der Kellner", "A1"],
-["ad0b5f1d", "die Zeitung", "A1"],
-["aa94c448", "der Teller", "A1"],
-["2a51cdfd", "leer", "A1"],
-["0e82de58", "die Sahne", "A1"],
-["ad1aafe2", "Was macht der Hund am Ende?", "A1"],
-["6150d83c", "Was holt Anna?", "A1"],
-["a6c4d352", "Wer lacht?", "A1"],
-["42ee7e8b", "Der Kellner kennt den Hund.", "A1"],
-["b136c91f", "Die Nase von Bruno ist weiß.", "A1"],
-["3081f3c4", "Wie heißt der Hund?", "A1"],
-["d754852f", "Der Hund heißt Bruno. Er ist klein und sehr hungrig.", "A1"],
-["9eaf57d2", "Ist Anna böse?", "A1"],
-["27dc784a", "Nein, Anna ist nicht böse. Sie findet Bruno süß.", "A1"],
-["dfa56d37", "Wer ist der alte Mann?", "A1"],
-["eaf2ca3f", "Der alte Mann ist der Besitzer von Bruno. Er sucht seinen Hund.", "A1"],
-["483484b6", "Warum holt Anna eine Zeitung?", "A1"],
-["c9b8251d", "Sie möchte im Café etwas lesen.", "A1"],
-["b817b9cf", "Der falsche Koffer", "A1"],
-["96ca677e", "Paul ist am Flughafen in Hamburg.", "A1"],
-["d1843d26", "Er nimmt seinen schwarzen Koffer und fährt nach Hause.", "A1"],
-["14436550", "Zu Hause öffnet er den Koffer.", "A1"],
-["7743faa5", "Aber was ist das?", "A1"],
-["c0e9e58d", "In dem Koffer sind zwanzig kleine Teddybären!", "A1"],
-["89158cf6", "Paul findet auch eine Telefonnummer.", "A1"],
-["397fbf18", "Er ruft an, und eine Frau antwortet.", "A1"],
-["c3ff33f5", "„Mein Name ist Rosa“, sagt sie. „Ich habe Ihren Koffer.“", "A1"],
-["32e4047a", "„Und ich habe Ihre Bären“, sagt Paul.", "A1"],
-["e2ca8b11", "Am Abend treffen sie sich am Bahnhof.", "A1"],
-["94911581", "Rosa ist Ärztin und arbeitet mit Kindern.", "A1"],
-["a68c1911", "Jedes Kind bekommt einen Bären.", "A1"],
-["497305d4", "Paul gibt ihr den Koffer.", "A1"],
-["cdd11c10", "Rosa gibt ihm seinen Koffer und einen kleinen Bären.", "A1"],
-["1072facd", "Wo ist Paul am Anfang?", "A1"],
-["8cf6a5d9", "Was ist in dem Koffer?", "A1"],
-["b1e9cdf0", "In dem Koffer sind zwanzig kleine Teddybären.", "A1"],
-["0cc9751d", "Was ist Rosa von Beruf?", "A1"],
-["8a2b2c31", "Rosa ist Ärztin.", "A1"],
-["47ea250b", "Wo treffen sich Paul und Rosa?", "A1"],
-["f08d5ebd", "Sie treffen sich am Bahnhof.", "A1"],
-["39a66043", "Was ist in deinem Koffer, wenn du reist?", "A1"],
-["3e781c5a", "In meinem Koffer sind Kleidung, Schuhe und ein Buch.", "A1"],
-["d2ed1102", "der Flughafen", "A1"],
-["b5e15d71", "der Koffer", "A1"],
-["1fe73492", "öffnen", "A1"],
-["01a4cf79", "finden", "A1"],
-["c294e9be", "die Telefonnummer", "A1"],
-["4f13bde1", "antworten", "A1"],
-["f21f064c", "der Bahnhof", "A1"],
-["534501f8", "die Ärztin", "A1"],
-["7ef0d9cf", "Was ist in dem Koffer von Rosa?", "A1"],
-["7f15c164", "Mit wem arbeitet Rosa?", "A1"],
-["6bfe05e8", "Was bekommt Paul am Ende?", "A1"],
-["9ca06a0a", "Paul öffnet den Koffer am Flughafen.", "A1"],
-["1398b60e", "Rosa hat den Koffer von Paul.", "A1"],
-["9ce07299", "Für wen sind die Bären?", "A1"],
-["03b7c9ba", "Die Bären sind für die kranken Kinder im Krankenhaus.", "A1"],
-["4c798b7b", "Welche Farbe hat der Koffer?", "A1"],
-["d62f95f2", "Der Koffer ist schwarz. Viele Koffer sind schwarz!", "A1"],
-["7c37b854", "Wie findet Paul Rosa?", "A1"],
-["dac343b2", "Im Koffer ist eine Telefonnummer. Paul ruft einfach an.", "A1"],
-["d424e973", "Warum bekommt Paul einen Bären?", "A1"],
-["3a5a472e", "Rosa möchte Danke sagen.", "A1"],
-["088a02bb", "Allein im Büro", "A1"],
-["b5662b9c", "Es ist acht Uhr, und Mia schläft noch.", "A1"],
-["4c33ffe6", "Plötzlich sieht sie die Uhr.", "A1"],
-["eb93925d", "„Oh nein! Ich komme zu spät zur Arbeit!“", "A1"],
-["2fe23dfc", "Sie trinkt keinen Kaffee und isst kein Brot.", "A1"],
-["5fe96d44", "Mia läuft schnell zum Bus.", "A1"],
-["72750b88", "Die Straße ist sehr ruhig.", "A1"],
-["2d65a5de", "Im Bus sitzt nur ein Mann mit einer Angel.", "A1"],
-["e0ec6000", "Mia findet das komisch.", "A1"],
-["f69548cf", "Das Büro ist dunkel, und die Tür ist zu.", "A1"],
-["ed4087af", "Mia ruft ihre Kollegin an.", "A1"],
-["e6d4fa1d", "„Wo seid ihr alle?“, fragt sie.", "A1"],
-["cc713500", "„Im Bett“, sagt die Kollegin. „Heute ist Sonntag!“", "A1"],
-["4a73eac8", "Mia lacht, kauft frische Brötchen und geht wieder nach Hause.", "A1"],
-["4269c3fb", "Wie spät ist es am Anfang?", "A1"],
-["97d47dc4", "Es ist acht Uhr.", "A1"],
-["0a4a5420", "Was trinkt Mia am Morgen?", "A1"],
-["ebda046f", "Sie trinkt nichts. Sie hat keine Zeit.", "A1"],
-["941b0a82", "Wen sieht Mia im Bus?", "A1"],
-["bcb9f4f0", "Sie sieht einen Mann mit einer Angel.", "A1"],
-["89112d1a", "Warum ist das Büro zu?", "A1"],
-["3a6ac537", "Das Büro ist zu, weil heute Sonntag ist.", "A1"],
-["659a710a", "Was machst du am Sonntag?", "A1"],
-["6a9c88b8", "Am Sonntag schlafe ich lange und frühstücke mit meiner Familie.", "A1"],
-["3b50f4df", "plötzlich", "A1"],
-["0fb75c86", "spät", "A1"],
-["d7cf5ee8", "die Arbeit", "A1"],
-["2aba0240", "schnell", "A1"],
-["325eee8d", "die Straße", "A1"],
-["dc8cef0c", "ruhig", "A1"],
-["a6bd209c", "dunkel", "A1"],
-["0a2c0bee", "die Kollegin", "A1"],
-["3e0f90f0", "Wie fährt Mia zur Arbeit?", "A1"],
-["e04f3b3b", "Wo ist die Kollegin?", "A1"],
-["b28fb74b", "Was kauft Mia?", "A1"],
-["7a35044f", "Der Bus ist sehr voll.", "A1"],
-["08f5d6b3", "Die Tür vom Büro ist zu.", "A1"],
-["470d9b94", "Wohin fährt der Mann im Bus?", "A1"],
-["5df4369f", "Er fährt zum See. Am Sonntag angelt er gern.", "A1"],
-["bba4b68b", "Ist die Kollegin böse?", "A1"],
-["88cca3c5", "Nein, sie ist nur sehr müde. Dann schläft sie weiter.", "A1"],
-["a5f1a08c", "Mia kauft frische Brötchen für das Frühstück.", "A1"],
-["8ec5f8cb", "Wann muss Mia arbeiten?", "A1"],
-["51b3bf19", "Sie arbeitet von Montag bis Freitag.", "A1"],
-["c8927596", "Omas Suppe", "A1"],
-["0322b25e", "Tim hat heute drei Gäste.", "A1"],
-["91b03378", "Er kocht die Suppe von seiner Oma.", "A1"],
-["48bdfbb8", "Er braucht Kartoffeln, Karotten, Zwiebeln und Salz.", "A1"],
-["ae172002", "Tim ist nervös und kocht sehr schnell.", "A1"],
-["84da6170", "Um sieben Uhr kommen die Gäste.", "A1"],
-["aebbafaf", "Alle sitzen am Tisch und haben Hunger.", "A1"],
-["3d04d7b9", "Lisa isst einen Löffel Suppe und sagt nichts.", "A1"],
-["fbe724b5", "Jonas trinkt schnell ein Glas Wasser.", "A1"],
-["16b2d848", "Dann isst Tim auch einen Löffel.", "A1"],
-["23676715", "Die Suppe ist süß!", "A1"],
-["b32831cf", "„Das war kein Salz“, sagt er. „Das war Zucker!“", "A1"],
-["168a531f", "Alle lachen und bestellen Pizza.", "A1"],
-["40045f14", "Später ruft Tim seine Oma an.", "A1"],
-["98dde59d", "Sie sagt: „Das habe ich auch schon gemacht!“", "A1"],
-["22c67f08", "Was kocht Tim?", "A1"],
-["8572987b", "Tim kocht die Suppe von seiner Oma.", "A1"],
-["7740f396", "Wann kommen die Gäste?", "A1"],
-["8bd99a30", "Die Gäste kommen um sieben Uhr.", "A1"],
-["e479ea68", "Was ist das Problem mit der Suppe?", "A1"],
-["e1ef551d", "Die Suppe ist süß. Tim hat Zucker genommen.", "A1"],
-["b0bcbcaa", "Was essen sie am Ende?", "A1"],
-["94b4c420", "Am Ende essen sie Pizza.", "A1"],
-["66623896", "Was kochst du gern?", "A1"],
-["06b5c765", "Ich koche gern Reis mit Gemüse.", "A1"],
-["d64720eb", "der Gast", "A1"],
-["d74a9ff7", "kochen", "A1"],
-["0b4b4b13", "brauchen", "A1"],
-["d024fb7b", "die Kartoffel", "A1"],
-["adceefb5", "die Zwiebel", "A1"],
-["09cfeafb", "der Löffel", "A1"],
-["2e22d05f", "süß", "A1"],
-["bf577e5c", "der Zucker", "A1"],
-["87795c0c", "Wie viele Gäste hat Tim?", "A1"],
-["5a17a4c8", "Was trinkt Jonas?", "A1"],
-["8db1c896", "Wen ruft Tim später an?", "A1"],
-["5fee433b", "Tim nimmt Zucker, kein Salz.", "A1"],
-["d294a68a", "Lisa sagt: „Die Suppe ist gut.“", "A1"],
-["849662a9", "Was sagt die Oma?", "A1"],
-["1786764f", "Oma lacht. Sie hat auch schon Zucker in die Suppe getan.", "A1"],
-["173fdf06", "Warum ist Tim nervös?", "A1"],
-["35ae9dcf", "Er kocht zum ersten Mal für seine Freunde.", "A1"],
-["9a604f0e", "Was ist in der Suppe?", "A1"],
-["4d97c29e", "In der Suppe sind Kartoffeln, Karotten, Zwiebeln und leider viel Zucker.", "A1"],
-["3b984e4b", "Schmeckt die Suppe gut?", "A1"],
-["bd559c5c", "Nein, sie schmeckt schrecklich!", "A1"],
-["33ff4e59", "Der Schlüssel im Schnee", "A2"],
-["b455131e", "Gestern hat es den ganzen Tag geschneit.", "A2"],
-["4ee3ed7e", "Am Abend ist Herr Klein nach Hause gekommen.", "A2"],
-["1b2cbafd", "Vor der Tür hat er seinen Schlüssel gesucht.", "A2"],
-["44e2ccb5", "Aber die Tasche war leer, denn der Schlüssel lag irgendwo im Schnee.", "A2"],
-["920b62a2", "Es war kalt und schon dunkel.", "A2"],
-["c731719a", "Da ist das Mädchen von nebenan aus dem Haus gekommen.", "A2"],
-["faa48f75", "„Was machen Sie da?“, hat sie gefragt.", "A2"],
-["e3292c20", "Er hat ihr alles erzählt.", "A2"],
-["2d526107", "Das Mädchen hat ihren Schlitten und eine Lampe geholt.", "A2"],
-["e2550d2e", "Zusammen haben sie eine Stunde lang gesucht, aber nichts gefunden.", "A2"],
-["d810838d", "Dann haben sie einen Schneemann gebaut, weil ihnen so kalt war.", "A2"],
-["0c726e3b", "Plötzlich hat etwas im Bauch von dem Schneemann geglänzt.", "A2"],
-["576f7ab8", "Es war der Schlüssel!", "A2"],
-["0a0bc2dc", "Herr Klein hat dem Mädchen einen heißen Kakao gekocht.", "A2"],
-["340241b4", "Wie war das Wetter gestern?", "A2"],
-["64e41f26", "Es hat den ganzen Tag geschneit.", "A2"],
-["0f004659", "Was hat Herr Klein verloren?", "A2"],
-["c54acc45", "Er hat seinen Schlüssel verloren.", "A2"],
-["3312d395", "Wer hat ihm geholfen?", "A2"],
-["4e66d659", "Das Mädchen von nebenan hat ihm geholfen.", "A2"],
-["5433ad08", "Wo war der Schlüssel?", "A2"],
-["20a18dff", "Der Schlüssel war im Bauch von dem Schneemann.", "A2"],
-["27906f8c", "Hast du auch schon einmal etwas verloren? Erzähl!", "A2"],
-["06d191fe", "Ja, ich habe einmal mein Handy im Bus verloren.", "A2"],
-["2905aaa4", "schneien", "A1"],
-["67200be9", "der Schlüssel", "A1"],
-["084e3a49", "die Tasche", "A1"],
-["db46872a", "irgendwo", "A1"],
-["f6204e0f", "erzählen", "A1"],
-["915270de", "der Schlitten", "A1"],
-["070e788d", "zusammen", "A1"],
-["8ae94efc", "bauen", "A1"],
-["46790caa", "Was hat das Mädchen geholt?", "A2"],
-["497bc25c", "Warum haben sie einen Schneemann gebaut?", "A2"],
-["5837c041", "Was hat das Mädchen am Ende bekommen?", "A2"],
-["9825f22f", "Sie haben den Schlüssel sofort gefunden.", "A2"],
-["e081a2fd", "Es war schon dunkel.", "A2"],
-["13fab3ef", "Wie heißt das Mädchen?", "A2"],
-["acd0c515", "Sie heißt Emma und ist neun Jahre alt.", "A2"],
-["ce719b25", "Ihnen war kalt, und beim Bauen wird man warm.", "A2"],
-["c679ec6b", "Was hat Herr Klein am Ende gemacht?", "A2"],
-["4922489d", "Er hat einen heißen Kakao für das Mädchen gekocht.", "A2"],
-["b351e256", "Wie lange haben sie gesucht?", "A2"],
-["5ba75b6b", "Sie haben eine Stunde lang gesucht.", "A2"],
-["dc006674", "Der Nachbar mit der Trompete", "A2"],
-["397ffe17", "Frau Sommer wohnt seit zwanzig Jahren in einem ruhigen Haus.", "A2"],
-["7fa668b4", "Letzten Monat ist ein junger Mann über ihr eingezogen.", "A2"],
-["dd962ede", "Jeden Abend um acht spielt er Trompete, und er spielt schlecht.", "A2"],
-["727597f7", "Am ersten Abend hat sie die Fenster zugemacht.", "A2"],
-["9db0ef08", "Am zweiten Abend hat sie laut Radio gehört.", "A2"],
-["c62e3478", "Am dritten Abend ist sie nach oben gegangen.", "A2"],
-["f2518c60", "„Entschuldigung“, hat der Mann gesagt. „Ich übe für die Hochzeit von meiner Schwester.“", "A2"],
-["1c362873", "Frau Sommer hat kurz nachgedacht.", "A2"],
-["376299fd", "Früher war sie Musiklehrerin.", "A2"],
-["d70bda09", "„Sie atmen falsch“, hat sie gesagt. „Kommen Sie morgen zu mir!“", "A2"],
-["0cbd3615", "Von da an haben sie jeden Tag zusammen geübt.", "A2"],
-["7c71e672", "Auf der Hochzeit hat er wunderbar gespielt, und alle haben geklatscht.", "A2"],
-["3b73078e", "Frau Sommer hat in der ersten Reihe gesessen und geweint.", "A2"],
-["2f2946cc", "Was macht der junge Mann jeden Abend?", "A2"],
-["f69a5f8b", "Er spielt jeden Abend Trompete.", "A2"],
-["c2ef4178", "Für welches Fest übt er?", "A2"],
-["b5f964f3", "Er übt für die Hochzeit von seiner Schwester.", "A2"],
-["da8fe96e", "Was war Frau Sommer früher von Beruf?", "A2"],
-["e6b1f64e", "Sie war Musiklehrerin.", "A2"],
-["52384dcd", "Wie hat der Mann auf der Hochzeit gespielt?", "A2"],
-["a84d45dc", "Er hat wunderbar gespielt.", "A2"],
-["260007cc", "Spielst du ein Instrument, oder möchtest du eins lernen?", "A2"],
-["7c1382f4", "Ich spiele kein Instrument, aber ich möchte Klavier lernen.", "A2"],
-["e743ee08", "einziehen", "A1"],
-["3a5e7743", "schlecht", "A1"],
-["8967f55e", "zumachen", "A1"],
-["5f61955c", "üben", "A1"],
-["58675799", "die Hochzeit", "A1"],
-["2aef9080", "atmen", "A1"],
-["60e95489", "weinen", "A1"],
-["4d256042", "Wann spielt der Mann Trompete?", "A2"],
-["5a438860", "Was hat Frau Sommer am zweiten Abend gemacht?", "A2"],
-["8260d4e4", "Wo hat Frau Sommer auf der Hochzeit gesessen?", "A2"],
-["cf95b44d", "Der Mann wohnt unter Frau Sommer.", "A2"],
-["42636c6c", "Sie haben jeden Tag zusammen geübt.", "A2"],
-["91354cab", "Warum hat Frau Sommer geweint?", "A2"],
-["459eff08", "Sie war stolz und sehr glücklich.", "A2"],
-["c1335df2", "War Frau Sommer am Anfang böse?", "A2"],
-["c3b6dc9f", "Ja, ein bisschen. Die Musik war laut und nicht schön.", "A2"],
-["5d0d309b", "Was hat der Mann falsch gemacht?", "A2"],
-["c6934408", "Er hat falsch geatmet. Beim Trompetespielen ist das Atmen sehr wichtig.", "A2"],
-["ddc6be6c", "Üben sie noch zusammen?", "A2"],
-["cd2e7c88", "Ja, jeden Dienstag. Und danach essen sie zusammen Kuchen.", "A2"],
-["a408a4b8", "Die letzte Bahn", "A2"],
-["a4db1004", "Es war fast Mitternacht, und Leila stand allein auf dem Bahnsteig.", "A2"],
-["57625521", "Die letzte Bahn war gerade weg.", "A2"],
-["969b6ff0", "Ihr Handy war aus, und ein Taxi war zu teuer.", "A2"],
-["ed0811a9", "Da hat sie Musik gehört.", "A2"],
-["ce4d3efa", "Neben dem Kiosk hat ein alter Mann Gitarre gespielt.", "A2"],
-["59f51a87", "„Haben Sie auch die Bahn verpasst?“, hat Leila gefragt.", "A2"],
-["57aacd7a", "„Nein“, hat er gesagt. „Ich warte hier jeden Freitag auf Menschen, die sie verpassen.“", "A2"],
-["8e5439cc", "Er hatte warmen Tee und einen Stadtplan dabei.", "A2"],
-["e982ba14", "Dann hat er Leila bis nach Hause begleitet.", "A2"],
-["c1f0d1f9", "Unterwegs hat er alte Lieder gesungen und ihr die schönsten Straßen gezeigt.", "A2"],
-["f63deba6", "„Warum machen Sie das?“, wollte Leila wissen.", "A2"],
-["6836fd81", "„Vor vierzig Jahren habe ich hier die letzte Bahn verpasst“, hat er geantwortet.", "A2"],
-["92cb00a7", "„Eine Frau hat mir geholfen. Heute ist sie meine Frau.“", "A2"],
-["8904d5c9", "Warum steht Leila allein auf dem Bahnsteig?", "A2"],
-["2202bd40", "Sie hat die letzte Bahn verpasst.", "A2"],
-["efbc4225", "Warum nimmt sie kein Taxi?", "A2"],
-["6e9c91a7", "Ein Taxi ist zu teuer.", "A2"],
-["2d221cba", "Was hat der alte Mann dabei?", "A2"],
-["bdceb8cd", "Er hat warmen Tee, einen Stadtplan und seine Gitarre dabei.", "A2"],
-["96ce483f", "Wen hat der Mann vor vierzig Jahren am Bahnhof getroffen?", "A2"],
-["b87820a4", "Er hat dort seine Frau getroffen.", "A2"],
-["7c5c067e", "Wer hat dir einmal geholfen? Erzähl!", "A2"],
-["570f024f", "Ein Kollege hat mir geholfen, als ich neu in der Stadt war.", "A2"],
-["7e6c8d10", "die Mitternacht", "A1"],
-["cb35b0fb", "der Bahnsteig", "A1"],
-["df9c5d56", "teuer", "A1"],
-["4ccb6a84", "verpassen", "A1"],
-["d20feb14", "warten", "A1"],
-["9dfe3408", "begleiten", "A1"],
-["790fb80f", "das Lied", "A1"],
-["aa9fae4b", "helfen", "A1"],
-["f512e5d1", "Wo hat der alte Mann Gitarre gespielt?", "A2"],
-["766bed9b", "Was war mit dem Handy von Leila?", "A2"],
-["3f707632", "Wer ist die Frau von damals heute?", "A2"],
-["0109f58d", "Der Mann hat heute die Bahn verpasst.", "A2"],
-["a16756d3", "Er wartet jeden Freitag am Bahnhof.", "A2"],
-["b5f7d697", "Wie sind sie nach Hause gekommen?", "A2"],
-["d36927c4", "Sie sind zu Fuß gegangen, ungefähr eine Stunde.", "A2"],
-["5a9d9137", "Wann ist der Mann am Bahnhof?", "A2"],
-["a1b63945", "Er ist jeden Freitag in der Nacht dort.", "A2"],
-["97877928", "Hatte Leila Angst?", "A2"],
-["30884d86", "Am Anfang ein bisschen. Aber der Mann war sehr freundlich.", "A2"],
-["0fd0a4f9", "Hat Leila den Mann wieder getroffen?", "A2"],
-["167013f5", "Ja. Am nächsten Freitag hat sie Kuchen zum Bahnhof gebracht.", "A2"],
-["34e50238", "Der Brief im alten Buch", "B1"],
-["f9c20e24", "Auf dem Flohmarkt kaufte Jonas ein altes Kochbuch, das nur zwei Euro kostete.", "B1"],
-["268e546b", "Als er es zu Hause öffnete, fiel ein Brief heraus.", "B1"],
-["150ca81d", "Der Brief war aus dem Jahr 1989 und nie abgeschickt worden.", "B1"],
-["b03e9910", "„Liebe Hanna“, stand dort, „es tut mir leid, dass wir gestritten haben.", "B1"],
-["6fa63c18", "Bitte ruf mich an, wenn du mir verzeihen kannst. Deine Schwester Ruth.“", "B1"],
-["b5343d99", "Jonas konnte in dieser Nacht nicht schlafen, weil er immer an die Schwestern denken musste.", "B1"],
-["cd919863", "Er suchte drei Wochen lang, bis er Hanna in einem kleinen Ort an der Ostsee fand.", "B1"],
-["105fbab1", "Sie war inzwischen achtzig Jahre alt.", "B1"],
-["2f015490", "Als sie den Brief las, wurde es im Zimmer ganz still.", "B1"],
-["95d78a07", "„Ich dachte, sie wollte nie wieder mit mir sprechen“, sagte sie leise.", "B1"],
-["02f0a2cb", "Noch am selben Abend rief sie Ruth an.", "B1"],
-["2a5e007f", "Zuerst weinten beide, dann lachten sie, und dann redeten sie bis Mitternacht.", "B1"],
-["e17f924d", "Das Kochbuch schenkte Jonas den Schwestern, aber ein Rezept durfte er behalten.", "B1"],
-["a1082829", "Wo hat Jonas das Buch gekauft?", "B1"],
-["8c6f22ce", "Er hat das Buch auf dem Flohmarkt gekauft.", "B1"],
-["c21096f2", "Was hat er in dem Buch gefunden?", "B1"],
-["573786b2", "Er hat einen alten Brief gefunden.", "B1"],
-["ee5ef768", "Warum hat Ruth den Brief geschrieben?", "B1"],
-["001e2eff", "Sie wollte sich entschuldigen, weil die Schwestern gestritten hatten.", "B1"],
-["a9af0d82", "Was ist am Ende passiert?", "B1"],
-["3e8a5e0e", "Hanna hat ihre Schwester angerufen, und sie haben bis Mitternacht geredet.", "B1"],
-["9a2f4e82", "Hättest du Hanna auch gesucht? Warum?", "B1"],
-["31a40eec", "Ja, ich hätte sie gesucht, weil Familie sehr wichtig ist.", "B1"],
-["e190216c", "der Flohmarkt", "A1"],
-["ca040198", "der Brief", "A1"],
-["7edcf75e", "abschicken", "A1"],
-["3e29b081", "streiten", "A1"],
-["6664cd25", "verzeihen", "A1"],
-["c8028cd1", "still", "A1"],
-["1f55f6c1", "leise", "A1"],
-["076ba2a4", "behalten", "A1"],
-["e2bc2d71", "Wie viel hat das Kochbuch gekostet?", "B1"],
-["b7fade46", "Wo wohnt Hanna?", "B1"],
-["ad021b83", "Was durfte Jonas behalten?", "B1"],
-["e26ca402", "Ruth hat den Brief im Jahr 1989 abgeschickt.", "B1"],
-["819c9f80", "Hanna hat ihre Schwester noch am selben Abend angerufen.", "B1"],
-["fc1862f3", "Warum hat Ruth den Brief nicht abgeschickt?", "B1"],
-["df29cc86", "Sie hatte Angst, dass Hanna nicht antwortet. Also hat sie den Brief im Kochbuch versteckt.", "B1"],
-["62528126", "Worüber haben die Schwestern gestritten?", "B1"],
-["3a985dc8", "Über das Haus von ihren Eltern. Heute finden sie das beide dumm.", "B1"],
-["56619af1", "Wie hat Jonas Hanna gefunden?", "B1"],
-["44270b50", "Er hat viele Leute angerufen und in alten Telefonbüchern gesucht.", "B1"],
-["2139f980", "Welches Rezept hat Jonas behalten?", "B1"],
-["fea96820", "Das Rezept für Apfelkuchen. Es ist das Lieblingsrezept von Ruth.", "B1"],
-["7b49dd33", "Das Dorf ohne Internet", "B1"],
-["504e354a", "An einem Montag fiel im Dorf Tannbach plötzlich das Internet aus.", "B1"],
-["ec1826b4", "Zuerst ärgerten sich alle, denn niemand konnte arbeiten oder Filme sehen.", "B1"],
-["8d1c30fc", "Der Techniker sagte, dass die Reparatur eine Woche dauern würde.", "B1"],
-["701260af", "Am Dienstag stellte die Bäckerin einen langen Tisch vor ihren Laden.", "B1"],
-["28b62f84", "Am Mittwoch brachte jemand ein Schachspiel mit, und am Donnerstag kochten drei Familien zusammen.", "B1"],
-["f61d8b6f", "Die Jugendlichen lernten von den Großeltern Karten spielen.", "B1"],
-["43883796", "Zwei Nachbarn, die seit Jahren nicht miteinander gesprochen hatten, reparierten gemeinsam einen Zaun.", "B1"],
-["7da9bf88", "Nach einer Woche funktionierte das Internet wieder.", "B1"],
-["19447578", "Alle gingen in ihre Häuser, und der Tisch blieb leer.", "B1"],
-["ac28b9a4", "Doch am nächsten Montag gab es wieder kein Internet.", "B1"],
-["d24612f7", "Der Techniker kam und fand, dass jemand einfach den Stecker gezogen hatte.", "B1"],
-["75e17293", "Die Bäckerin lächelte und stellte Kaffee auf den langen Tisch.", "B1"],
-["588042f3", "Welches Problem hatte das Dorf?", "B1"],
-["d285e51c", "Das Dorf hatte kein Internet.", "B1"],
-["feb0d942", "Wie lange sollte die Reparatur dauern?", "B1"],
-["12554cde", "Die Reparatur sollte eine Woche dauern.", "B1"],
-["9bf480e0", "Was haben die Leute zusammen gemacht? Nenn ein Beispiel!", "B1"],
-["5b8e08e6", "Sie haben zusammen gekocht und Karten gespielt.", "B1"],
-["0574b64e", "Wer hat wohl den Stecker gezogen?", "B1"],
-["208a1d1d", "Wahrscheinlich hat die Bäckerin den Stecker gezogen.", "B1"],
-["7e71e371", "Was würdest du eine Woche lang ohne Internet machen?", "B1"],
-["d57caa38", "Ich würde viel lesen und mehr Zeit mit meiner Familie verbringen.", "B1"],
-["85543237", "niemand", "A1"],
-["544d4c5f", "die Reparatur", "A1"],
-["6e921ad4", "dauern", "A1"],
-["527ddbd6", "der Laden", "A1"],
-["7ebab5b7", "gemeinsam", "A1"],
-["2234b652", "der Zaun", "A1"],
-["55b77f90", "funktionieren", "A1"],
-["f3182e03", "lächeln", "A1"],
-["41d715cc", "Wohin hat die Bäckerin den Tisch gestellt?", "B1"],
-["657f2332", "Was haben die Jugendlichen gelernt?", "B1"],
-["13e98177", "Was hat der Techniker beim zweiten Mal gefunden?", "B1"],
-["6977b1e1", "Zuerst haben sich alle gefreut.", "B1"],
-["46b87f8a", "Nach einer Woche war der Tisch wieder leer.", "B1"],
-["1294060f", "Warum hat die Bäckerin gelächelt?", "B1"],
-["48a74e26", "Sie kennt das Geheimnis. Aber psst, ich habe nichts gesagt!", "B1"],
-["a52cb4c0", "Wie viele Menschen wohnen in Tannbach?", "B1"],
-["966e082b", "Nur ungefähr zweihundert Menschen und sehr viele Kühe.", "B1"],
-["41db195b", "Sind die Nachbarn jetzt Freunde?", "B1"],
-["ac716386", "Ja, sie reden wieder miteinander. Der Zaun ist auch sehr schön geworden.", "B1"],
-["bf717986", "War der Techniker böse?", "B1"],
-["79455b63", "Nein, er hat einen Kaffee getrunken und ist zwei Stunden geblieben.", "B1"],
-["39b3fd71", "Die Uhrmacherin", "B1"],
-["e92ec12a", "In einer engen Gasse in Freiburg lebte eine Uhrmacherin, deren Uhren berühmt waren.", "B1"],
-["31815592", "Eines Tages kam ein reicher Mann in ihr Geschäft.", "B1"],
-["dd73390d", "„Ich habe nie genug Zeit“, klagte er. „Bauen Sie mir eine Uhr, die langsamer geht!“", "B1"],
-["ad354bd2", "Die Uhrmacherin überlegte und bat ihn, in einem Monat wiederzukommen.", "B1"],
-["7af7affe", "Als er zurückkam, gab sie ihm eine schöne Uhr ohne Zeiger.", "B1"],
-["d3babf45", "„Die ist ja kaputt!“, rief der Mann.", "B1"],
-["7898e8ee", "„Probieren Sie sie einen Tag lang aus“, antwortete sie ruhig.", "B1"],
-["727c36c6", "Am nächsten Tag schaute er oft auf die Uhr, aber sie zeigte ihm nichts.", "B1"],
-["3695b648", "Also frühstückte er, bis er satt war, und spielte mit seiner Tochter, bis sie müde wurde.", "B1"],
-["d2f1a437", "Am Abend merkte er, dass es der längste und schönste Tag seit Jahren gewesen war.", "B1"],
-["af77f78e", "Er ging zurück und fragte, was die Uhr kostet.", "B1"],
-["5d839477", "„Nichts“, sagte die Uhrmacherin. „Sie haben schon genug bezahlt, als Sie nie Zeit hatten.“", "B1"],
-["140c2965", "Was wollte der reiche Mann haben?", "B1"],
-["78330529", "Er wollte eine Uhr haben, die langsamer geht.", "B1"],
-["2a82460b", "Was war an der Uhr besonders?", "B1"],
-["0b832210", "Die Uhr hatte keine Zeiger.", "B1"],
-["d5e994d6", "Was hat der Mann an diesem Tag gemacht?", "B1"],
-["e4ef796a", "Er hat lange gefrühstückt und mit seiner Tochter gespielt.", "B1"],
-["791be51c", "Wie viel kostet die Uhr?", "B1"],
-["52644d07", "Die Uhr kostet nichts.", "B1"],
-["33e035ba", "Wann vergisst du die Zeit?", "B1"],
-["b4afec4c", "Ich vergesse die Zeit, wenn ich mit meinen Kindern spiele.", "B1"],
-["698e7417", "eng", "A1"],
-["02c6294b", "berühmt", "A1"],
-["f40a2241", "das Geschäft", "A1"],
-["785b33c5", "genug", "A1"],
-["74d1d92c", "langsam", "A1"],
-["8456371e", "der Zeiger", "A1"],
-["56182672", "kaputt", "A1"],
-["9899a52e", "bezahlen", "A1"],
-["c80db343", "Wann sollte der Mann wiederkommen?", "B1"],
-["626c6660", "Mit wem hat der Mann gespielt?", "B1"],
-["46c85e06", "Wie war der Tag ohne Zeiger?", "B1"],
-["965b3d52", "Am Anfang dachte der Mann, die Uhr ist kaputt.", "B1"],
-["76b2e18e", "Der Mann hat viel Geld für die Uhr bezahlt.", "B1"],
-["d4d67378", "Was bedeutet die Geschichte?", "B1"],
-["6a7bf060", "Man bekommt nicht mehr Zeit. Man muss sich Zeit nehmen.", "B1"],
-["a8ad0f95", "Wie hat die Uhrmacherin die Uhr gebaut?", "B1"],
-["a28656bb", "Sie hat eine normale Uhr genommen und nur die Zeiger entfernt.", "B1"],
-["37e49a40", "Hat der Mann sein Leben geändert?", "B1"],
-["d2549202", "Ja, er arbeitet jetzt weniger. Jeden Sonntag trägt er die Uhr ohne Zeiger.", "B1"],
-["1e2ac17f", "Wo lebt die Uhrmacherin?", "B1"],
-["85c0e514", "Sie lebt in Freiburg, in einer engen Gasse.", "B1"],
-["7a68096a", "Hallo! Reden wir über die Geschichte.", "A1"],
-["300a577e", "Genau!", "A1"],
-["3f02169e", "Richtig, sehr gut!", "A1"],
-["269dcaf3", "Ja, das stimmt!", "A1"],
-["767af088", "Super, das hast du gut verstanden!", "A1"],
-["02dbca67", "Danke, das ist interessant!", "A1"],
-["a96c9b0c", "Schön, danke fürs Erzählen!", "A1"],
-["60c23ed0", "Nicht ganz. Hör noch einmal gut zu:", "A1"],
-["c91b9ead", "Kein Problem. Man kann sagen:", "A1"],
-["677e73e6", "Das weiß ich leider nicht. Frag mich etwas anderes!", "A1"],
-["eba59c70", "Hast du noch Fragen an mich?", "A1"],
-["af012bc3", "Das hast du toll gemacht! Bis zur nächsten Geschichte!", "A1"]
+[
+"a057ec7a",
+"Das bin ich",
+"A0"
+],
+[
+"a35c4f5c",
+"Wie alt ist Anna?",
+"A0"
+],
+[
+"01e5e36f",
+"Anna ist dreißig Jahre alt.",
+"A0"
+],
+[
+"aeb7bc1c",
+"Wo wohnt Anna?",
+"A0"
+],
+[
+"f6bd5c7c",
+"Anna wohnt in Berlin.",
+"A0"
+],
+[
+"b69b55dc",
+"Was isst Anna gern?",
+"A0"
+],
+[
+"3186bb41",
+"Anna isst gern Käse.",
+"A0"
+],
+[
+"674369dd",
+"Woher kommt Anna?",
+"A0"
+],
+[
+"abd07ffe",
+"Wie ist die Küche?",
+"A0"
+],
+[
+"f19462cf",
+"Anna hat eine Schwester.",
+"A0"
+],
+[
+"4cc0d4be",
+"Anna hört gern Musik.",
+"A0"
+],
+[
+"8177327f",
+"Wie viele Zimmer hat die Wohnung?",
+"A0"
+],
+[
+"3cf79327",
+"Hat Anna Geschwister?",
+"A0"
+],
+[
+"b3652069",
+"Ja, sie hat einen Bruder.",
+"A0"
+],
+[
+"1ab35110",
+"Anna kommt aus Kanada.",
+"A0"
+],
+[
+"f815b79b",
+"Wo wohnt Anna jetzt?",
+"A0"
+],
+[
+"7916af02",
+"Anna wohnt jetzt in München.",
+"A0"
+],
+[
+"3e1d5ce0",
+"Was lernt Anna?",
+"A0"
+],
+[
+"9e34a228",
+"Anna lernt Deutsch.",
+"A0"
+],
+[
+"ba6f4cda",
+"jetzt",
+"A0"
+],
+[
+"9e6475e1",
+"lernen",
+"A0"
+],
+[
+"24aa9d9a",
+"Was sagt Anna?",
+"A0"
+],
+[
+"01844735",
+"Anna kommt aus Deutschland.",
+"A0"
+],
+[
+"26249be3",
+"Anna spricht ein bisschen Deutsch.",
+"A0"
+],
+[
+"bf410dfb",
+"Spricht Anna gut Deutsch?",
+"A0"
+],
+[
+"a54b9138",
+"Ein bisschen. Sie lernt noch.",
+"A0"
+],
+[
+"dfef2874",
+"Wo ist Anna?",
+"A0"
+],
+[
+"e2e90613",
+"Anna ist in München.",
+"A0"
+],
+[
+"36cf5570",
+"Das ist meine Oma",
+"A0"
+],
+[
+"38e398e9",
+"Wie heißt die Oma?",
+"A0"
+],
+[
+"6b968ecd",
+"Die Oma heißt Hilde.",
+"A0"
+],
+[
+"fd8dd257",
+"Wo wohnt die Familie?",
+"A0"
+],
+[
+"56eaacc9",
+"Die Familie wohnt in Kanada.",
+"A0"
+],
+[
+"5f66cfbc",
+"Was ist wichtig?",
+"A0"
+],
+[
+"e60ff7f1",
+"Familie ist wichtig.",
+"A0"
+],
+[
+"b6d56c02",
+"die Familie",
+"A0"
+],
+[
+"e36a72bf",
+"die Geschwister",
+"A0"
+],
+[
+"429e0bb0",
+"Wer ist Hilde?",
+"A0"
+],
+[
+"84e81c24",
+"Was sagt die Frau über Familie?",
+"A0"
+],
+[
+"aec39f53",
+"Die Familie wohnt in Berlin.",
+"A0"
+],
+[
+"cf312483",
+"Wie alt ist die Oma?",
+"A0"
+],
+[
+"a226b3e9",
+"Die Oma ist achtzig Jahre alt.",
+"A0"
+],
+[
+"9f9714c2",
+"Hilde ist die Oma.",
+"A0"
+],
+[
+"8c80ca38",
+"Was ist weg?",
+"A0"
+],
+[
+"cf4bbbde",
+"Der Schlüssel ist weg.",
+"A0"
+],
+[
+"d27109bd",
+"Welche Farbe hat der Schlüssel?",
+"A0"
+],
+[
+"6a51d067",
+"Der Schlüssel ist blau.",
+"A0"
+],
+[
+"fb5cc45a",
+"Wo ist der Schlüssel?",
+"A0"
+],
+[
+"1d4a4e68",
+"Der Schlüssel ist im Schuh.",
+"A0"
+],
+[
+"91765c37",
+"der Schuh",
+"A0"
+],
+[
+"0b8517ce",
+"vielleicht",
+"A0"
+],
+[
+"62680ebd",
+"Wie ist der falsche Schlüssel?",
+"A0"
+],
+[
+"6f6daac3",
+"Der Schlüssel ist in der Tasche.",
+"A0"
+],
+[
+"5adada16",
+"Der richtige Schlüssel ist blau.",
+"A0"
+],
+[
+"3ed034b0",
+"Ist der rote Schlüssel richtig?",
+"A0"
+],
+[
+"5af1a6fc",
+"Nein, der richtige Schlüssel ist blau.",
+"A0"
+],
+[
+"9d741b0c",
+"Ist der Schlüssel in der Tasche?",
+"A0"
+],
+[
+"3b6f05b5",
+"Nein, er ist im Schuh.",
+"A0"
+],
+[
+"43eeda88",
+"Vier Brötchen, bitte!",
+"A0"
+],
+[
+"35289c0e",
+"Was kauft die Frau?",
+"A0"
+],
+[
+"4464cb51",
+"Sie kauft vier Brötchen.",
+"A0"
+],
+[
+"4a35acc2",
+"Wie viele Brötchen möchte sie?",
+"A0"
+],
+[
+"4f9a7fc3",
+"Sie möchte vier Brötchen.",
+"A0"
+],
+[
+"78db6935",
+"Was kosten die Brötchen?",
+"A0"
+],
+[
+"54f04e10",
+"Das macht zwei Euro vierzig.",
+"A0"
+],
+[
+"50ac661c",
+"der Morgen",
+"A0"
+],
+[
+"75367a66",
+"ich möchte",
+"A0"
+],
+[
+"aa980a00",
+"alles",
+"A0"
+],
+[
+"ba7ee33a",
+"Wann ist das?",
+"A0"
+],
+[
+"00cfaac6",
+"Was sagt die Frau am Ende?",
+"A0"
+],
+[
+"3608e01c",
+"Sie kauft auch Kuchen.",
+"A0"
+],
+[
+"ce25b4e7",
+"Die Brötchen kosten zwei Euro vierzig.",
+"A0"
+],
+[
+"848874cc",
+"Kommt die Frau morgen wieder?",
+"A0"
+],
+[
+"1e2cc219",
+"Ja, sie kommt jeden Morgen.",
+"A0"
+],
+[
+"b5b498b1",
+"Sind die Brötchen frisch?",
+"A0"
+],
+[
+"879b4582",
+"Ja, sie sind frisch und warm.",
+"A0"
+],
+[
+"b9a72fcd",
+"Einen Kaffee, bitte!",
+"A0"
+],
+[
+"7daaa4cf",
+"Was trinkt der Gast?",
+"A0"
+],
+[
+"f31b74bf",
+"Er trinkt einen Kaffee.",
+"A0"
+],
+[
+"a53662d4",
+"Möchte er Zucker?",
+"A0"
+],
+[
+"e5505cea",
+"Was isst der Gast?",
+"A0"
+],
+[
+"4ed922d0",
+"Er isst ein Stück Apfelkuchen.",
+"A0"
+],
+[
+"5f1085c6",
+"trinken",
+"A0"
+],
+[
+"0f0233f3",
+"ohne",
+"A0"
+],
+[
+"906db1ad",
+"essen",
+"A0"
+],
+[
+"3dad9488",
+"das Stück",
+"A0"
+],
+[
+"767e4442",
+"Wie möchte er den Kaffee?",
+"A0"
+],
+[
+"4c87149b",
+"Was kostet das?",
+"A0"
+],
+[
+"88c1eede",
+"Der Gast isst Pizza.",
+"A0"
+],
+[
+"6b20dece",
+"Er trinkt den Kaffee mit Milch.",
+"A0"
+],
+[
+"3c47319e",
+"Wie ist der Kuchen?",
+"A0"
+],
+[
+"99d24bea",
+"Der Kuchen ist sehr lecker.",
+"A0"
+],
+[
+"c052eb2c",
+"Was kostet alles zusammen?",
+"A0"
+],
+[
+"67ef4b25",
+"Das macht sieben Euro fünfzig.",
+"A0"
+],
+[
+"2ea20629",
+"Wo ist die Milch?",
+"A0"
+],
+[
+"72fb510f",
+"Was sucht die Frau zuerst?",
+"A0"
+],
+[
+"9ac87808",
+"Sie sucht die Milch.",
+"A0"
+],
+[
+"6a934902",
+"Braucht sie eine Tüte?",
+"A0"
+],
+[
+"007ca506",
+"Was kaufst du im Supermarkt?",
+"A0"
+],
+[
+"7192790c",
+"Ich kaufe Obst, Brot und Milch.",
+"A0"
+],
+[
+"ed78c9ab",
+"hinten",
+"A0"
+],
+[
+"136789bd",
+"vorne",
+"A0"
+],
+[
+"0b4b4b13",
+"brauchen",
+"A0"
+],
+[
+"908f8b44",
+"Wo ist das Obst?",
+"A0"
+],
+[
+"302b6526",
+"Was hat die Frau?",
+"A0"
+],
+[
+"2c2b1cbf",
+"Die Milch ist neben dem Brot.",
+"A0"
+],
+[
+"a8e4ac0f",
+"Die Frau braucht keine Tüte.",
+"A0"
+],
+[
+"2798b441",
+"Das Obst ist vorne.",
+"A0"
+],
+[
+"f2542aef",
+"Ist das Obst frisch?",
+"A0"
+],
+[
+"eaec1a75",
+"Hast du Zeit?",
+"A0"
+],
+[
+"9f9aa3db",
+"Wann haben sie Zeit?",
+"A0"
+],
+[
+"d97d1039",
+"Sie haben am Donnerstag Zeit.",
+"A0"
+],
+[
+"ee56b33c",
+"Um wie viel Uhr treffen sie sich?",
+"A0"
+],
+[
+"2dddea8c",
+"Sie treffen sich um drei Uhr.",
+"A0"
+],
+[
+"91eac5a2",
+"Wo treffen sie sich?",
+"A0"
+],
+[
+"c721718a",
+"An welchem Tag treffen sie sich?",
+"A0"
+],
+[
+"00392e94",
+"Sie treffen sich um acht Uhr.",
+"A0"
+],
+[
+"06770750",
+"Am Mittwoch hat sie keine Zeit.",
+"A0"
+],
+[
+"98f48a21",
+"Was machen sie im Café?",
+"A0"
+],
+[
+"a8c7a804",
+"Sie trinken Kaffee und essen Kuchen.",
+"A0"
+],
+[
+"11d47d29",
+"Wo ist das Café?",
+"A0"
+],
+[
+"d2e816d0",
+"Das Café ist am Marktplatz.",
+"A0"
+],
+[
+"ae69252c",
+"Mein Tag",
+"A0"
+],
+[
+"c28006da",
+"Wann beginnt der Tag?",
+"A0"
+],
+[
+"cf535dde",
+"Der Tag beginnt um sieben Uhr.",
+"A0"
+],
+[
+"f26a008c",
+"Was gibt es zum Frühstück?",
+"A0"
+],
+[
+"e88ad385",
+"Es gibt Brot mit Käse.",
+"A0"
+],
+[
+"5e33b059",
+"Wie fährt die Frau zur Arbeit?",
+"A0"
+],
+[
+"c95b476c",
+"Sie fährt mit dem Bus zur Arbeit.",
+"A0"
+],
+[
+"0ab9a420",
+"das Frühstück",
+"A0"
+],
+[
+"8fec8185",
+"fahren",
+"A0"
+],
+[
+"d7cf5ee8",
+"die Arbeit",
+"A0"
+],
+[
+"05cc32a0",
+"der Abend",
+"A0"
+],
+[
+"d2c578cc",
+"Was macht sie zuerst?",
+"A0"
+],
+[
+"e616fcd1",
+"Was macht sie am Abend?",
+"A0"
+],
+[
+"b0818d5c",
+"Sie geht um neun Uhr ins Bett.",
+"A0"
+],
+[
+"4b5c6601",
+"Sie isst in der Kantine.",
+"A0"
+],
+[
+"63e50df6",
+"Wann geht sie ins Bett?",
+"A0"
+],
+[
+"6359972f",
+"Sie geht um elf Uhr ins Bett.",
+"A0"
+],
+[
+"204ce436",
+"Wo isst sie am Mittag?",
+"A0"
+],
+[
+"07f86cdf",
+"Das Picknick",
+"A0"
+],
+[
+"a358e14a",
+"Wann ist das Picknick?",
+"A0"
+],
+[
+"9af1fcf5",
+"Das Picknick ist morgen.",
+"A0"
+],
+[
+"49a64316",
+"Wie wird das Wetter?",
+"A0"
+],
+[
+"16c88279",
+"Es wird sonnig und warm.",
+"A0"
+],
+[
+"a79dc0e5",
+"Was bringen sie mit?",
+"A0"
+],
+[
+"fdb871d6",
+"Sie bringen Obst und Kuchen mit.",
+"A0"
+],
+[
+"5eaf29aa",
+"das Wetter",
+"A0"
+],
+[
+"2d35e8af",
+"sonnig",
+"A0"
+],
+[
+"9693258c",
+"bringen",
+"A0"
+],
+[
+"9c9ec390",
+"Wie warm wird es?",
+"A0"
+],
+[
+"ba731592",
+"Was machen sie morgen?",
+"A0"
+],
+[
+"edf38424",
+"Morgen regnet es.",
+"A0"
+],
+[
+"b7cab6a5",
+"Eine Person bringt Kuchen mit.",
+"A0"
+],
+[
+"6bd3a998",
+"Wo ist das Picknick?",
+"A0"
+],
+[
+"043a153d",
+"Das Picknick ist im Park.",
+"A0"
+],
+[
+"41463f2f",
+"Die neue Küche",
+"A1"
+],
+[
+"7b6f938b",
+"Wo ist die Küche?",
+"A1"
+],
+[
+"3259c937",
+"Die Küche ist links.",
+"A1"
+],
+[
+"8425900f",
+"Ist die Miete teuer?",
+"A1"
+],
+[
+"1c7177e6",
+"hell",
+"A0"
+],
+[
+"5338e349",
+"Was sagt die Freundin am Ende?",
+"A1"
+],
+[
+"bd0ebef0",
+"Die Wohnung hat fünf Zimmer.",
+"A1"
+],
+[
+"00e4bbea",
+"Die Wohnung ist hell.",
+"A1"
+],
+[
+"392d6d17",
+"Ist die Wohnung dunkel?",
+"A1"
+],
+[
+"290c1f12",
+"Nein, die Wohnung ist schön hell.",
+"A1"
+],
+[
+"d576d2e1",
+"Hat die Wohnung einen Balkon?",
+"A1"
+],
+[
+"71bfc952",
+"Ja, sie hat einen kleinen Balkon.",
+"A1"
+],
+[
+"9ec7f5d5",
+"Der Weg zum Bahnhof",
+"A1"
+],
+[
+"fdf2a857",
+"Was sucht die Person?",
+"A1"
+],
+[
+"67aee504",
+"Sie sucht den Bahnhof.",
+"A1"
+],
+[
+"f52c0b9a",
+"Wohin geht man an der Ampel?",
+"A1"
+],
+[
+"713651a3",
+"An der Ampel geht man links.",
+"A1"
+],
+[
+"9b275cd6",
+"Ist der Bahnhof weit?",
+"A1"
+],
+[
+"aa9fae4b",
+"helfen",
+"A0"
+],
+[
+"dea800c1",
+"die Hilfe",
+"A0"
+],
+[
+"2c0f8899",
+"Wie lange geht man zu Fuß?",
+"A1"
+],
+[
+"d6d0f96d",
+"Wo geht man links?",
+"A1"
+],
+[
+"4c9d6d5b",
+"Der Bahnhof ist sehr weit.",
+"A1"
+],
+[
+"6ea09a1c",
+"Die Person sagt danke.",
+"A1"
+],
+[
+"268ce326",
+"Wohin fährt die Person?",
+"A1"
+],
+[
+"4f29002c",
+"Sie fährt nach Hamburg.",
+"A1"
+],
+[
+"7bc11a46",
+"Fährt ein Bus zum Bahnhof?",
+"A1"
+],
+[
+"cf035207",
+"Ja, aber zu Fuß geht es schneller.",
+"A1"
+],
+[
+"ebb08248",
+"Sie sucht eine Jacke.",
+"A1"
+],
+[
+"bac4b423",
+"Welche Größe braucht sie?",
+"A1"
+],
+[
+"b7faf235",
+"Sie braucht Größe M.",
+"A1"
+],
+[
+"777fc6c1",
+"Wie zahlt sie?",
+"A1"
+],
+[
+"90d9ad42",
+"Sie zahlt mit Karte.",
+"A1"
+],
+[
+"54e7c21d",
+"suchen",
+"A0"
+],
+[
+"e2ce2acb",
+"zahlen",
+"A0"
+],
+[
+"8482c1dd",
+"Wie ist die Jacke?",
+"A1"
+],
+[
+"672a4059",
+"Wo zahlt man?",
+"A1"
+],
+[
+"908a248d",
+"Sie kauft Schuhe.",
+"A1"
+],
+[
+"0db0e9bd",
+"Sie nimmt die Jacke.",
+"A1"
+],
+[
+"ba8a2247",
+"Welche Farbe hat die Jacke?",
+"A1"
+],
+[
+"a777f22c",
+"Die Jacke ist grün.",
+"A1"
+],
+[
+"0f24e643",
+"Was kostet die Jacke?",
+"A1"
+],
+[
+"2b55f0a0",
+"Die Jacke kostet fünfzig Euro.",
+"A1"
+],
+[
+"c44aea13",
+"Eine Fahrkarte nach Köln",
+"A1"
+],
+[
+"75048c91",
+"Sie fährt nach Köln.",
+"A1"
+],
+[
+"6adaa831",
+"Was kostet die Fahrkarte?",
+"A1"
+],
+[
+"584b3cc4",
+"Sie kostet neunundvierzig Euro.",
+"A1"
+],
+[
+"5d148d43",
+"Wo möchte sie sitzen?",
+"A1"
+],
+[
+"c78644a3",
+"Sie möchte am Fenster sitzen.",
+"A1"
+],
+[
+"5b00df1a",
+"hin und zurück",
+"A0"
+],
+[
+"1faa52cb",
+"Von welchem Gleis fährt der Zug?",
+"A1"
+],
+[
+"28f717b6",
+"Muss sie umsteigen?",
+"A1"
+],
+[
+"f56a04df",
+"Sie fährt nur nach Köln, nicht zurück.",
+"A1"
+],
+[
+"8921e650",
+"Sie hat einen Platz am Fenster.",
+"A1"
+],
+[
+"796204fd",
+"Wann fährt der Zug?",
+"A1"
+],
+[
+"3d151433",
+"Der Zug fährt um zehn Uhr fünfzehn.",
+"A1"
+],
+[
+"08149b71",
+"Der Zug fährt von Gleis drei.",
+"A1"
+],
+[
+"01bcc855",
+"Gute Besserung!",
+"A1"
+],
+[
+"1bf2d7c4",
+"Was tut weh?",
+"A1"
+],
+[
+"d17339e9",
+"Der Kopf tut weh.",
+"A1"
+],
+[
+"9941192d",
+"Seit wann ist die Person krank?",
+"A1"
+],
+[
+"8480ad41",
+"Wie lange muss sie das Medikament nehmen?",
+"A1"
+],
+[
+"6b38b434",
+"Eine Woche lang.",
+"A1"
+],
+[
+"e106d402",
+"die Kopfschmerzen",
+"A0"
+],
+[
+"3a5e7743",
+"schlecht",
+"A0"
+],
+[
+"4bccc7cc",
+"das Medikament",
+"A0"
+],
+[
+"79aa4465",
+"die Woche",
+"A0"
+],
+[
+"dceaab67",
+"Hat die Person Fieber?",
+"A1"
+],
+[
+"27ee41d3",
+"Wie oft nimmt sie das Medikament?",
+"A1"
+],
+[
+"353147a9",
+"Sie ist seit einem Jahr krank.",
+"A1"
+],
+[
+"de3bd394",
+"Sie hat Kopfschmerzen.",
+"A1"
+],
+[
+"92b62a24",
+"Ist die Person sehr krank?",
+"A1"
+],
+[
+"5649108d",
+"Nein, sie braucht nur Ruhe und Tee.",
+"A1"
+],
+[
+"ae78c36b",
+"Muss sie arbeiten?",
+"A1"
+],
+[
+"0ff365ca",
+"Nein, sie bleibt zu Hause im Bett.",
+"A1"
+],
+[
+"680052c2",
+"Mein Wochenende",
+"A2"
+],
+[
+"1aede720",
+"Wen hat sie getroffen?",
+"A2"
+],
+[
+"6fe4985c",
+"Sie hat Freunde getroffen.",
+"A2"
+],
+[
+"eef6fa66",
+"Wohin sind sie gegangen?",
+"A2"
+],
+[
+"6b40cd7b",
+"Sie sind ins Kino gegangen.",
+"A2"
+],
+[
+"94ce327b",
+"Was macht sie nächstes Wochenende?",
+"A2"
+],
+[
+"31994111",
+"Sie besucht ihre Familie.",
+"A2"
+],
+[
+"b0f83203",
+"machen",
+"A0"
+],
+[
+"412d9553",
+"der Spaß",
+"A0"
+],
+[
+"51020b0c",
+"Wie war es im Kino?",
+"A2"
+],
+[
+"c91a66b1",
+"Was hat die andere Person gemacht?",
+"A2"
+],
+[
+"8e98ed50",
+"Sie war allein im Kino.",
+"A2"
+],
+[
+"8ff1a401",
+"Nächstes Wochenende besucht sie ihre Familie.",
+"A2"
+],
+[
+"714d9eec",
+"Welchen Film haben sie gesehen?",
+"A2"
+],
+[
+"aa6ab474",
+"Sie haben einen Krimi gesehen.",
+"A2"
+],
+[
+"9d59e139",
+"War der Film gut?",
+"A2"
+],
+[
+"568e7122",
+"Ja, er war sehr spannend.",
+"A2"
+],
+[
+"1cec23f7",
+"Das ist Anna",
+"A0"
+],
+[
+"60bc6e9b",
+"Das ist Anna.",
+"A0"
+],
+[
+"8fd8a656",
+"Anna ist eine Frau.",
+"A0"
+],
+[
+"40c9b3a9",
+"Sie kommt aus Berlin.",
+"A0"
+],
+[
+"bf2a6c71",
+"Das ist Max.",
+"A0"
+],
+[
+"5b127792",
+"Max ist klein.",
+"A0"
+],
+[
+"db74144f",
+"Max kommt auch aus Berlin.",
+"A0"
+],
+[
+"c5720e8a",
+"Ist Max ein Mann?",
+"A0"
+],
+[
+"b0065f40",
+"Nein! Max ist ein Hund!",
+"A0"
+],
+[
+"d0fc801a",
+"Wer ist Anna?",
+"A0"
+],
+[
+"46785c12",
+"Anna kommt aus Berlin.",
+"A0"
+],
+[
+"a2dfb2f4",
+"Wer ist Max?",
+"A0"
+],
+[
+"acdbbe54",
+"Max ist ein Hund.",
+"A0"
+],
+[
+"26eaecc2",
+"Und du? Wer bist du?",
+"A0"
+],
+[
+"845fcc30",
+"Ich bin Thomas.",
+"A0"
+],
+[
+"a4e378dd",
+"der Hund",
+"A0"
+],
+[
+"6b552c80",
+"auch",
+"A0"
+],
+[
+"fbcb492f",
+"Wer kommt aus Berlin?",
+"A0"
+],
+[
+"a99a482d",
+"Was ist Max?",
+"A0"
+],
+[
+"c3e54477",
+"Anna ist ein Mann.",
+"A0"
+],
+[
+"b05dfd49",
+"Ist Max groß?",
+"A0"
+],
+[
+"73dc91ec",
+"Nein, Max ist klein.",
+"A0"
+],
+[
+"eb771d19",
+"Ist Anna nett?",
+"A0"
+],
+[
+"c25c1945",
+"Ja, Anna ist sehr nett.",
+"A0"
+],
+[
+"cac4be58",
+"Meine Familie",
+"A0"
+],
+[
+"a51794b8",
+"Ich bin Lukas.",
+"A0"
+],
+[
+"1b144e83",
+"Sie heißt Maria.",
+"A0"
+],
+[
+"0251fde6",
+"Das ist mein Vater.",
+"A0"
+],
+[
+"8acdc5d9",
+"Er heißt Peter.",
+"A0"
+],
+[
+"1e61fca9",
+"Das ist meine Schwester.",
+"A0"
+],
+[
+"65036b0d",
+"Sie heißt Lina.",
+"A0"
+],
+[
+"18e6773b",
+"Lina ist laut.",
+"A0"
+],
+[
+"ffbd104a",
+"Lina ist sehr laut!",
+"A0"
+],
+[
+"cc1f4b72",
+"Sie ist ein Baby.",
+"A0"
+],
+[
+"1c5c053d",
+"Wie heißt die Mutter?",
+"A0"
+],
+[
+"76a245bf",
+"Wie heißt der Vater?",
+"A0"
+],
+[
+"4ef3ed86",
+"Wer ist laut?",
+"A0"
+],
+[
+"5a567857",
+"Ich heiße Thomas.",
+"A0"
+],
+[
+"5fdd549f",
+"laut",
+"A0"
+],
+[
+"6866361f",
+"sehr",
+"A0"
+],
+[
+"03935a40",
+"Wer ist Peter?",
+"A0"
+],
+[
+"6658ba8c",
+"Wer ist ein Baby?",
+"A0"
+],
+[
+"a04c7bb2",
+"Die Schwester heißt Lina.",
+"A0"
+],
+[
+"7af29215",
+"Lina ist leise.",
+"A0"
+],
+[
+"2de8b0bc",
+"Wie alt ist Lina?",
+"A0"
+],
+[
+"b72b9cd9",
+"Lina ist ein Jahr alt.",
+"A0"
+],
+[
+"9e4812a4",
+"Ist Lukas laut?",
+"A0"
+],
+[
+"c5f4ef37",
+"Nein, Lukas ist leise.",
+"A0"
+],
+[
+"4cdc1e35",
+"Wo ist die Katze?",
+"A0"
+],
+[
+"992dd163",
+"Die Katze heißt Mimi.",
+"A0"
+],
+[
+"4d61993a",
+"Wo ist Mimi?",
+"A0"
+],
+[
+"9a2f603c",
+"Ist sie im Bett?",
+"A0"
+],
+[
+"d96a8f50",
+"Ist sie unter dem Tisch?",
+"A0"
+],
+[
+"9b9276a4",
+"Ist sie in der Küche?",
+"A0"
+],
+[
+"30633d23",
+"Oh! Hier ist sie!",
+"A0"
+],
+[
+"cf419536",
+"Mimi ist in meiner Tasche.",
+"A0"
+],
+[
+"b5c04567",
+"Wie heißt die Katze?",
+"A0"
+],
+[
+"db32e6eb",
+"Ist Mimi im Bett?",
+"A0"
+],
+[
+"1b152f2f",
+"Nein, sie ist nicht im Bett.",
+"A0"
+],
+[
+"67b84c93",
+"Mimi ist in der Tasche.",
+"A0"
+],
+[
+"d6c4363b",
+"Hast du eine Katze?",
+"A0"
+],
+[
+"af1a7584",
+"Nein, ich habe keine Katze.",
+"A0"
+],
+[
+"eec8b820",
+"die Katze",
+"A0"
+],
+[
+"7908fca0",
+"das Bett",
+"A0"
+],
+[
+"abe4e4b7",
+"der Tisch",
+"A0"
+],
+[
+"b8d3333d",
+"unter",
+"A0"
+],
+[
+"0ec9cfb8",
+"Wer ist Mimi?",
+"A0"
+],
+[
+"76c2bcea",
+"Mimi ist in der Küche.",
+"A0"
+],
+[
+"a2b11e86",
+"Mimi ist nicht im Bett.",
+"A0"
+],
+[
+"26021da0",
+"Ist die Katze groß?",
+"A0"
+],
+[
+"2bcbd78b",
+"Nein, sie ist klein.",
+"A0"
+],
+[
+"fcd9732c",
+"Was macht Mimi?",
+"A0"
+],
+[
+"c61745dd",
+"Mimi schläft.",
+"A0"
+],
+[
+"87e220f2",
+"Drei Äpfel",
+"A0"
+],
+[
+"c2142ccc",
+"Ich habe drei Äpfel.",
+"A0"
+],
+[
+"44cceedc",
+"Ein Apfel ist rot.",
+"A0"
+],
+[
+"9e5bd088",
+"Ein Apfel ist grün.",
+"A0"
+],
+[
+"f7ef2947",
+"Ein Apfel ist gelb.",
+"A0"
+],
+[
+"a7160ac6",
+"Ich esse den roten Apfel.",
+"A0"
+],
+[
+"24b37844",
+"Mein Bruder isst den grünen Apfel.",
+"A0"
+],
+[
+"24c785b7",
+"Jetzt habe ich einen Apfel.",
+"A0"
+],
+[
+"f0db3284",
+"Oh nein! Der Apfel ist weg!",
+"A0"
+],
+[
+"2c26f3b4",
+"Ein Vogel isst den Apfel.",
+"A0"
+],
+[
+"5db6aaa1",
+"Was habe ich?",
+"A0"
+],
+[
+"5ba278e1",
+"Du hast drei Äpfel.",
+"A0"
+],
+[
+"e40e2396",
+"Wer isst den grünen Apfel?",
+"A0"
+],
+[
+"bc398e48",
+"Der Bruder isst den grünen Apfel.",
+"A0"
+],
+[
+"a5a9f1f1",
+"Wer isst den gelben Apfel?",
+"A0"
+],
+[
+"675a1fe6",
+"Der Vogel isst den gelben Apfel.",
+"A0"
+],
+[
+"37b7f742",
+"Magst du Äpfel?",
+"A0"
+],
+[
+"51bbcf96",
+"Ja, ich mag Äpfel.",
+"A0"
+],
+[
+"bb772689",
+"der Vogel",
+"A0"
+],
+[
+"04d52d16",
+"Wie viele Äpfel habe ich am Anfang?",
+"A0"
+],
+[
+"766391be",
+"Welchen Apfel esse ich?",
+"A0"
+],
+[
+"528fb5f1",
+"Ein Apfel ist blau.",
+"A0"
+],
+[
+"4fc508ef",
+"Am Ende habe ich keinen Apfel.",
+"A0"
+],
+[
+"5765c329",
+"Ist der Apfel gut?",
+"A0"
+],
+[
+"c8c07eb3",
+"Ja, der Apfel ist sehr gut.",
+"A0"
+],
+[
+"0ffcc389",
+"Welche Farbe hat der Vogel?",
+"A0"
+],
+[
+"527d2287",
+"Der Vogel ist blau.",
+"A0"
+],
+[
+"b56d7d14",
+"Guten Morgen, Ben!",
+"A0"
+],
+[
+"3491715c",
+"Es ist sieben Uhr.",
+"A0"
+],
+[
+"7d38ec2e",
+"Ben ist müde.",
+"A0"
+],
+[
+"26c3d074",
+"Er trinkt Kaffee.",
+"A0"
+],
+[
+"d7f0e505",
+"Er isst Brot mit Käse.",
+"A0"
+],
+[
+"861e1e02",
+"Ben ist noch müde.",
+"A0"
+],
+[
+"4a5d530b",
+"Er trinkt noch einen Kaffee.",
+"A0"
+],
+[
+"1fc2cb8d",
+"Jetzt ist Ben nicht müde.",
+"A0"
+],
+[
+"97d47dc4",
+"Es ist acht Uhr.",
+"A0"
+],
+[
+"daafbfc6",
+"Oh nein! Der Bus ist weg!",
+"A0"
+],
+[
+"6f849c72",
+"Was trinkt Ben?",
+"A0"
+],
+[
+"1b683930",
+"Ben trinkt Kaffee.",
+"A0"
+],
+[
+"f338a61d",
+"Was isst Ben?",
+"A0"
+],
+[
+"4e0d7439",
+"Ben isst Brot mit Käse.",
+"A0"
+],
+[
+"89b0c707",
+"Der Bus ist weg.",
+"A0"
+],
+[
+"b977f789",
+"Was trinkst du am Morgen?",
+"A0"
+],
+[
+"0b5e56e0",
+"Ich trinke Tee.",
+"A0"
+],
+[
+"1fa9b853",
+"Wie ist Ben um sieben Uhr?",
+"A0"
+],
+[
+"41c87114",
+"Was isst Ben mit dem Brot?",
+"A0"
+],
+[
+"6fb7aee5",
+"Ben trinkt zwei Kaffee.",
+"A0"
+],
+[
+"62318a99",
+"Der Bus wartet.",
+"A0"
+],
+[
+"5eb9ef15",
+"Wann kommt der Bus?",
+"A0"
+],
+[
+"64d8ab51",
+"Der Bus kommt um acht Uhr.",
+"A0"
+],
+[
+"71aa59fc",
+"Ist Ben allein?",
+"A0"
+],
+[
+"f9f374c0",
+"Ja, Ben ist allein.",
+"A0"
+],
+[
+"62c7b497",
+"Die Jacke und der Schirm",
+"A0"
+],
+[
+"446b403c",
+"Heute ist es kalt.",
+"A0"
+],
+[
+"245ae469",
+"Nina hat eine Jacke.",
+"A0"
+],
+[
+"f52dfb67",
+"Sie hat auch einen Schirm.",
+"A0"
+],
+[
+"5695b670",
+"Sie fährt mit dem Bus.",
+"A0"
+],
+[
+"ac5e8c96",
+"Sie geht in den Park.",
+"A0"
+],
+[
+"fb2782cf",
+"Jetzt scheint die Sonne.",
+"A0"
+],
+[
+"5d11c915",
+"Es ist warm!",
+"A0"
+],
+[
+"31e258f1",
+"Hier ist die Jacke.",
+"A0"
+],
+[
+"276f192b",
+"Aber wo ist der Schirm?",
+"A0"
+],
+[
+"21125433",
+"Der Schirm ist im Bus!",
+"A0"
+],
+[
+"101d2389",
+"Wie ist das Wetter am Anfang?",
+"A0"
+],
+[
+"b39b1641",
+"Es ist kalt, und es regnet.",
+"A0"
+],
+[
+"e8ae3d93",
+"Wohin geht Nina?",
+"A0"
+],
+[
+"503f8943",
+"Nina geht in den Park.",
+"A0"
+],
+[
+"2934db01",
+"Wo ist der Schirm?",
+"A0"
+],
+[
+"2e1268aa",
+"Der Schirm ist im Bus.",
+"A0"
+],
+[
+"942b0546",
+"regnen",
+"A0"
+],
+[
+"b5721f0c",
+"der Schirm",
+"A0"
+],
+[
+"c6846803",
+"Was hat Nina am Anfang?",
+"A0"
+],
+[
+"478ce8e3",
+"Wie ist es im Park?",
+"A0"
+],
+[
+"8cd3aed4",
+"Im Park regnet es.",
+"A0"
+],
+[
+"729808a9",
+"Der Schirm ist weg.",
+"A0"
+],
+[
+"334d5b14",
+"Welche Farbe hat der Schirm?",
+"A0"
+],
+[
+"950d6181",
+"Der Schirm ist rot.",
+"A0"
+],
+[
+"d2010488",
+"Ist Nina traurig?",
+"A0"
+],
+[
+"619d523b",
+"Nein, die Sonne scheint!",
+"A0"
+],
+[
+"250d6d70",
+"Mein Zimmer",
+"A0"
+],
+[
+"d28c1e5e",
+"Das ist mein Zimmer.",
+"A0"
+],
+[
+"775dcc42",
+"Es ist klein.",
+"A0"
+],
+[
+"a28767ff",
+"Hier ist mein Bett.",
+"A0"
+],
+[
+"1584f8d6",
+"Da ist mein Tisch.",
+"A0"
+],
+[
+"bab83d3a",
+"Auf dem Tisch ist ein Buch.",
+"A0"
+],
+[
+"708210b1",
+"Das Zimmer hat ein Fenster.",
+"A0"
+],
+[
+"7f89103d",
+"Das Fenster ist groß.",
+"A0"
+],
+[
+"04e68f92",
+"Ich sehe das Meer!",
+"A0"
+],
+[
+"90572497",
+"Mein Zimmer ist klein, aber schön.",
+"A0"
+],
+[
+"bcfa5145",
+"Ist das Zimmer groß?",
+"A0"
+],
+[
+"c13035a0",
+"Nein, das Zimmer ist klein.",
+"A0"
+],
+[
+"d54f8244",
+"Was ist auf dem Tisch?",
+"A0"
+],
+[
+"f6dd8e4a",
+"Was sehe ich?",
+"A0"
+],
+[
+"7d05ec71",
+"Du siehst das Meer.",
+"A0"
+],
+[
+"28944b55",
+"Wie ist dein Zimmer?",
+"A0"
+],
+[
+"69aade6a",
+"Mein Zimmer ist groß und schön.",
+"A0"
+],
+[
+"e7355e94",
+"das Meer",
+"A0"
+],
+[
+"625e9f42",
+"Was ist groß?",
+"A0"
+],
+[
+"220748b1",
+"Was sehe ich durch das Fenster?",
+"A0"
+],
+[
+"d461f849",
+"Das Zimmer hat drei Fenster.",
+"A0"
+],
+[
+"957b42c7",
+"Das Zimmer ist klein und schön.",
+"A0"
+],
+[
+"69659786",
+"Wo ist das Zimmer?",
+"A0"
+],
+[
+"eb90b566",
+"Das Zimmer ist in einem Hotel.",
+"A0"
+],
+[
+"1311cdb7",
+"Wie ist das Buch?",
+"A0"
+],
+[
+"4f4aa58b",
+"Das Buch ist sehr gut.",
+"A0"
+],
+[
+"aba90bf2",
+"Auf dem Markt",
+"A0"
+],
+[
+"ceeb3d57",
+"Frau Weber ist auf dem Markt.",
+"A0"
+],
+[
+"516904bb",
+"Sie kauft Tomaten.",
+"A0"
+],
+[
+"01d30538",
+"Sie kauft Eier und Käse.",
+"A0"
+],
+[
+"bfd9175a",
+"„Was kostet das?“, fragt sie.",
+"A0"
+],
+[
+"d131f2ff",
+"„Zehn Euro, bitte.“",
+"A0"
+],
+[
+"4b4249e9",
+"Frau Weber sucht das Geld.",
+"A0"
+],
+[
+"ad53689a",
+"Wo ist das Geld?",
+"A0"
+],
+[
+"b0915bb3",
+"Das Geld ist zu Hause!",
+"A0"
+],
+[
+"afef9de4",
+"Der Mann lacht.",
+"A0"
+],
+[
+"a1e0dc06",
+"„Kein Problem“, sagt er. „Bis morgen!“",
+"A0"
+],
+[
+"b926ff2f",
+"Wo ist Frau Weber?",
+"A0"
+],
+[
+"1c630361",
+"Sie ist auf dem Markt.",
+"A0"
+],
+[
+"bd91702a",
+"Das Geld ist zu Hause.",
+"A0"
+],
+[
+"2d72c381",
+"Was kaufst du auf dem Markt?",
+"A0"
+],
+[
+"1ec7d1cf",
+"Ich kaufe Obst und Brot.",
+"A0"
+],
+[
+"98b056ff",
+"der Markt",
+"A0"
+],
+[
+"9df7e23d",
+"kaufen",
+"A0"
+],
+[
+"21e2c5d3",
+"kosten",
+"A0"
+],
+[
+"8cd66bc9",
+"das Geld",
+"A0"
+],
+[
+"dcce3117",
+"Was kauft Frau Weber?",
+"A0"
+],
+[
+"e9c2b541",
+"Was macht der Mann?",
+"A0"
+],
+[
+"b8ad75c9",
+"Frau Weber hat zehn Euro in der Tasche.",
+"A0"
+],
+[
+"164c87a0",
+"Der Mann sagt: „Bis morgen!“",
+"A0"
+],
+[
+"f997c000",
+"Ist der Mann nett?",
+"A0"
+],
+[
+"acaca532",
+"Ja, er ist sehr nett.",
+"A0"
+],
+[
+"08c3945f",
+"Kommt Frau Weber morgen?",
+"A0"
+],
+[
+"1f02e447",
+"Ja, sie kommt morgen mit dem Geld.",
+"A0"
+],
+[
+"f75a0d3a",
+"Blumen am Montag",
+"A0"
+],
+[
+"3b7574ab",
+"Tom sitzt im Bus.",
+"A0"
+],
+[
+"a5a32502",
+"Eine Frau sitzt neben Tom.",
+"A0"
+],
+[
+"95da6977",
+"Sie ist alt.",
+"A0"
+],
+[
+"cc2736e9",
+"Sie hat viele Blumen.",
+"A0"
+],
+[
+"d4e31c8f",
+"„Die Blumen sind schön“, sagt Tom.",
+"A0"
+],
+[
+"2213076a",
+"„Danke“, sagt die Frau. „Sie sind für meinen Mann.“",
+"A0"
+],
+[
+"f178daab",
+"„Hat er heute Geburtstag?“",
+"A0"
+],
+[
+"52291798",
+"„Nein“, sagt sie. „Heute ist Montag.“",
+"A0"
+],
+[
+"df23add6",
+"„Ich kaufe jeden Montag Blumen.“",
+"A0"
+],
+[
+"05526c9e",
+"Wo sitzt Tom?",
+"A0"
+],
+[
+"bd893fec",
+"Die Frau hat viele Blumen.",
+"A0"
+],
+[
+"d85d1c07",
+"Für wen sind die Blumen?",
+"A0"
+],
+[
+"5e832380",
+"Die Blumen sind für ihren Mann.",
+"A0"
+],
+[
+"977baafc",
+"Was machst du am Montag?",
+"A0"
+],
+[
+"d54cd8a9",
+"Am Montag arbeite ich.",
+"A0"
+],
+[
+"b25e3a40",
+"sitzen",
+"A0"
+],
+[
+"88e23019",
+"neben",
+"A0"
+],
+[
+"ec42dd8e",
+"die Blume",
+"A0"
+],
+[
+"e679ea4e",
+"Wer sitzt neben Tom?",
+"A0"
+],
+[
+"a69f2578",
+"Wann kauft die Frau Blumen?",
+"A0"
+],
+[
+"b03fac4c",
+"Die Blumen sind für Tom.",
+"A0"
+],
+[
+"2ae1cb2e",
+"Wie alt ist die Frau?",
+"A0"
+],
+[
+"0304e7fc",
+"Sie ist siebzig Jahre alt.",
+"A0"
+],
+[
+"86dd5e8c",
+"Hat der Mann Geburtstag?",
+"A0"
+],
+[
+"222350b9",
+"Nein, heute ist nur Montag.",
+"A0"
+],
+[
+"4cb9736f",
+"Oma hat Geburtstag",
+"A0"
+],
+[
+"8c90e43a",
+"Heute hat Oma Geburtstag.",
+"A0"
+],
+[
+"bc024c6f",
+"Sie ist achtzig Jahre alt.",
+"A0"
+],
+[
+"9312131e",
+"Wir kaufen einen Kuchen.",
+"A0"
+],
+[
+"dfc8d41b",
+"Wir singen ein Lied.",
+"A0"
+],
+[
+"3298ed1d",
+"Oma bekommt viele Geschenke.",
+"A0"
+],
+[
+"9320a4ac",
+"Ein Geschenk ist sehr groß.",
+"A0"
+],
+[
+"2c86f9ee",
+"Es ist ein Fahrrad!",
+"A0"
+],
+[
+"a9006f62",
+"Oma lacht.",
+"A0"
+],
+[
+"2f6d1d53",
+"Dann fährt sie schnell weg.",
+"A0"
+],
+[
+"d88abd6d",
+"Wer hat Geburtstag?",
+"A0"
+],
+[
+"08f06f53",
+"Oma hat Geburtstag.",
+"A0"
+],
+[
+"94c284b5",
+"Wie alt ist Oma?",
+"A0"
+],
+[
+"95c2594f",
+"Was ist das große Geschenk?",
+"A0"
+],
+[
+"fa136d1f",
+"Das große Geschenk ist ein Fahrrad.",
+"A0"
+],
+[
+"663a78dd",
+"singen",
+"A0"
+],
+[
+"790fb80f",
+"das Lied",
+"A0"
+],
+[
+"af6de7bb",
+"bekommen",
+"A0"
+],
+[
+"f4e76553",
+"das Geschenk",
+"A0"
+],
+[
+"2aba0240",
+"schnell",
+"A0"
+],
+[
+"603df1d5",
+"Was singen wir?",
+"A0"
+],
+[
+"02883da5",
+"Was macht Oma am Ende?",
+"A0"
+],
+[
+"46c751ad",
+"Oma ist acht Jahre alt.",
+"A0"
+],
+[
+"c6097249",
+"Oma bekommt ein Fahrrad.",
+"A0"
+],
+[
+"a26160c1",
+"Welche Farbe hat das Fahrrad?",
+"A0"
+],
+[
+"3976bebf",
+"Das Fahrrad ist blau.",
+"A0"
+],
+[
+"8dcf97a2",
+"Wohin fährt Oma?",
+"A0"
+],
+[
+"fac223de",
+"Oma fährt in den Park.",
+"A0"
+],
+[
+"cca53440",
+"Die neuen Schuhe",
+"A0"
+],
+[
+"50d690c9",
+"Leo kauft neue Schuhe.",
+"A0"
+],
+[
+"f64b44fa",
+"Die Schuhe sind rot.",
+"A0"
+],
+[
+"387af524",
+"Sie sind sehr schön.",
+"A0"
+],
+[
+"9e1c1c8e",
+"Aber sie sind zu klein.",
+"A0"
+],
+[
+"88578433",
+"Leo geht nach Hause.",
+"A0"
+],
+[
+"9c5997f4",
+"Seine Füße tun weh.",
+"A0"
+],
+[
+"a98a7f66",
+"Seine Schwester sieht die Schuhe.",
+"A0"
+],
+[
+"25aaf1f9",
+"Sie passen!",
+"A0"
+],
+[
+"4bd7da2b",
+"Jetzt hat sie neue Schuhe.",
+"A0"
+],
+[
+"48dfd62d",
+"Und Leo hat keine Schuhe.",
+"A0"
+],
+[
+"2f908db0",
+"Was kauft Leo?",
+"A0"
+],
+[
+"02e5dd06",
+"Welche Farbe haben die Schuhe?",
+"A0"
+],
+[
+"85afe48c",
+"Wer hat jetzt die Schuhe?",
+"A0"
+],
+[
+"710aa71d",
+"Seine Schwester hat jetzt die Schuhe.",
+"A0"
+],
+[
+"91987f0f",
+"Welche Farbe haben deine Schuhe?",
+"A0"
+],
+[
+"c19ebd09",
+"Meine Schuhe sind schwarz.",
+"A0"
+],
+[
+"269992eb",
+"neu",
+"A0"
+],
+[
+"3f5169be",
+"der Fuß",
+"A0"
+],
+[
+"09b5fd7a",
+"wehtun",
+"A0"
+],
+[
+"573cc10b",
+"passen",
+"A0"
+],
+[
+"c8080468",
+"sehen",
+"A0"
+],
+[
+"721c3e0e",
+"Was ist das Problem?",
+"A0"
+],
+[
+"1e0e76ce",
+"Die Schuhe sind grün.",
+"A0"
+],
+[
+"9494b692",
+"Die Schuhe passen der Schwester.",
+"A0"
+],
+[
+"3a5206fd",
+"Sind die Schuhe teuer?",
+"A0"
+],
+[
+"ba54e0e8",
+"Ja, sie kosten hundert Euro.",
+"A0"
+],
+[
+"0d0e51ca",
+"Ist Leo traurig?",
+"A0"
+],
+[
+"c6eb8817",
+"Ein bisschen. Aber seine Schwester ist glücklich.",
+"A0"
+],
+[
+"89e8aa66",
+"Mila in der Schule",
+"A0"
+],
+[
+"8b45e3a9",
+"Mila geht in die Schule.",
+"A0"
+],
+[
+"2af3a489",
+"Sie ist sechs Jahre alt.",
+"A0"
+],
+[
+"80d96616",
+"Die Schule ist groß.",
+"A0"
+],
+[
+"cfd56fd9",
+"Mila ist allein.",
+"A0"
+],
+[
+"fcc131b4",
+"Sie ist traurig.",
+"A0"
+],
+[
+"91df071a",
+"Ein Mädchen kommt.",
+"A0"
+],
+[
+"b46af7d4",
+"„Hallo, ich bin Ella“, sagt sie.",
+"A0"
+],
+[
+"7740f44c",
+"Ella hat zwei Bananen.",
+"A0"
+],
+[
+"0ae69e7b",
+"Sie gibt Mila eine Banane.",
+"A0"
+],
+[
+"b4732b54",
+"Jetzt hat Mila eine Freundin.",
+"A0"
+],
+[
+"30b47a41",
+"Wie alt ist Mila?",
+"A0"
+],
+[
+"5405ced1",
+"Mila ist sechs Jahre alt.",
+"A0"
+],
+[
+"13fab3ef",
+"Wie heißt das Mädchen?",
+"A0"
+],
+[
+"8011e2a9",
+"Das Mädchen heißt Ella.",
+"A0"
+],
+[
+"0bad3a70",
+"Was gibt Ella Mila?",
+"A0"
+],
+[
+"370c60f6",
+"Ella gibt Mila eine Banane.",
+"A0"
+],
+[
+"a07fcdc2",
+"Hast du einen guten Freund oder eine gute Freundin?",
+"A0"
+],
+[
+"0af92e35",
+"Ja, mein Freund heißt Daniel.",
+"A0"
+],
+[
+"0c8034ec",
+"das Mädchen",
+"A0"
+],
+[
+"31552c86",
+"geben",
+"A0"
+],
+[
+"fb977f80",
+"allein",
+"A0"
+],
+[
+"c8356bf0",
+"die Freundin",
+"A0"
+],
+[
+"012022dd",
+"Wie ist die Schule?",
+"A0"
+],
+[
+"415e91d9",
+"Wie viele Bananen hat Ella am Anfang?",
+"A0"
+],
+[
+"f4615ad3",
+"Am Ende ist Mila allein.",
+"A0"
+],
+[
+"259dcd4e",
+"Ella ist jetzt eine Freundin von Mila.",
+"A0"
+],
+[
+"2b021127",
+"Ist Mila jetzt glücklich?",
+"A0"
+],
+[
+"36ee43cd",
+"Ja, jetzt ist Mila glücklich.",
+"A0"
+],
+[
+"0000a4b9",
+"Wie viele Kinder sind in der Schule?",
+"A0"
+],
+[
+"c4dab79a",
+"In der Schule sind hundert Kinder.",
+"A0"
+],
+[
+"4f97d0f1",
+"Wer ist da?",
+"A0"
+],
+[
+"8b15e842",
+"Das Telefon klingelt.",
+"A0"
+],
+[
+"d4a7561a",
+"„Hallo, hier ist Sara.“",
+"A0"
+],
+[
+"71f73634",
+"„Hallo Sara! Wie geht es dir?“",
+"A0"
+],
+[
+"205b7a59",
+"„Gut, danke. Und dir?“",
+"A0"
+],
+[
+"3f99e720",
+"„Auch gut. Was machst du heute?“",
+"A0"
+],
+[
+"70088154",
+"„Ich arbeite. Und du?“",
+"A0"
+],
+[
+"7ef12e99",
+"„Ich koche Suppe für dich!“",
+"A0"
+],
+[
+"0b3a8499",
+"„Für mich? Wer bist du?“",
+"A0"
+],
+[
+"122d2f0e",
+"„Ich bin Karl.“",
+"A0"
+],
+[
+"3a4668ad",
+"„Ich kenne keinen Karl!“, sagt Sara.",
+"A0"
+],
+[
+"61231ec0",
+"„Oh. Magst du trotzdem Suppe?“",
+"A0"
+],
+[
+"c275cee7",
+"Wer ist am Telefon?",
+"A0"
+],
+[
+"6c2069f6",
+"Karl ist am Telefon.",
+"A0"
+],
+[
+"9bd56914",
+"Was macht Sara heute?",
+"A0"
+],
+[
+"3afd9d13",
+"Sara arbeitet heute.",
+"A0"
+],
+[
+"54a5d4ea",
+"Was kocht Karl?",
+"A0"
+],
+[
+"97be22ef",
+"Karl kocht Suppe.",
+"A0"
+],
+[
+"0e78dcc4",
+"Und du? Wie geht es dir heute?",
+"A0"
+],
+[
+"81a40d0b",
+"klingeln",
+"A0"
+],
+[
+"33c25b76",
+"die Suppe",
+"A0"
+],
+[
+"ae1d8fea",
+"kennen",
+"A0"
+],
+[
+"0c4ac0e6",
+"Wie geht es Sara?",
+"A0"
+],
+[
+"a30e1101",
+"Für wen kocht Karl?",
+"A0"
+],
+[
+"c87accb4",
+"Sara kennt Karl gut.",
+"A0"
+],
+[
+"204e273d",
+"Karl kocht heute.",
+"A0"
+],
+[
+"87e52707",
+"Kennt Sara Karl?",
+"A0"
+],
+[
+"3d04ab64",
+"Nein, sie kennt Karl nicht.",
+"A0"
+],
+[
+"51bfa49f",
+"Isst Sara die Suppe?",
+"A0"
+],
+[
+"fcbcb52a",
+"Ja! Die Suppe ist sehr gut.",
+"A0"
+],
+[
+"0704795b",
+"Beim Arzt",
+"A0"
+],
+[
+"a2119368",
+"Herr Braun ist beim Arzt.",
+"A0"
+],
+[
+"9ceff5b2",
+"„Was tut weh?“, fragt der Arzt.",
+"A0"
+],
+[
+"2406ae5f",
+"„Mein Kopf tut weh.“",
+"A0"
+],
+[
+"b2eb8053",
+"„Trinken Sie viel Wasser?“",
+"A0"
+],
+[
+"d27fc6d1",
+"„Nein, ich trinke nur Kaffee.“",
+"A0"
+],
+[
+"c5188007",
+"„Schlafen Sie gut?“",
+"A0"
+],
+[
+"bd624cd1",
+"„Nein, ich schlafe nicht.“",
+"A0"
+],
+[
+"34b52be8",
+"„Warum nicht?“, fragt der Arzt.",
+"A0"
+],
+[
+"97c9fb91",
+"„Ich trinke in der Nacht Kaffee!“",
+"A0"
+],
+[
+"48a90bbb",
+"Wo ist Herr Braun?",
+"A0"
+],
+[
+"f945a12b",
+"Sein Kopf tut weh.",
+"A0"
+],
+[
+"cfa4f094",
+"Was trinkt Herr Braun?",
+"A0"
+],
+[
+"da341c3d",
+"Er trinkt nur Kaffee.",
+"A0"
+],
+[
+"c79c2d46",
+"Schläfst du gut?",
+"A0"
+],
+[
+"4f70766e",
+"Ja, ich schlafe gut.",
+"A0"
+],
+[
+"f2429f87",
+"warum",
+"A0"
+],
+[
+"f08ea96f",
+"die Nacht",
+"A0"
+],
+[
+"f8e7c6e6",
+"Wer fragt: „Was tut weh?“",
+"A0"
+],
+[
+"18890143",
+"Wann trinkt Herr Braun Kaffee?",
+"A0"
+],
+[
+"e12194d4",
+"Herr Braun schläft gut.",
+"A0"
+],
+[
+"dd0f723e",
+"Herr Braun trinkt kein Wasser.",
+"A0"
+],
+[
+"b5782e98",
+"Was sagt der Arzt?",
+"A0"
+],
+[
+"26e8e2cc",
+"Der Arzt sagt: Trinken Sie Wasser!",
+"A0"
+],
+[
+"f07f7504",
+"Wie viel Kaffee trinkt Herr Braun?",
+"A0"
+],
+[
+"eb5fee53",
+"Er trinkt zehn Tassen am Tag.",
+"A0"
+],
+[
+"0ccf6fff",
+"Der Zug nach Köln",
+"A0"
+],
+[
+"31db6d8a",
+"Paula ist am Bahnhof.",
+"A0"
+],
+[
+"99e1b7a0",
+"Sie möchte nach Köln.",
+"A0"
+],
+[
+"506b85a4",
+"„Wann fährt der Zug?“, fragt sie.",
+"A0"
+],
+[
+"a7b3a2f6",
+"„Um zehn Uhr“, sagt ein Mann.",
+"A0"
+],
+[
+"acb086d8",
+"Der Zug kommt.",
+"A0"
+],
+[
+"55c53da2",
+"Paula trinkt Tee und liest ein Buch.",
+"A0"
+],
+[
+"eb89f035",
+"Der Zug ist schnell.",
+"A0"
+],
+[
+"735f45ca",
+"Dann hört sie: „Willkommen in Hamburg!“",
+"A0"
+],
+[
+"a1ccbcd7",
+"Oh nein! Das ist der falsche Zug!",
+"A0"
+],
+[
+"72d6ff22",
+"Wo ist Paula am Anfang?",
+"A0"
+],
+[
+"bead389c",
+"Der Zug fährt um zehn Uhr.",
+"A0"
+],
+[
+"b78b2dc9",
+"Wo ist Paula am Ende?",
+"A0"
+],
+[
+"63366959",
+"Paula ist in Hamburg.",
+"A0"
+],
+[
+"136ce39a",
+"Fährst du gern mit dem Zug?",
+"A0"
+],
+[
+"34a469f2",
+"Ja, ich fahre gern mit dem Zug.",
+"A0"
+],
+[
+"3965ad44",
+"hören",
+"A0"
+],
+[
+"6f720506",
+"falsch",
+"A0"
+],
+[
+"b5500ab5",
+"Wohin möchte Paula?",
+"A0"
+],
+[
+"0618441e",
+"Was trinkt Paula?",
+"A0"
+],
+[
+"57d5a8db",
+"Der Zug fährt nach Köln.",
+"A0"
+],
+[
+"22902d0b",
+"Paula liest ein Buch.",
+"A0"
+],
+[
+"82d787c0",
+"Was macht Paula in Hamburg?",
+"A0"
+],
+[
+"505e409d",
+"Sie isst Fisch. Dann fährt sie nach Köln.",
+"A0"
+],
+[
+"3498c2a4",
+"Das Buch ist sehr gut. Paula hört nichts!",
+"A0"
+],
+[
+"9abb9ccf",
+"Gute Nacht, Papa!",
+"A0"
+],
+[
+"e3f1c75a",
+"Es ist neun Uhr.",
+"A0"
+],
+[
+"8bfcb33e",
+"Das Kind ist im Bett.",
+"A0"
+],
+[
+"007d97f5",
+"„Papa, ich möchte Wasser.“",
+"A0"
+],
+[
+"6d3b6c12",
+"Papa bringt Wasser.",
+"A0"
+],
+[
+"35901076",
+"„Papa, ich möchte ein Buch.“",
+"A0"
+],
+[
+"f2afc580",
+"Papa liest ein Buch.",
+"A0"
+],
+[
+"cf3b39c5",
+"„Papa, ich möchte noch ein Buch!“",
+"A0"
+],
+[
+"151cdaeb",
+"Papa sagt nichts.",
+"A0"
+],
+[
+"23455047",
+"Das Kind sieht Papa an.",
+"A0"
+],
+[
+"c4a9577c",
+"Papa schläft!",
+"A0"
+],
+[
+"ea250313",
+"„Gute Nacht, Papa“, sagt das Kind.",
+"A0"
+],
+[
+"09ec9c64",
+"Wo ist das Kind?",
+"A0"
+],
+[
+"28f0ed8f",
+"Was bringt Papa?",
+"A0"
+],
+[
+"78867728",
+"Wer schläft am Ende?",
+"A0"
+],
+[
+"cba96281",
+"Papa schläft.",
+"A0"
+],
+[
+"0c99500a",
+"nichts",
+"A0"
+],
+[
+"03adc50b",
+"Was möchte das Kind zuerst?",
+"A0"
+],
+[
+"40819480",
+"Was macht Papa mit dem Buch?",
+"A0"
+],
+[
+"4cfa8075",
+"Papa ist müde.",
+"A0"
+],
+[
+"7659a8fc",
+"Wie alt ist das Kind?",
+"A0"
+],
+[
+"4cb913ec",
+"Das Kind ist vier Jahre alt.",
+"A0"
+],
+[
+"faae32e5",
+"Schläft das Kind auch?",
+"A0"
+],
+[
+"819646a0",
+"Ja, jetzt schläft das Kind auch.",
+"A0"
+],
+[
+"c865d687",
+"Das rote Fahrrad",
+"A1"
+],
+[
+"18cf5306",
+"Jan hat ein rotes Fahrrad.",
+"A1"
+],
+[
+"e04a3532",
+"Er fährt jeden Tag mit dem Fahrrad zur Arbeit.",
+"A1"
+],
+[
+"e4978469",
+"Heute ist das Fahrrad nicht da.",
+"A1"
+],
+[
+"b8023728",
+"Jan sucht es im Garten und auf der Straße.",
+"A1"
+],
+[
+"d9ba0318",
+"Er ist traurig und geht zu Fuß.",
+"A1"
+],
+[
+"728a520d",
+"Vor der Bäckerei steht ein rotes Fahrrad.",
+"A1"
+],
+[
+"8a8b3a0d",
+"„Das ist mein Fahrrad!“, ruft Jan.",
+"A1"
+],
+[
+"f06fcf33",
+"Da kommt sein Nachbar aus der Bäckerei.",
+"A1"
+],
+[
+"8da748e8",
+"„Guten Morgen, Jan! Gestern warst du hier.",
+"A1"
+],
+[
+"d5700df6",
+"Du bist zu Fuß nach Hause gegangen!“",
+"A1"
+],
+[
+"b5b64cde",
+"Jan wird rot und kauft zwei Brötchen.",
+"A1"
+],
+[
+"2f960872",
+"Das Fahrrad ist rot.",
+"A1"
+],
+[
+"e9f076ae",
+"Wo sucht Jan das Fahrrad?",
+"A1"
+],
+[
+"58f03810",
+"Er sucht es im Garten und auf der Straße.",
+"A1"
+],
+[
+"b76d5a18",
+"Wo steht das Fahrrad?",
+"A1"
+],
+[
+"0a8650a2",
+"Es steht vor der Bäckerei.",
+"A1"
+],
+[
+"632b392b",
+"Wer kommt aus der Bäckerei?",
+"A1"
+],
+[
+"d6fac736",
+"Der Nachbar kommt aus der Bäckerei.",
+"A1"
+],
+[
+"0a0e68bf",
+"Wie fährst du zur Arbeit?",
+"A1"
+],
+[
+"8c3a66b9",
+"Ich fahre mit der Bahn zur Arbeit.",
+"A1"
+],
+[
+"c3b07d99",
+"der Garten",
+"A0"
+],
+[
+"f5388f7a",
+"die Bäckerei",
+"A0"
+],
+[
+"8947c128",
+"stehen",
+"A0"
+],
+[
+"9611e1cb",
+"der Nachbar",
+"A0"
+],
+[
+"55c7d6e1",
+"Wie geht Jan heute?",
+"A1"
+],
+[
+"07c44754",
+"Wann war Jan in der Bäckerei?",
+"A1"
+],
+[
+"d7dd7e73",
+"Was kauft Jan?",
+"A1"
+],
+[
+"ffd98bcb",
+"Der Nachbar hat das Fahrrad gestohlen.",
+"A1"
+],
+[
+"1ebed1c1",
+"Jan hat das Fahrrad vergessen.",
+"A1"
+],
+[
+"2a279ca0",
+"Warum wird Jan rot?",
+"A1"
+],
+[
+"d859cbe0",
+"Er hat sein Fahrrad vergessen. Das ist ihm peinlich.",
+"A1"
+],
+[
+"634b43ea",
+"Für wen ist das zweite Brötchen?",
+"A1"
+],
+[
+"c5584fd7",
+"Das zweite Brötchen ist für den Nachbarn.",
+"A1"
+],
+[
+"6467a3a5",
+"Ist das Fahrrad kaputt?",
+"A1"
+],
+[
+"179359ce",
+"Nein, das Fahrrad ist nicht kaputt.",
+"A1"
+],
+[
+"76de9e82",
+"Alles falsch!",
+"A1"
+],
+[
+"5c549eb2",
+"Eva und Felix gehen ins Restaurant.",
+"A1"
+],
+[
+"df23087b",
+"Sie haben großen Hunger.",
+"A1"
+],
+[
+"087abea5",
+"Eva möchte Fisch, und Felix möchte Nudeln.",
+"A1"
+],
+[
+"6f446457",
+"Die Kellnerin bringt das Essen.",
+"A1"
+],
+[
+"38c53e3e",
+"Aber Eva bekommt die Nudeln, und Felix bekommt den Fisch.",
+"A1"
+],
+[
+"0b54a773",
+"„Entschuldigung, das ist falsch“, sagt Felix.",
+"A1"
+],
+[
+"75e0c7b5",
+"Aber Eva isst schon.",
+"A1"
+],
+[
+"e970ca38",
+"„Die Nudeln sind sehr gut!“, sagt sie.",
+"A1"
+],
+[
+"a7270da5",
+"Da probiert Felix den Fisch.",
+"A1"
+],
+[
+"624294c6",
+"„Lecker!“, sagt er.",
+"A1"
+],
+[
+"9495e05e",
+"Nächste Woche kommen sie wieder.",
+"A1"
+],
+[
+"4bfcd7ae",
+"„Bitte bringen Sie uns wieder alles falsch!“",
+"A1"
+],
+[
+"c664d8d6",
+"Was möchte Eva essen?",
+"A1"
+],
+[
+"17420dff",
+"Eva möchte Fisch essen.",
+"A1"
+],
+[
+"b3de494a",
+"Wer bringt das Essen?",
+"A1"
+],
+[
+"ed235680",
+"Was bekommt Eva?",
+"A1"
+],
+[
+"9bdf80a6",
+"Eva bekommt die Nudeln.",
+"A1"
+],
+[
+"688ed1b7",
+"Wie ist der Fisch?",
+"A1"
+],
+[
+"51cdb5a9",
+"Der Fisch ist lecker.",
+"A1"
+],
+[
+"53adfd4a",
+"Was isst du gern im Restaurant?",
+"A1"
+],
+[
+"b3168519",
+"Ich esse gern Pizza.",
+"A1"
+],
+[
+"283359f3",
+"der Hunger",
+"A0"
+],
+[
+"35ac692f",
+"die Nudel",
+"A0"
+],
+[
+"c4980f67",
+"die Kellnerin",
+"A0"
+],
+[
+"80ebfd85",
+"probieren",
+"A0"
+],
+[
+"4095bc46",
+"Wer sagt: „Das ist falsch“?",
+"A1"
+],
+[
+"fca52d6c",
+"Was macht Eva?",
+"A1"
+],
+[
+"a95b59f8",
+"Wann kommen sie wieder?",
+"A1"
+],
+[
+"23378db9",
+"Felix möchte am Anfang Nudeln.",
+"A1"
+],
+[
+"8f5330dd",
+"Der Fisch ist schlecht.",
+"A1"
+],
+[
+"05efc130",
+"Ist Felix böse?",
+"A1"
+],
+[
+"cfe7da44",
+"Nein, er findet den Fisch lecker.",
+"A1"
+],
+[
+"49268ffb",
+"Was trinken Eva und Felix?",
+"A1"
+],
+[
+"9386e9bb",
+"Sie trinken Wasser und Saft.",
+"A1"
+],
+[
+"8fdd4906",
+"Was macht die Kellnerin?",
+"A1"
+],
+[
+"527ae9df",
+"Die Kellnerin lacht. Jetzt bringt sie immer alles falsch.",
+"A1"
+],
+[
+"9c24c373",
+"Die kleine Pflanze",
+"A1"
+],
+[
+"d7fadd79",
+"Frau Lang hat eine kleine Pflanze.",
+"A1"
+],
+[
+"9864bc96",
+"Sie steht am Fenster in der Küche.",
+"A1"
+],
+[
+"4993013d",
+"Frau Lang gibt ihr jeden Tag Wasser.",
+"A1"
+],
+[
+"66e6ee1d",
+"Sie spricht auch mit der Pflanze.",
+"A1"
+],
+[
+"f53a1526",
+"Aber die Pflanze wird nicht groß.",
+"A1"
+],
+[
+"3ce5d561",
+"Frau Lang ist traurig und ruft ihren Enkel an.",
+"A1"
+],
+[
+"181997a1",
+"Der Enkel kommt und sieht die Pflanze.",
+"A1"
+],
+[
+"c0990196",
+"Er lacht laut.",
+"A1"
+],
+[
+"84c2f940",
+"„Oma, die Pflanze ist aus Plastik!“",
+"A1"
+],
+[
+"300a0b93",
+"„Dann braucht sie kein Wasser“, sagt Frau Lang.",
+"A1"
+],
+[
+"d5b71158",
+"„Aber ich spreche weiter mit ihr.“",
+"A1"
+],
+[
+"cae53b44",
+"Wo steht die Pflanze?",
+"A1"
+],
+[
+"10adc2d1",
+"Die Pflanze steht am Fenster in der Küche.",
+"A1"
+],
+[
+"a0913f8a",
+"Was gibt Frau Lang der Pflanze?",
+"A1"
+],
+[
+"3b6e76a4",
+"Sie gibt der Pflanze Wasser.",
+"A1"
+],
+[
+"1ee14656",
+"Wen ruft Frau Lang an?",
+"A1"
+],
+[
+"61ddb8d7",
+"Sie ruft ihren Enkel an.",
+"A1"
+],
+[
+"475edce3",
+"Warum wird die Pflanze nicht groß?",
+"A1"
+],
+[
+"85d9b540",
+"Die Pflanze ist aus Plastik.",
+"A1"
+],
+[
+"41879cfe",
+"Hast du Pflanzen zu Hause?",
+"A1"
+],
+[
+"10d89476",
+"Ja, ich habe drei Pflanzen.",
+"A1"
+],
+[
+"d16fad39",
+"die Pflanze",
+"A0"
+],
+[
+"41748c01",
+"der Enkel",
+"A0"
+],
+[
+"e2dbddeb",
+"weiter",
+"A0"
+],
+[
+"06e007f8",
+"Was macht Frau Lang jeden Tag?",
+"A1"
+],
+[
+"8935b13c",
+"Was macht der Enkel?",
+"A1"
+],
+[
+"8638aab0",
+"Was braucht die Pflanze?",
+"A1"
+],
+[
+"bf873119",
+"Frau Lang spricht nicht mehr mit der Pflanze.",
+"A1"
+],
+[
+"78cd76f0",
+"Was sagt Frau Lang zu der Pflanze?",
+"A1"
+],
+[
+"bec8275d",
+"Sie sagt jeden Morgen: Guten Morgen, meine Kleine!",
+"A1"
+],
+[
+"8ddbb2d0",
+"Wie heißt der Enkel?",
+"A1"
+],
+[
+"aa63789b",
+"Der Enkel heißt Moritz.",
+"A1"
+],
+[
+"df68f6b4",
+"Kauft sie eine neue Pflanze?",
+"A1"
+],
+[
+"094abf95",
+"Ja, der Enkel bringt ihr eine echte Pflanze.",
+"A1"
+],
+[
+"fb028284",
+"Die neue Wohnung",
+"A1"
+],
+[
+"50f7cbdd",
+"Samira hat eine neue Wohnung.",
+"A1"
+],
+[
+"aae01fc0",
+"Die Wohnung ist ganz oben, im fünften Stock.",
+"A1"
+],
+[
+"e3d7eeff",
+"Es gibt keinen Aufzug.",
+"A1"
+],
+[
+"7baee163",
+"Ihre Freunde tragen die Möbel nach oben.",
+"A1"
+],
+[
+"0c5c5b72",
+"Das Sofa ist sehr schwer.",
+"A1"
+],
+[
+"f1e51997",
+"Nach zwei Stunden sind alle müde.",
+"A1"
+],
+[
+"d0ad64f8",
+"Samira steht vor der Tür.",
+"A1"
+],
+[
+"c581e7ec",
+"Aber der Schlüssel passt nicht.",
+"A1"
+],
+[
+"aba218cf",
+"An der Tür steht ein Name: Familie Fischer.",
+"A1"
+],
+[
+"6ddce5de",
+"„Oh nein“, sagt Samira. „Das ist das falsche Haus!“",
+"A1"
+],
+[
+"7839a571",
+"Familie Fischer öffnet die Tür und kocht Kaffee für alle.",
+"A1"
+],
+[
+"73ae0eaf",
+"Was hat Samira?",
+"A1"
+],
+[
+"c2d01b83",
+"Was tragen die Freunde?",
+"A1"
+],
+[
+"6d56022d",
+"Sie tragen die Möbel.",
+"A1"
+],
+[
+"fe5b7559",
+"Was ist sehr schwer?",
+"A1"
+],
+[
+"c9de40bd",
+"Warum passt der Schlüssel nicht?",
+"A1"
+],
+[
+"021e19e2",
+"Das ist das falsche Haus.",
+"A1"
+],
+[
+"7db8275f",
+"Ich wohne in einer Wohnung in Seoul.",
+"A1"
+],
+[
+"a7e9a897",
+"oben",
+"A0"
+],
+[
+"0899f5ce",
+"der Stock",
+"A0"
+],
+[
+"50d4a936",
+"der Aufzug",
+"A0"
+],
+[
+"7efc54a4",
+"tragen",
+"A0"
+],
+[
+"af9bf62b",
+"die Möbel",
+"A0"
+],
+[
+"f27c61f5",
+"schwer",
+"A0"
+],
+[
+"629f5330",
+"In welchem Stock ist die Wohnung?",
+"A1"
+],
+[
+"8dc20765",
+"Wie sind alle nach zwei Stunden?",
+"A1"
+],
+[
+"0fa3e209",
+"Was macht Familie Fischer?",
+"A1"
+],
+[
+"ca660548",
+"Das Haus hat einen Aufzug.",
+"A1"
+],
+[
+"156cb9c9",
+"Der Name an der Tür ist Fischer.",
+"A1"
+],
+[
+"1be9625c",
+"Wo ist das richtige Haus?",
+"A1"
+],
+[
+"3d74c1d4",
+"Das richtige Haus ist nebenan.",
+"A1"
+],
+[
+"9c2a0534",
+"Ist Familie Fischer nett?",
+"A1"
+],
+[
+"9b82dffb",
+"Ja, sie sind sehr nett. Jetzt sind sie Freunde.",
+"A1"
+],
+[
+"47baf2f5",
+"Was machen die Freunde dann?",
+"A1"
+],
+[
+"8286cac0",
+"Sie tragen das Sofa wieder nach unten.",
+"A1"
+],
+[
+"6893f9dc",
+"Ein Tag am Meer",
+"A1"
+],
+[
+"57f3d95e",
+"Familie Roth fährt ans Meer.",
+"A1"
+],
+[
+"fe050144",
+"Im Auto singen alle laut.",
+"A1"
+],
+[
+"0f929f11",
+"Nach drei Stunden sind sie am Strand.",
+"A1"
+],
+[
+"08699fa9",
+"Das Wasser ist kalt, aber die Sonne scheint.",
+"A1"
+],
+[
+"bd849427",
+"Der Vater ist müde und schläft im Sand.",
+"A1"
+],
+[
+"834d29d8",
+"Die Kinder holen Sand und Wasser.",
+"A1"
+],
+[
+"c751479f",
+"Sie bauen ein großes Schloss.",
+"A1"
+],
+[
+"fc312461",
+"Die Mutter macht viele Fotos.",
+"A1"
+],
+[
+"6b37a272",
+"Da wacht der Vater auf.",
+"A1"
+],
+[
+"36e9f394",
+"Er möchte aufstehen, aber das geht nicht.",
+"A1"
+],
+[
+"400adc78",
+"Er ist im Schloss!",
+"A1"
+],
+[
+"8ba2db31",
+"Wohin fährt Familie Roth?",
+"A1"
+],
+[
+"d7422ca9",
+"Sie fahren ans Meer.",
+"A1"
+],
+[
+"7f6309d6",
+"Wie ist das Wasser?",
+"A1"
+],
+[
+"3b0bab1e",
+"Das Wasser ist kalt.",
+"A1"
+],
+[
+"4971cc8d",
+"Was bauen die Kinder?",
+"A1"
+],
+[
+"ceb91b3b",
+"Wo ist der Vater am Ende?",
+"A1"
+],
+[
+"106cdbaf",
+"Der Vater ist im Schloss.",
+"A1"
+],
+[
+"e57ee627",
+"Was machst du gern am Meer?",
+"A1"
+],
+[
+"86e4a584",
+"Ich schwimme gern.",
+"A1"
+],
+[
+"6155240e",
+"das Auto",
+"A0"
+],
+[
+"cbf41208",
+"der Strand",
+"A0"
+],
+[
+"d0a69494",
+"scheinen",
+"A0"
+],
+[
+"4b1103a2",
+"der Sand",
+"A0"
+],
+[
+"8ae94efc",
+"bauen",
+"A0"
+],
+[
+"c5f4cabe",
+"das Schloss",
+"A0"
+],
+[
+"6b6ac4cc",
+"Was machen alle im Auto?",
+"A1"
+],
+[
+"032de9ae",
+"Wer macht Fotos?",
+"A1"
+],
+[
+"4c1362fa",
+"Warum kann der Vater nicht aufstehen?",
+"A1"
+],
+[
+"8bac8b87",
+"Die Kinder bauen ein kleines Auto.",
+"A1"
+],
+[
+"994291fa",
+"Wie viele Kinder hat Familie Roth?",
+"A1"
+],
+[
+"54fdeac5",
+"Sie haben drei Kinder.",
+"A1"
+],
+[
+"be3ebd41",
+"Ist der Vater böse?",
+"A1"
+],
+[
+"0be9b53c",
+"Nein, er lacht. Er ist jetzt der König.",
+"A1"
+],
+[
+"c9e3884b",
+"Was machen sie dann?",
+"A1"
+],
+[
+"4c4b0615",
+"Dann essen alle ein Eis.",
+"A1"
+],
+[
+"729a0e3b",
+"Der Deutschkurs",
+"A1"
+],
+[
+"a141136d",
+"Amir lernt Deutsch.",
+"A1"
+],
+[
+"28f2a345",
+"Der Kurs beginnt um neun Uhr.",
+"A1"
+],
+[
+"94907401",
+"Im Kurs sind zwölf Personen.",
+"A1"
+],
+[
+"386955a7",
+"Die Lehrerin fragt: „Woher kommst du, Amir?“",
+"A1"
+],
+[
+"f4770a64",
+"Amir ist nervös.",
+"A1"
+],
+[
+"deb3cbee",
+"„Ich komme aus Montag!“, sagt er.",
+"A1"
+],
+[
+"542e0ae9",
+"Alle lachen, und Amir lacht auch.",
+"A1"
+],
+[
+"eca29fc3",
+"„Fehler sind gut“, sagt die Lehrerin. „So lernen wir.“",
+"A1"
+],
+[
+"ac8ec554",
+"Dann möchte sie einen Satz auf Arabisch sagen.",
+"A1"
+],
+[
+"e027cfd3",
+"Sie sagt: „Ich bin ein Tisch.“",
+"A1"
+],
+[
+"dc2143e3",
+"Jetzt lacht Amir sehr laut.",
+"A1"
+],
+[
+"a8ee234d",
+"Was lernt Amir?",
+"A1"
+],
+[
+"30b996c1",
+"Wann beginnt der Kurs?",
+"A1"
+],
+[
+"bbf049ea",
+"Was fragt die Lehrerin?",
+"A1"
+],
+[
+"97a1e9ba",
+"Sie fragt: Woher kommst du?",
+"A1"
+],
+[
+"7303c7d6",
+"Was sagt die Lehrerin über Fehler?",
+"A1"
+],
+[
+"6f3f57cf",
+"Fehler sind gut.",
+"A1"
+],
+[
+"00154229",
+"Warum lernst du Deutsch?",
+"A1"
+],
+[
+"04ee0e62",
+"Ich lerne Deutsch, weil es Spaß macht.",
+"A1"
+],
+[
+"8f19f97b",
+"der Kurs",
+"A0"
+],
+[
+"7ea90b73",
+"beginnen",
+"A0"
+],
+[
+"0a3000c2",
+"die Lehrerin",
+"A0"
+],
+[
+"8df6c7c2",
+"woher",
+"A0"
+],
+[
+"4548a72a",
+"der Satz",
+"A0"
+],
+[
+"39215bcb",
+"Wie viele Personen sind im Kurs?",
+"A1"
+],
+[
+"f876e907",
+"Wie ist Amir am Anfang?",
+"A1"
+],
+[
+"60146e58",
+"Was sagt die Lehrerin auf Arabisch?",
+"A1"
+],
+[
+"ef39826f",
+"Amir kommt aus Montag.",
+"A1"
+],
+[
+"c286c7f2",
+"Am Ende lacht Amir laut.",
+"A1"
+],
+[
+"22f9cbd8",
+"Woher kommt Amir?",
+"A1"
+],
+[
+"974825f2",
+"Amir kommt aus Ägypten.",
+"A1"
+],
+[
+"4949eee3",
+"Spricht die Lehrerin Arabisch?",
+"A1"
+],
+[
+"8e8d4f2a",
+"Nur ein bisschen. Sie lernt es jetzt von Amir.",
+"A1"
+],
+[
+"18ca8d8e",
+"Ist der Kurs schwer?",
+"A1"
+],
+[
+"0f5c93fd",
+"Ein bisschen, aber er macht Spaß.",
+"A1"
+],
+[
+"9fffc4e6",
+"Der Hund im Café",
+"A1"
+],
+[
+"c31665b1",
+"Anna geht in ein Café.",
+"A1"
+],
+[
+"0c078312",
+"Sie bestellt einen Kaffee und ein Stück Kuchen.",
+"A1"
+],
+[
+"b6b211a9",
+"Unter dem Tisch sitzt ein kleiner Hund.",
+"A1"
+],
+[
+"9d1e1d30",
+"Der Hund ist allein.",
+"A1"
+],
+[
+"a4f35bf5",
+"„Wem gehört der Hund?“, fragt Anna.",
+"A1"
+],
+[
+"f6f1f5a6",
+"„Das weiß ich nicht“, sagt der Kellner.",
+"A1"
+],
+[
+"ccceac06",
+"Anna steht auf und holt eine Zeitung.",
+"A1"
+],
+[
+"33a764c4",
+"Dann kommt sie zurück.",
+"A1"
+],
+[
+"889ec9e7",
+"Der Teller ist leer!",
+"A1"
+],
+[
+"175d4771",
+"Der Hund schläft, und seine Nase ist weiß von Sahne.",
+"A1"
+],
+[
+"c92a92de",
+"Da kommt ein alter Mann in das Café.",
+"A1"
+],
+[
+"ecda6715",
+"„Da bist du ja, Bruno!“, ruft er.",
+"A1"
+],
+[
+"ec19f2ff",
+"Er sieht den Teller und lacht.",
+"A1"
+],
+[
+"89ebb1e1",
+"Dann kauft er Anna ein neues Stück Kuchen.",
+"A1"
+],
+[
+"f70585a3",
+"Was bestellt Anna im Café?",
+"A1"
+],
+[
+"a3fe1650",
+"Wo sitzt der Hund?",
+"A1"
+],
+[
+"f7ff13fa",
+"Der Hund sitzt unter dem Tisch.",
+"A1"
+],
+[
+"0062fcf1",
+"Warum ist der Teller leer?",
+"A1"
+],
+[
+"548abeef",
+"Der Hund hat den Kuchen gefressen.",
+"A1"
+],
+[
+"45ec7391",
+"Was kauft der alte Mann?",
+"A1"
+],
+[
+"e40994b0",
+"Er kauft ein neues Stück Kuchen für Anna.",
+"A1"
+],
+[
+"140dc24f",
+"Magst du Hunde?",
+"A1"
+],
+[
+"204bf3cf",
+"Ja, ich mag Hunde sehr.",
+"A1"
+],
+[
+"aa94c448",
+"der Teller",
+"A0"
+],
+[
+"2a51cdfd",
+"leer",
+"A0"
+],
+[
+"0e82de58",
+"die Sahne",
+"A0"
+],
+[
+"ad1aafe2",
+"Was macht der Hund am Ende?",
+"A1"
+],
+[
+"6150d83c",
+"Was holt Anna?",
+"A1"
+],
+[
+"a6c4d352",
+"Wer lacht?",
+"A1"
+],
+[
+"42ee7e8b",
+"Der Kellner kennt den Hund.",
+"A1"
+],
+[
+"b136c91f",
+"Die Nase von Bruno ist weiß.",
+"A1"
+],
+[
+"3081f3c4",
+"Wie heißt der Hund?",
+"A1"
+],
+[
+"d754852f",
+"Der Hund heißt Bruno. Er ist klein und sehr hungrig.",
+"A1"
+],
+[
+"9eaf57d2",
+"Ist Anna böse?",
+"A1"
+],
+[
+"27dc784a",
+"Nein, Anna ist nicht böse. Sie findet Bruno süß.",
+"A1"
+],
+[
+"dfa56d37",
+"Wer ist der alte Mann?",
+"A1"
+],
+[
+"eaf2ca3f",
+"Der alte Mann ist der Besitzer von Bruno. Er sucht seinen Hund.",
+"A1"
+],
+[
+"483484b6",
+"Warum holt Anna eine Zeitung?",
+"A1"
+],
+[
+"c9b8251d",
+"Sie möchte im Café etwas lesen.",
+"A1"
+],
+[
+"b817b9cf",
+"Der falsche Koffer",
+"A1"
+],
+[
+"96ca677e",
+"Paul ist am Flughafen in Hamburg.",
+"A1"
+],
+[
+"d1843d26",
+"Er nimmt seinen schwarzen Koffer und fährt nach Hause.",
+"A1"
+],
+[
+"14436550",
+"Zu Hause öffnet er den Koffer.",
+"A1"
+],
+[
+"7743faa5",
+"Aber was ist das?",
+"A1"
+],
+[
+"c0e9e58d",
+"In dem Koffer sind zwanzig kleine Teddybären!",
+"A1"
+],
+[
+"89158cf6",
+"Paul findet auch eine Telefonnummer.",
+"A1"
+],
+[
+"397fbf18",
+"Er ruft an, und eine Frau antwortet.",
+"A1"
+],
+[
+"c3ff33f5",
+"„Mein Name ist Rosa“, sagt sie. „Ich habe Ihren Koffer.“",
+"A1"
+],
+[
+"32e4047a",
+"„Und ich habe Ihre Bären“, sagt Paul.",
+"A1"
+],
+[
+"e2ca8b11",
+"Am Abend treffen sie sich am Bahnhof.",
+"A1"
+],
+[
+"94911581",
+"Rosa ist Ärztin und arbeitet mit Kindern.",
+"A1"
+],
+[
+"a68c1911",
+"Jedes Kind bekommt einen Bären.",
+"A1"
+],
+[
+"497305d4",
+"Paul gibt ihr den Koffer.",
+"A1"
+],
+[
+"cdd11c10",
+"Rosa gibt ihm seinen Koffer und einen kleinen Bären.",
+"A1"
+],
+[
+"1072facd",
+"Wo ist Paul am Anfang?",
+"A1"
+],
+[
+"8cf6a5d9",
+"Was ist in dem Koffer?",
+"A1"
+],
+[
+"b1e9cdf0",
+"In dem Koffer sind zwanzig kleine Teddybären.",
+"A1"
+],
+[
+"0cc9751d",
+"Was ist Rosa von Beruf?",
+"A1"
+],
+[
+"8a2b2c31",
+"Rosa ist Ärztin.",
+"A1"
+],
+[
+"47ea250b",
+"Wo treffen sich Paul und Rosa?",
+"A1"
+],
+[
+"f08d5ebd",
+"Sie treffen sich am Bahnhof.",
+"A1"
+],
+[
+"39a66043",
+"Was ist in deinem Koffer, wenn du reist?",
+"A1"
+],
+[
+"3e781c5a",
+"In meinem Koffer sind Kleidung, Schuhe und ein Buch.",
+"A1"
+],
+[
+"1fe73492",
+"öffnen",
+"A0"
+],
+[
+"c294e9be",
+"die Telefonnummer",
+"A0"
+],
+[
+"4f13bde1",
+"antworten",
+"A0"
+],
+[
+"534501f8",
+"die Ärztin",
+"A0"
+],
+[
+"7ef0d9cf",
+"Was ist in dem Koffer von Rosa?",
+"A1"
+],
+[
+"7f15c164",
+"Mit wem arbeitet Rosa?",
+"A1"
+],
+[
+"6bfe05e8",
+"Was bekommt Paul am Ende?",
+"A1"
+],
+[
+"9ca06a0a",
+"Paul öffnet den Koffer am Flughafen.",
+"A1"
+],
+[
+"1398b60e",
+"Rosa hat den Koffer von Paul.",
+"A1"
+],
+[
+"9ce07299",
+"Für wen sind die Bären?",
+"A1"
+],
+[
+"03b7c9ba",
+"Die Bären sind für die kranken Kinder im Krankenhaus.",
+"A1"
+],
+[
+"4c798b7b",
+"Welche Farbe hat der Koffer?",
+"A1"
+],
+[
+"d62f95f2",
+"Der Koffer ist schwarz. Viele Koffer sind schwarz!",
+"A1"
+],
+[
+"7c37b854",
+"Wie findet Paul Rosa?",
+"A1"
+],
+[
+"dac343b2",
+"Im Koffer ist eine Telefonnummer. Paul ruft einfach an.",
+"A1"
+],
+[
+"d424e973",
+"Warum bekommt Paul einen Bären?",
+"A1"
+],
+[
+"3a5a472e",
+"Rosa möchte Danke sagen.",
+"A1"
+],
+[
+"088a02bb",
+"Allein im Büro",
+"A1"
+],
+[
+"b5662b9c",
+"Es ist acht Uhr, und Mia schläft noch.",
+"A1"
+],
+[
+"4c33ffe6",
+"Plötzlich sieht sie die Uhr.",
+"A1"
+],
+[
+"eb93925d",
+"„Oh nein! Ich komme zu spät zur Arbeit!“",
+"A1"
+],
+[
+"2fe23dfc",
+"Sie trinkt keinen Kaffee und isst kein Brot.",
+"A1"
+],
+[
+"5fe96d44",
+"Mia läuft schnell zum Bus.",
+"A1"
+],
+[
+"72750b88",
+"Die Straße ist sehr ruhig.",
+"A1"
+],
+[
+"2d65a5de",
+"Im Bus sitzt nur ein Mann mit einer Angel.",
+"A1"
+],
+[
+"e0ec6000",
+"Mia findet das komisch.",
+"A1"
+],
+[
+"f69548cf",
+"Das Büro ist dunkel, und die Tür ist zu.",
+"A1"
+],
+[
+"ed4087af",
+"Mia ruft ihre Kollegin an.",
+"A1"
+],
+[
+"e6d4fa1d",
+"„Wo seid ihr alle?“, fragt sie.",
+"A1"
+],
+[
+"cc713500",
+"„Im Bett“, sagt die Kollegin. „Heute ist Sonntag!“",
+"A1"
+],
+[
+"4a73eac8",
+"Mia lacht, kauft frische Brötchen und geht wieder nach Hause.",
+"A1"
+],
+[
+"4269c3fb",
+"Wie spät ist es am Anfang?",
+"A1"
+],
+[
+"0a4a5420",
+"Was trinkt Mia am Morgen?",
+"A1"
+],
+[
+"ebda046f",
+"Sie trinkt nichts. Sie hat keine Zeit.",
+"A1"
+],
+[
+"941b0a82",
+"Wen sieht Mia im Bus?",
+"A1"
+],
+[
+"bcb9f4f0",
+"Sie sieht einen Mann mit einer Angel.",
+"A1"
+],
+[
+"89112d1a",
+"Warum ist das Büro zu?",
+"A1"
+],
+[
+"3a6ac537",
+"Das Büro ist zu, weil heute Sonntag ist.",
+"A1"
+],
+[
+"659a710a",
+"Was machst du am Sonntag?",
+"A1"
+],
+[
+"6a9c88b8",
+"Am Sonntag schlafe ich lange und frühstücke mit meiner Familie.",
+"A1"
+],
+[
+"0fb75c86",
+"spät",
+"A0"
+],
+[
+"dc8cef0c",
+"ruhig",
+"A0"
+],
+[
+"a6bd209c",
+"dunkel",
+"A0"
+],
+[
+"3e0f90f0",
+"Wie fährt Mia zur Arbeit?",
+"A1"
+],
+[
+"e04f3b3b",
+"Wo ist die Kollegin?",
+"A1"
+],
+[
+"b28fb74b",
+"Was kauft Mia?",
+"A1"
+],
+[
+"7a35044f",
+"Der Bus ist sehr voll.",
+"A1"
+],
+[
+"08f5d6b3",
+"Die Tür vom Büro ist zu.",
+"A1"
+],
+[
+"470d9b94",
+"Wohin fährt der Mann im Bus?",
+"A1"
+],
+[
+"5df4369f",
+"Er fährt zum See. Am Sonntag angelt er gern.",
+"A1"
+],
+[
+"bba4b68b",
+"Ist die Kollegin böse?",
+"A1"
+],
+[
+"88cca3c5",
+"Nein, sie ist nur sehr müde. Dann schläft sie weiter.",
+"A1"
+],
+[
+"a5f1a08c",
+"Mia kauft frische Brötchen für das Frühstück.",
+"A1"
+],
+[
+"8ec5f8cb",
+"Wann muss Mia arbeiten?",
+"A1"
+],
+[
+"51b3bf19",
+"Sie arbeitet von Montag bis Freitag.",
+"A1"
+],
+[
+"c8927596",
+"Omas Suppe",
+"A1"
+],
+[
+"0322b25e",
+"Tim hat heute drei Gäste.",
+"A1"
+],
+[
+"91b03378",
+"Er kocht die Suppe von seiner Oma.",
+"A1"
+],
+[
+"48bdfbb8",
+"Er braucht Kartoffeln, Karotten, Zwiebeln und Salz.",
+"A1"
+],
+[
+"ae172002",
+"Tim ist nervös und kocht sehr schnell.",
+"A1"
+],
+[
+"84da6170",
+"Um sieben Uhr kommen die Gäste.",
+"A1"
+],
+[
+"aebbafaf",
+"Alle sitzen am Tisch und haben Hunger.",
+"A1"
+],
+[
+"3d04d7b9",
+"Lisa isst einen Löffel Suppe und sagt nichts.",
+"A1"
+],
+[
+"fbe724b5",
+"Jonas trinkt schnell ein Glas Wasser.",
+"A1"
+],
+[
+"16b2d848",
+"Dann isst Tim auch einen Löffel.",
+"A1"
+],
+[
+"23676715",
+"Die Suppe ist süß!",
+"A1"
+],
+[
+"b32831cf",
+"„Das war kein Salz“, sagt er. „Das war Zucker!“",
+"A1"
+],
+[
+"168a531f",
+"Alle lachen und bestellen Pizza.",
+"A1"
+],
+[
+"40045f14",
+"Später ruft Tim seine Oma an.",
+"A1"
+],
+[
+"98dde59d",
+"Sie sagt: „Das habe ich auch schon gemacht!“",
+"A1"
+],
+[
+"22c67f08",
+"Was kocht Tim?",
+"A1"
+],
+[
+"8572987b",
+"Tim kocht die Suppe von seiner Oma.",
+"A1"
+],
+[
+"7740f396",
+"Wann kommen die Gäste?",
+"A1"
+],
+[
+"8bd99a30",
+"Die Gäste kommen um sieben Uhr.",
+"A1"
+],
+[
+"e479ea68",
+"Was ist das Problem mit der Suppe?",
+"A1"
+],
+[
+"e1ef551d",
+"Die Suppe ist süß. Tim hat Zucker genommen.",
+"A1"
+],
+[
+"b0bcbcaa",
+"Was essen sie am Ende?",
+"A1"
+],
+[
+"94b4c420",
+"Am Ende essen sie Pizza.",
+"A1"
+],
+[
+"66623896",
+"Was kochst du gern?",
+"A1"
+],
+[
+"06b5c765",
+"Ich koche gern Reis mit Gemüse.",
+"A1"
+],
+[
+"d64720eb",
+"der Gast",
+"A0"
+],
+[
+"adceefb5",
+"die Zwiebel",
+"A0"
+],
+[
+"09cfeafb",
+"der Löffel",
+"A0"
+],
+[
+"2e22d05f",
+"süß",
+"A0"
+],
+[
+"87795c0c",
+"Wie viele Gäste hat Tim?",
+"A1"
+],
+[
+"5a17a4c8",
+"Was trinkt Jonas?",
+"A1"
+],
+[
+"8db1c896",
+"Wen ruft Tim später an?",
+"A1"
+],
+[
+"5fee433b",
+"Tim nimmt Zucker, kein Salz.",
+"A1"
+],
+[
+"d294a68a",
+"Lisa sagt: „Die Suppe ist gut.“",
+"A1"
+],
+[
+"849662a9",
+"Was sagt die Oma?",
+"A1"
+],
+[
+"1786764f",
+"Oma lacht. Sie hat auch schon Zucker in die Suppe getan.",
+"A1"
+],
+[
+"173fdf06",
+"Warum ist Tim nervös?",
+"A1"
+],
+[
+"35ae9dcf",
+"Er kocht zum ersten Mal für seine Freunde.",
+"A1"
+],
+[
+"9a604f0e",
+"Was ist in der Suppe?",
+"A1"
+],
+[
+"4d97c29e",
+"In der Suppe sind Kartoffeln, Karotten, Zwiebeln und leider viel Zucker.",
+"A1"
+],
+[
+"3b984e4b",
+"Schmeckt die Suppe gut?",
+"A1"
+],
+[
+"bd559c5c",
+"Nein, sie schmeckt schrecklich!",
+"A1"
+],
+[
+"33ff4e59",
+"Der Schlüssel im Schnee",
+"A2"
+],
+[
+"b455131e",
+"Gestern hat es den ganzen Tag geschneit.",
+"A2"
+],
+[
+"4ee3ed7e",
+"Am Abend ist Herr Klein nach Hause gekommen.",
+"A2"
+],
+[
+"1b2cbafd",
+"Vor der Tür hat er seinen Schlüssel gesucht.",
+"A2"
+],
+[
+"44e2ccb5",
+"Aber die Tasche war leer, denn der Schlüssel lag irgendwo im Schnee.",
+"A2"
+],
+[
+"920b62a2",
+"Es war kalt und schon dunkel.",
+"A2"
+],
+[
+"c731719a",
+"Da ist das Mädchen von nebenan aus dem Haus gekommen.",
+"A2"
+],
+[
+"faa48f75",
+"„Was machen Sie da?“, hat sie gefragt.",
+"A2"
+],
+[
+"e3292c20",
+"Er hat ihr alles erzählt.",
+"A2"
+],
+[
+"2d526107",
+"Das Mädchen hat ihren Schlitten und eine Lampe geholt.",
+"A2"
+],
+[
+"e2550d2e",
+"Zusammen haben sie eine Stunde lang gesucht, aber nichts gefunden.",
+"A2"
+],
+[
+"d810838d",
+"Dann haben sie einen Schneemann gebaut, weil ihnen so kalt war.",
+"A2"
+],
+[
+"0c726e3b",
+"Plötzlich hat etwas im Bauch von dem Schneemann geglänzt.",
+"A2"
+],
+[
+"576f7ab8",
+"Es war der Schlüssel!",
+"A2"
+],
+[
+"0a0bc2dc",
+"Herr Klein hat dem Mädchen einen heißen Kakao gekocht.",
+"A2"
+],
+[
+"340241b4",
+"Wie war das Wetter gestern?",
+"A2"
+],
+[
+"64e41f26",
+"Es hat den ganzen Tag geschneit.",
+"A2"
+],
+[
+"0f004659",
+"Was hat Herr Klein verloren?",
+"A2"
+],
+[
+"c54acc45",
+"Er hat seinen Schlüssel verloren.",
+"A2"
+],
+[
+"3312d395",
+"Wer hat ihm geholfen?",
+"A2"
+],
+[
+"4e66d659",
+"Das Mädchen von nebenan hat ihm geholfen.",
+"A2"
+],
+[
+"5433ad08",
+"Wo war der Schlüssel?",
+"A2"
+],
+[
+"20a18dff",
+"Der Schlüssel war im Bauch von dem Schneemann.",
+"A2"
+],
+[
+"27906f8c",
+"Hast du auch schon einmal etwas verloren? Erzähl!",
+"A2"
+],
+[
+"06d191fe",
+"Ja, ich habe einmal mein Handy im Bus verloren.",
+"A2"
+],
+[
+"2905aaa4",
+"schneien",
+"A0"
+],
+[
+"db46872a",
+"irgendwo",
+"A0"
+],
+[
+"915270de",
+"der Schlitten",
+"A0"
+],
+[
+"070e788d",
+"zusammen",
+"A0"
+],
+[
+"46790caa",
+"Was hat das Mädchen geholt?",
+"A2"
+],
+[
+"497bc25c",
+"Warum haben sie einen Schneemann gebaut?",
+"A2"
+],
+[
+"5837c041",
+"Was hat das Mädchen am Ende bekommen?",
+"A2"
+],
+[
+"9825f22f",
+"Sie haben den Schlüssel sofort gefunden.",
+"A2"
+],
+[
+"e081a2fd",
+"Es war schon dunkel.",
+"A2"
+],
+[
+"acd0c515",
+"Sie heißt Emma und ist neun Jahre alt.",
+"A2"
+],
+[
+"ce719b25",
+"Ihnen war kalt, und beim Bauen wird man warm.",
+"A2"
+],
+[
+"c679ec6b",
+"Was hat Herr Klein am Ende gemacht?",
+"A2"
+],
+[
+"4922489d",
+"Er hat einen heißen Kakao für das Mädchen gekocht.",
+"A2"
+],
+[
+"b351e256",
+"Wie lange haben sie gesucht?",
+"A2"
+],
+[
+"5ba75b6b",
+"Sie haben eine Stunde lang gesucht.",
+"A2"
+],
+[
+"dc006674",
+"Der Nachbar mit der Trompete",
+"A2"
+],
+[
+"397ffe17",
+"Frau Sommer wohnt seit zwanzig Jahren in einem ruhigen Haus.",
+"A2"
+],
+[
+"7fa668b4",
+"Letzten Monat ist ein junger Mann über ihr eingezogen.",
+"A2"
+],
+[
+"dd962ede",
+"Jeden Abend um acht spielt er Trompete, und er spielt schlecht.",
+"A2"
+],
+[
+"727597f7",
+"Am ersten Abend hat sie die Fenster zugemacht.",
+"A2"
+],
+[
+"9db0ef08",
+"Am zweiten Abend hat sie laut Radio gehört.",
+"A2"
+],
+[
+"c62e3478",
+"Am dritten Abend ist sie nach oben gegangen.",
+"A2"
+],
+[
+"f2518c60",
+"„Entschuldigung“, hat der Mann gesagt. „Ich übe für die Hochzeit von meiner Schwester.“",
+"A2"
+],
+[
+"1c362873",
+"Frau Sommer hat kurz nachgedacht.",
+"A2"
+],
+[
+"376299fd",
+"Früher war sie Musiklehrerin.",
+"A2"
+],
+[
+"d70bda09",
+"„Sie atmen falsch“, hat sie gesagt. „Kommen Sie morgen zu mir!“",
+"A2"
+],
+[
+"0cbd3615",
+"Von da an haben sie jeden Tag zusammen geübt.",
+"A2"
+],
+[
+"7c71e672",
+"Auf der Hochzeit hat er wunderbar gespielt, und alle haben geklatscht.",
+"A2"
+],
+[
+"3b73078e",
+"Frau Sommer hat in der ersten Reihe gesessen und geweint.",
+"A2"
+],
+[
+"2f2946cc",
+"Was macht der junge Mann jeden Abend?",
+"A2"
+],
+[
+"f69a5f8b",
+"Er spielt jeden Abend Trompete.",
+"A2"
+],
+[
+"c2ef4178",
+"Für welches Fest übt er?",
+"A2"
+],
+[
+"b5f964f3",
+"Er übt für die Hochzeit von seiner Schwester.",
+"A2"
+],
+[
+"da8fe96e",
+"Was war Frau Sommer früher von Beruf?",
+"A2"
+],
+[
+"e6b1f64e",
+"Sie war Musiklehrerin.",
+"A2"
+],
+[
+"52384dcd",
+"Wie hat der Mann auf der Hochzeit gespielt?",
+"A2"
+],
+[
+"a84d45dc",
+"Er hat wunderbar gespielt.",
+"A2"
+],
+[
+"260007cc",
+"Spielst du ein Instrument, oder möchtest du eins lernen?",
+"A2"
+],
+[
+"7c1382f4",
+"Ich spiele kein Instrument, aber ich möchte Klavier lernen.",
+"A2"
+],
+[
+"e743ee08",
+"einziehen",
+"A0"
+],
+[
+"8967f55e",
+"zumachen",
+"A0"
+],
+[
+"5f61955c",
+"üben",
+"A0"
+],
+[
+"58675799",
+"die Hochzeit",
+"A0"
+],
+[
+"2aef9080",
+"atmen",
+"A0"
+],
+[
+"60e95489",
+"weinen",
+"A0"
+],
+[
+"4d256042",
+"Wann spielt der Mann Trompete?",
+"A2"
+],
+[
+"5a438860",
+"Was hat Frau Sommer am zweiten Abend gemacht?",
+"A2"
+],
+[
+"8260d4e4",
+"Wo hat Frau Sommer auf der Hochzeit gesessen?",
+"A2"
+],
+[
+"cf95b44d",
+"Der Mann wohnt unter Frau Sommer.",
+"A2"
+],
+[
+"42636c6c",
+"Sie haben jeden Tag zusammen geübt.",
+"A2"
+],
+[
+"91354cab",
+"Warum hat Frau Sommer geweint?",
+"A2"
+],
+[
+"459eff08",
+"Sie war stolz und sehr glücklich.",
+"A2"
+],
+[
+"c1335df2",
+"War Frau Sommer am Anfang böse?",
+"A2"
+],
+[
+"c3b6dc9f",
+"Ja, ein bisschen. Die Musik war laut und nicht schön.",
+"A2"
+],
+[
+"5d0d309b",
+"Was hat der Mann falsch gemacht?",
+"A2"
+],
+[
+"c6934408",
+"Er hat falsch geatmet. Beim Trompetespielen ist das Atmen sehr wichtig.",
+"A2"
+],
+[
+"ddc6be6c",
+"Üben sie noch zusammen?",
+"A2"
+],
+[
+"cd2e7c88",
+"Ja, jeden Dienstag. Und danach essen sie zusammen Kuchen.",
+"A2"
+],
+[
+"a408a4b8",
+"Die letzte Bahn",
+"A2"
+],
+[
+"a4db1004",
+"Es war fast Mitternacht, und Leila stand allein auf dem Bahnsteig.",
+"A2"
+],
+[
+"57625521",
+"Die letzte Bahn war gerade weg.",
+"A2"
+],
+[
+"969b6ff0",
+"Ihr Handy war aus, und ein Taxi war zu teuer.",
+"A2"
+],
+[
+"ed0811a9",
+"Da hat sie Musik gehört.",
+"A2"
+],
+[
+"ce4d3efa",
+"Neben dem Kiosk hat ein alter Mann Gitarre gespielt.",
+"A2"
+],
+[
+"59f51a87",
+"„Haben Sie auch die Bahn verpasst?“, hat Leila gefragt.",
+"A2"
+],
+[
+"57aacd7a",
+"„Nein“, hat er gesagt. „Ich warte hier jeden Freitag auf Menschen, die sie verpassen.“",
+"A2"
+],
+[
+"8e5439cc",
+"Er hatte warmen Tee und einen Stadtplan dabei.",
+"A2"
+],
+[
+"e982ba14",
+"Dann hat er Leila bis nach Hause begleitet.",
+"A2"
+],
+[
+"c1f0d1f9",
+"Unterwegs hat er alte Lieder gesungen und ihr die schönsten Straßen gezeigt.",
+"A2"
+],
+[
+"f63deba6",
+"„Warum machen Sie das?“, wollte Leila wissen.",
+"A2"
+],
+[
+"6836fd81",
+"„Vor vierzig Jahren habe ich hier die letzte Bahn verpasst“, hat er geantwortet.",
+"A2"
+],
+[
+"92cb00a7",
+"„Eine Frau hat mir geholfen. Heute ist sie meine Frau.“",
+"A2"
+],
+[
+"8904d5c9",
+"Warum steht Leila allein auf dem Bahnsteig?",
+"A2"
+],
+[
+"2202bd40",
+"Sie hat die letzte Bahn verpasst.",
+"A2"
+],
+[
+"efbc4225",
+"Warum nimmt sie kein Taxi?",
+"A2"
+],
+[
+"6e9c91a7",
+"Ein Taxi ist zu teuer.",
+"A2"
+],
+[
+"2d221cba",
+"Was hat der alte Mann dabei?",
+"A2"
+],
+[
+"bdceb8cd",
+"Er hat warmen Tee, einen Stadtplan und seine Gitarre dabei.",
+"A2"
+],
+[
+"96ce483f",
+"Wen hat der Mann vor vierzig Jahren am Bahnhof getroffen?",
+"A2"
+],
+[
+"b87820a4",
+"Er hat dort seine Frau getroffen.",
+"A2"
+],
+[
+"7c5c067e",
+"Wer hat dir einmal geholfen? Erzähl!",
+"A2"
+],
+[
+"570f024f",
+"Ein Kollege hat mir geholfen, als ich neu in der Stadt war.",
+"A2"
+],
+[
+"7e6c8d10",
+"die Mitternacht",
+"A0"
+],
+[
+"cb35b0fb",
+"der Bahnsteig",
+"A0"
+],
+[
+"d20feb14",
+"warten",
+"A0"
+],
+[
+"9dfe3408",
+"begleiten",
+"A0"
+],
+[
+"f512e5d1",
+"Wo hat der alte Mann Gitarre gespielt?",
+"A2"
+],
+[
+"766bed9b",
+"Was war mit dem Handy von Leila?",
+"A2"
+],
+[
+"3f707632",
+"Wer ist die Frau von damals heute?",
+"A2"
+],
+[
+"0109f58d",
+"Der Mann hat heute die Bahn verpasst.",
+"A2"
+],
+[
+"a16756d3",
+"Er wartet jeden Freitag am Bahnhof.",
+"A2"
+],
+[
+"b5f7d697",
+"Wie sind sie nach Hause gekommen?",
+"A2"
+],
+[
+"d36927c4",
+"Sie sind zu Fuß gegangen, ungefähr eine Stunde.",
+"A2"
+],
+[
+"5a9d9137",
+"Wann ist der Mann am Bahnhof?",
+"A2"
+],
+[
+"a1b63945",
+"Er ist jeden Freitag in der Nacht dort.",
+"A2"
+],
+[
+"97877928",
+"Hatte Leila Angst?",
+"A2"
+],
+[
+"30884d86",
+"Am Anfang ein bisschen. Aber der Mann war sehr freundlich.",
+"A2"
+],
+[
+"0fd0a4f9",
+"Hat Leila den Mann wieder getroffen?",
+"A2"
+],
+[
+"167013f5",
+"Ja. Am nächsten Freitag hat sie Kuchen zum Bahnhof gebracht.",
+"A2"
+],
+[
+"34e50238",
+"Der Brief im alten Buch",
+"B1"
+],
+[
+"f9c20e24",
+"Auf dem Flohmarkt kaufte Jonas ein altes Kochbuch, das nur zwei Euro kostete.",
+"B1"
+],
+[
+"268e546b",
+"Als er es zu Hause öffnete, fiel ein Brief heraus.",
+"B1"
+],
+[
+"150ca81d",
+"Der Brief war aus dem Jahr 1989 und nie abgeschickt worden.",
+"B1"
+],
+[
+"b03e9910",
+"„Liebe Hanna“, stand dort, „es tut mir leid, dass wir gestritten haben.",
+"B1"
+],
+[
+"6fa63c18",
+"Bitte ruf mich an, wenn du mir verzeihen kannst. Deine Schwester Ruth.“",
+"B1"
+],
+[
+"b5343d99",
+"Jonas konnte in dieser Nacht nicht schlafen, weil er immer an die Schwestern denken musste.",
+"B1"
+],
+[
+"cd919863",
+"Er suchte drei Wochen lang, bis er Hanna in einem kleinen Ort an der Ostsee fand.",
+"B1"
+],
+[
+"105fbab1",
+"Sie war inzwischen achtzig Jahre alt.",
+"B1"
+],
+[
+"2f015490",
+"Als sie den Brief las, wurde es im Zimmer ganz still.",
+"B1"
+],
+[
+"95d78a07",
+"„Ich dachte, sie wollte nie wieder mit mir sprechen“, sagte sie leise.",
+"B1"
+],
+[
+"02f0a2cb",
+"Noch am selben Abend rief sie Ruth an.",
+"B1"
+],
+[
+"2a5e007f",
+"Zuerst weinten beide, dann lachten sie, und dann redeten sie bis Mitternacht.",
+"B1"
+],
+[
+"e17f924d",
+"Das Kochbuch schenkte Jonas den Schwestern, aber ein Rezept durfte er behalten.",
+"B1"
+],
+[
+"a1082829",
+"Wo hat Jonas das Buch gekauft?",
+"B1"
+],
+[
+"8c6f22ce",
+"Er hat das Buch auf dem Flohmarkt gekauft.",
+"B1"
+],
+[
+"c21096f2",
+"Was hat er in dem Buch gefunden?",
+"B1"
+],
+[
+"573786b2",
+"Er hat einen alten Brief gefunden.",
+"B1"
+],
+[
+"ee5ef768",
+"Warum hat Ruth den Brief geschrieben?",
+"B1"
+],
+[
+"001e2eff",
+"Sie wollte sich entschuldigen, weil die Schwestern gestritten hatten.",
+"B1"
+],
+[
+"a9af0d82",
+"Was ist am Ende passiert?",
+"B1"
+],
+[
+"3e8a5e0e",
+"Hanna hat ihre Schwester angerufen, und sie haben bis Mitternacht geredet.",
+"B1"
+],
+[
+"9a2f4e82",
+"Hättest du Hanna auch gesucht? Warum?",
+"B1"
+],
+[
+"31a40eec",
+"Ja, ich hätte sie gesucht, weil Familie sehr wichtig ist.",
+"B1"
+],
+[
+"e190216c",
+"der Flohmarkt",
+"A0"
+],
+[
+"ca040198",
+"der Brief",
+"A0"
+],
+[
+"7edcf75e",
+"abschicken",
+"A0"
+],
+[
+"3e29b081",
+"streiten",
+"A0"
+],
+[
+"6664cd25",
+"verzeihen",
+"A0"
+],
+[
+"c8028cd1",
+"still",
+"A0"
+],
+[
+"1f55f6c1",
+"leise",
+"A0"
+],
+[
+"076ba2a4",
+"behalten",
+"A0"
+],
+[
+"e2bc2d71",
+"Wie viel hat das Kochbuch gekostet?",
+"B1"
+],
+[
+"b7fade46",
+"Wo wohnt Hanna?",
+"B1"
+],
+[
+"ad021b83",
+"Was durfte Jonas behalten?",
+"B1"
+],
+[
+"e26ca402",
+"Ruth hat den Brief im Jahr 1989 abgeschickt.",
+"B1"
+],
+[
+"819c9f80",
+"Hanna hat ihre Schwester noch am selben Abend angerufen.",
+"B1"
+],
+[
+"fc1862f3",
+"Warum hat Ruth den Brief nicht abgeschickt?",
+"B1"
+],
+[
+"df29cc86",
+"Sie hatte Angst, dass Hanna nicht antwortet. Also hat sie den Brief im Kochbuch versteckt.",
+"B1"
+],
+[
+"62528126",
+"Worüber haben die Schwestern gestritten?",
+"B1"
+],
+[
+"3a985dc8",
+"Über das Haus von ihren Eltern. Heute finden sie das beide dumm.",
+"B1"
+],
+[
+"56619af1",
+"Wie hat Jonas Hanna gefunden?",
+"B1"
+],
+[
+"44270b50",
+"Er hat viele Leute angerufen und in alten Telefonbüchern gesucht.",
+"B1"
+],
+[
+"2139f980",
+"Welches Rezept hat Jonas behalten?",
+"B1"
+],
+[
+"fea96820",
+"Das Rezept für Apfelkuchen. Es ist das Lieblingsrezept von Ruth.",
+"B1"
+],
+[
+"7b49dd33",
+"Das Dorf ohne Internet",
+"B1"
+],
+[
+"504e354a",
+"An einem Montag fiel im Dorf Tannbach plötzlich das Internet aus.",
+"B1"
+],
+[
+"ec1826b4",
+"Zuerst ärgerten sich alle, denn niemand konnte arbeiten oder Filme sehen.",
+"B1"
+],
+[
+"8d1c30fc",
+"Der Techniker sagte, dass die Reparatur eine Woche dauern würde.",
+"B1"
+],
+[
+"701260af",
+"Am Dienstag stellte die Bäckerin einen langen Tisch vor ihren Laden.",
+"B1"
+],
+[
+"28b62f84",
+"Am Mittwoch brachte jemand ein Schachspiel mit, und am Donnerstag kochten drei Familien zusammen.",
+"B1"
+],
+[
+"f61d8b6f",
+"Die Jugendlichen lernten von den Großeltern Karten spielen.",
+"B1"
+],
+[
+"43883796",
+"Zwei Nachbarn, die seit Jahren nicht miteinander gesprochen hatten, reparierten gemeinsam einen Zaun.",
+"B1"
+],
+[
+"7da9bf88",
+"Nach einer Woche funktionierte das Internet wieder.",
+"B1"
+],
+[
+"19447578",
+"Alle gingen in ihre Häuser, und der Tisch blieb leer.",
+"B1"
+],
+[
+"ac28b9a4",
+"Doch am nächsten Montag gab es wieder kein Internet.",
+"B1"
+],
+[
+"d24612f7",
+"Der Techniker kam und fand, dass jemand einfach den Stecker gezogen hatte.",
+"B1"
+],
+[
+"75e17293",
+"Die Bäckerin lächelte und stellte Kaffee auf den langen Tisch.",
+"B1"
+],
+[
+"588042f3",
+"Welches Problem hatte das Dorf?",
+"B1"
+],
+[
+"d285e51c",
+"Das Dorf hatte kein Internet.",
+"B1"
+],
+[
+"feb0d942",
+"Wie lange sollte die Reparatur dauern?",
+"B1"
+],
+[
+"12554cde",
+"Die Reparatur sollte eine Woche dauern.",
+"B1"
+],
+[
+"9bf480e0",
+"Was haben die Leute zusammen gemacht? Nenn ein Beispiel!",
+"B1"
+],
+[
+"5b8e08e6",
+"Sie haben zusammen gekocht und Karten gespielt.",
+"B1"
+],
+[
+"0574b64e",
+"Wer hat wohl den Stecker gezogen?",
+"B1"
+],
+[
+"208a1d1d",
+"Wahrscheinlich hat die Bäckerin den Stecker gezogen.",
+"B1"
+],
+[
+"7e71e371",
+"Was würdest du eine Woche lang ohne Internet machen?",
+"B1"
+],
+[
+"d57caa38",
+"Ich würde viel lesen und mehr Zeit mit meiner Familie verbringen.",
+"B1"
+],
+[
+"85543237",
+"niemand",
+"A0"
+],
+[
+"544d4c5f",
+"die Reparatur",
+"A0"
+],
+[
+"6e921ad4",
+"dauern",
+"A0"
+],
+[
+"527ddbd6",
+"der Laden",
+"A0"
+],
+[
+"7ebab5b7",
+"gemeinsam",
+"A0"
+],
+[
+"2234b652",
+"der Zaun",
+"A0"
+],
+[
+"55b77f90",
+"funktionieren",
+"A0"
+],
+[
+"f3182e03",
+"lächeln",
+"A0"
+],
+[
+"41d715cc",
+"Wohin hat die Bäckerin den Tisch gestellt?",
+"B1"
+],
+[
+"657f2332",
+"Was haben die Jugendlichen gelernt?",
+"B1"
+],
+[
+"13e98177",
+"Was hat der Techniker beim zweiten Mal gefunden?",
+"B1"
+],
+[
+"6977b1e1",
+"Zuerst haben sich alle gefreut.",
+"B1"
+],
+[
+"46b87f8a",
+"Nach einer Woche war der Tisch wieder leer.",
+"B1"
+],
+[
+"1294060f",
+"Warum hat die Bäckerin gelächelt?",
+"B1"
+],
+[
+"48a74e26",
+"Sie kennt das Geheimnis. Aber psst, ich habe nichts gesagt!",
+"B1"
+],
+[
+"a52cb4c0",
+"Wie viele Menschen wohnen in Tannbach?",
+"B1"
+],
+[
+"966e082b",
+"Nur ungefähr zweihundert Menschen und sehr viele Kühe.",
+"B1"
+],
+[
+"41db195b",
+"Sind die Nachbarn jetzt Freunde?",
+"B1"
+],
+[
+"ac716386",
+"Ja, sie reden wieder miteinander. Der Zaun ist auch sehr schön geworden.",
+"B1"
+],
+[
+"bf717986",
+"War der Techniker böse?",
+"B1"
+],
+[
+"79455b63",
+"Nein, er hat einen Kaffee getrunken und ist zwei Stunden geblieben.",
+"B1"
+],
+[
+"39b3fd71",
+"Die Uhrmacherin",
+"B1"
+],
+[
+"e92ec12a",
+"In einer engen Gasse in Freiburg lebte eine Uhrmacherin, deren Uhren berühmt waren.",
+"B1"
+],
+[
+"31815592",
+"Eines Tages kam ein reicher Mann in ihr Geschäft.",
+"B1"
+],
+[
+"dd73390d",
+"„Ich habe nie genug Zeit“, klagte er. „Bauen Sie mir eine Uhr, die langsamer geht!“",
+"B1"
+],
+[
+"ad354bd2",
+"Die Uhrmacherin überlegte und bat ihn, in einem Monat wiederzukommen.",
+"B1"
+],
+[
+"7af7affe",
+"Als er zurückkam, gab sie ihm eine schöne Uhr ohne Zeiger.",
+"B1"
+],
+[
+"d3babf45",
+"„Die ist ja kaputt!“, rief der Mann.",
+"B1"
+],
+[
+"7898e8ee",
+"„Probieren Sie sie einen Tag lang aus“, antwortete sie ruhig.",
+"B1"
+],
+[
+"727c36c6",
+"Am nächsten Tag schaute er oft auf die Uhr, aber sie zeigte ihm nichts.",
+"B1"
+],
+[
+"3695b648",
+"Also frühstückte er, bis er satt war, und spielte mit seiner Tochter, bis sie müde wurde.",
+"B1"
+],
+[
+"d2f1a437",
+"Am Abend merkte er, dass es der längste und schönste Tag seit Jahren gewesen war.",
+"B1"
+],
+[
+"af77f78e",
+"Er ging zurück und fragte, was die Uhr kostet.",
+"B1"
+],
+[
+"5d839477",
+"„Nichts“, sagte die Uhrmacherin. „Sie haben schon genug bezahlt, als Sie nie Zeit hatten.“",
+"B1"
+],
+[
+"140c2965",
+"Was wollte der reiche Mann haben?",
+"B1"
+],
+[
+"78330529",
+"Er wollte eine Uhr haben, die langsamer geht.",
+"B1"
+],
+[
+"2a82460b",
+"Was war an der Uhr besonders?",
+"B1"
+],
+[
+"0b832210",
+"Die Uhr hatte keine Zeiger.",
+"B1"
+],
+[
+"d5e994d6",
+"Was hat der Mann an diesem Tag gemacht?",
+"B1"
+],
+[
+"e4ef796a",
+"Er hat lange gefrühstückt und mit seiner Tochter gespielt.",
+"B1"
+],
+[
+"791be51c",
+"Wie viel kostet die Uhr?",
+"B1"
+],
+[
+"52644d07",
+"Die Uhr kostet nichts.",
+"B1"
+],
+[
+"33e035ba",
+"Wann vergisst du die Zeit?",
+"B1"
+],
+[
+"b4afec4c",
+"Ich vergesse die Zeit, wenn ich mit meinen Kindern spiele.",
+"B1"
+],
+[
+"698e7417",
+"eng",
+"A0"
+],
+[
+"02c6294b",
+"berühmt",
+"A0"
+],
+[
+"f40a2241",
+"das Geschäft",
+"A0"
+],
+[
+"785b33c5",
+"genug",
+"A0"
+],
+[
+"74d1d92c",
+"langsam",
+"A0"
+],
+[
+"8456371e",
+"der Zeiger",
+"A0"
+],
+[
+"9899a52e",
+"bezahlen",
+"A0"
+],
+[
+"c80db343",
+"Wann sollte der Mann wiederkommen?",
+"B1"
+],
+[
+"626c6660",
+"Mit wem hat der Mann gespielt?",
+"B1"
+],
+[
+"46c85e06",
+"Wie war der Tag ohne Zeiger?",
+"B1"
+],
+[
+"965b3d52",
+"Am Anfang dachte der Mann, die Uhr ist kaputt.",
+"B1"
+],
+[
+"76b2e18e",
+"Der Mann hat viel Geld für die Uhr bezahlt.",
+"B1"
+],
+[
+"d4d67378",
+"Was bedeutet die Geschichte?",
+"B1"
+],
+[
+"6a7bf060",
+"Man bekommt nicht mehr Zeit. Man muss sich Zeit nehmen.",
+"B1"
+],
+[
+"a8ad0f95",
+"Wie hat die Uhrmacherin die Uhr gebaut?",
+"B1"
+],
+[
+"a28656bb",
+"Sie hat eine normale Uhr genommen und nur die Zeiger entfernt.",
+"B1"
+],
+[
+"37e49a40",
+"Hat der Mann sein Leben geändert?",
+"B1"
+],
+[
+"d2549202",
+"Ja, er arbeitet jetzt weniger. Jeden Sonntag trägt er die Uhr ohne Zeiger.",
+"B1"
+],
+[
+"1e2ac17f",
+"Wo lebt die Uhrmacherin?",
+"B1"
+],
+[
+"85c0e514",
+"Sie lebt in Freiburg, in einer engen Gasse.",
+"B1"
+],
+[
+"d6708ecf",
+"Super!",
+"A0"
+],
+[
+"c91b9ead",
+"Kein Problem. Man kann sagen:",
+"A0"
+],
+[
+"677e73e6",
+"Das weiß ich leider nicht. Frag mich etwas anderes!",
+"A0"
+],
+[
+"eba59c70",
+"Hast du noch Fragen an mich?",
+"A0"
+]
 ]
